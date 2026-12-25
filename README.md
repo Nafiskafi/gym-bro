@@ -30,7 +30,7 @@ npm run api:dev
 
 `.env.example` documents server-side settings reserved for later milestones. No AI or nutrition provider credentials are needed or used in this milestone.
 
-Pushing a tag such as `v0.1.0-m1` builds a debug-signed Android preview APK and attaches it to a GitHub Release. This is for testing only—not a Play Store or production release. Food logging, AI recognition, and reports are not implemented yet.
+Pushing a tag such as `v0.1.0-m1` builds a debug-signed ARM64 Android preview APK and attaches it to a GitHub Release. It is for testing on 64-bit Android devices only—not a Play Store or production release. Food logging, AI recognition, and reports are not implemented yet.
 
 ## Checks
 
