@@ -1,0 +1,68 @@
+name: Android preview release
+
+on:
+  push:
+    tags:
+      - 'v*-m1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-preview:
+    name: Build Android preview APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.1
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Android project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: '1'
+
+      - name: Build debug APK
+        working-directory: apps/mobile/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Stage preview APK
+        run: |
+          mkdir -p release-artifacts
+          cp apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk \
+            release-artifacts/gym-bro-android-preview.apk
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gym-bro-android-preview
+          path: release-artifacts/gym-bro-android-preview.apk
+          if-no-files-found: error
+
+      - name: Publish tagged GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release-artifacts/gym-bro-android-preview.apk \
+            --title "GYM BRO $GITHUB_REF_NAME" \
+            --notes "Milestone 1 Android preview. This APK is debug-signed and intended for testing only; it is not a production or Play Store release. Food logging, AI recognition, nutrition calculations, and reports are not implemented in this milestone."

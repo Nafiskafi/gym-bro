@@ -1,0 +1,32 @@
+{
+  "name": "gym-bro",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace @gym-bro/mobile",
+    "android": "npm run android --workspace @gym-bro/mobile",
+    "ios": "npm run ios --workspace @gym-bro/mobile",
+    "web": "npm run web --workspace @gym-bro/mobile",
+    "api:dev": "npm run dev --workspace @gym-bro/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
