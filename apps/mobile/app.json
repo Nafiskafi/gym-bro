@@ -2,19 +2,19 @@
   "expo": {
     "name": "GYM BRO",
     "slug": "gym-bro",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "gymbro",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.gymbro.app",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "supportsTablet": true
     },
     "android": {
       "package": "com.gymbro.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#F4F7F2",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

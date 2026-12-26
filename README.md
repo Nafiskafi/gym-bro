@@ -32,7 +32,7 @@ npm run api:dev
 
 `.env.example` documents server-side settings reserved for future provider integration. No AI or nutrition provider credentials are needed for offline manual logging.
 
-Pushing a tag such as `v0.2.0-m2` builds a debug-signed ARM64 Android preview APK and attaches it to a GitHub prerelease. It is for testing on 64-bit Android devices only—not a Play Store or production release. The APK can be installed from the GitHub prerelease assets; allow installation from the browser or file manager when Android asks.
+Pushing a tag such as `v0.2.1-m2` builds a debug-signed ARM64 Android preview APK and attaches it to a GitHub prerelease. It is for testing on 64-bit Android devices only—not a Play Store or production release. The APK can be installed from the GitHub prerelease assets; allow installation from the browser or file manager when Android asks.
 
 ## Checks
 
