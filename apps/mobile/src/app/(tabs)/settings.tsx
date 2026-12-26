@@ -1,7 +1,10 @@
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { useSQLiteContext } from 'expo-sqlite';
 import { Moon, Monitor, Sun } from 'lucide-react-native';
 
 import { Screen } from '@/components/Screen';
+import { clearFoodHistory, exportFoodHistoryCsv } from '@/database/export';
 import { useAppTheme, type ThemePreference } from '@/providers/ThemePreferenceProvider';
 
 const options: {
@@ -16,6 +19,8 @@ const options: {
 
 export default function SettingsScreen(): React.JSX.Element {
   const { colors, preference, setPreference, loadError } = useAppTheme();
+  const db = useSQLiteContext();
+  const [dataBusy, setDataBusy] = useState(false);
 
   const choosePreference = async (value: ThemePreference) => {
     try {
@@ -26,6 +31,56 @@ export default function SettingsScreen(): React.JSX.Element {
         error instanceof Error ? error.message : 'Please try again.',
       );
     }
+  };
+
+  const exportHistory = async () => {
+    if (dataBusy) return;
+    setDataBusy(true);
+    try {
+      const csv = await exportFoodHistoryCsv(db);
+      await Share.share({
+        title: 'GYM BRO food history CSV',
+        message: csv,
+      });
+    } catch (error) {
+      Alert.alert(
+        'Could not export history',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    } finally {
+      setDataBusy(false);
+    }
+  };
+
+  const confirmClearHistory = () => {
+    Alert.alert(
+      'Delete food history?',
+      'This permanently deletes logged foods, saved meals, and daily reports from this device. Your appearance setting will be kept.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete history',
+          style: 'destructive',
+          onPress: () => {
+            setDataBusy(true);
+            void clearFoodHistory(db)
+              .then(() =>
+                Alert.alert(
+                  'History deleted',
+                  'Your food history was removed from this device.',
+                ),
+              )
+              .catch((error: unknown) =>
+                Alert.alert(
+                  'Could not delete history',
+                  error instanceof Error ? error.message : 'Please try again.',
+                ),
+              )
+              .finally(() => setDataBusy(false));
+          },
+        },
+      ],
+    );
   };
 
   return (
@@ -99,8 +154,42 @@ export default function SettingsScreen(): React.JSX.Element {
           </Text>
         </View>
       </View>
+      <Text style={[styles.sectionLabel, styles.privacyHeading, { color: colors.muted }]}>
+        YOUR DATA
+      </Text>
+      <Text style={[styles.dataDescription, { color: colors.muted }]}>
+        Food history is stored on this device. Nutrition numbers in the starter catalogue
+        are estimates and are included with their source labels in the export.
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        disabled={dataBusy}
+        onPress={() => void exportHistory()}
+        style={[
+          styles.dataButton,
+          { backgroundColor: colors.surface, borderColor: colors.border },
+        ]}
+      >
+        <Text style={[styles.dataButtonText, { color: colors.accent }]}>
+          {dataBusy ? 'Working…' : 'Share food history as CSV'}
+        </Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        disabled={dataBusy}
+        onPress={confirmClearHistory}
+        style={[
+          styles.dataButton,
+          styles.deleteButton,
+          { backgroundColor: colors.surface, borderColor: colors.border },
+        ]}
+      >
+        <Text style={[styles.dataButtonText, { color: colors.text }]}>
+          Delete food history
+        </Text>
+      </Pressable>
       <Text style={[styles.versionText, { color: colors.muted }]}>
-        GYM BRO · Foundation preview
+        GYM BRO · Offline nutrition tracker
       </Text>
     </Screen>
   );
@@ -125,6 +214,17 @@ const styles = StyleSheet.create({
   optionText: { fontSize: 12, fontWeight: '600' },
   errorText: { fontSize: 12, lineHeight: 17, marginTop: 9 },
   privacyHeading: { marginTop: 32 },
+  dataDescription: { fontSize: 12, lineHeight: 18, marginBottom: 10 },
+  dataButton: {
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: 13,
+    paddingHorizontal: 14,
+    justifyContent: 'center',
+    marginBottom: 8,
+  },
+  deleteButton: { marginTop: 2 },
+  dataButtonText: { fontSize: 13, fontWeight: '700' },
   privacyCard: {
     flexDirection: 'row',
     alignItems: 'center',

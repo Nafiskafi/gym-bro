@@ -12,15 +12,17 @@
 
 ## Milestone 2 — Manual food logging
 
-- Food search and editable serving quantities
-- Meal categories, daily timeline, editing and deleting
-- Offline persistence and recomputed daily totals
-- Saved foods and meals
+- [x] Offline food search and editable gram quantities
+- [x] Meal categories, daily timeline, editing and deleting
+- [x] SQLite persistence and recomputed daily totals
+- [x] Date-based history, CSV sharing, local history deletion
+- [ ] Custom foods and saved meals
+- [ ] Natural-language multi-food entry
 
 ## Milestone 3 — Nutrition database
 
-- Provider abstraction and attributed catalogue records
-- Common Bangladeshi, South Asian, and international foods
+- [ ] Provider abstraction and verified, attributed catalogue records
+- [x] Small starter catalogue for common South Asian and international foods (rough estimates only)
 - Portion conversions and ingredient-based nutrient calculations
 - Tests for nutrient and serving calculations, including double-count prevention
 
@@ -33,7 +35,8 @@
 
 ## Milestone 5 — Daily reporting
 
-- Deterministic daily totals and meal summaries
+- [x] Deterministic local-date daily totals and meal summaries
+- [ ] Daily report snapshots and configured local notifications
 - Detailed nutrient and ingredient breakdowns
 - Historical reports and configurable local notifications
 - Recovery for reports missed while the app was not running

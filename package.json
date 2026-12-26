@@ -23,8 +23,10 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@expo/metro-runtime": "~58.0.19",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "expo-router": "~58.1.2",
     "prettier": "^3.10.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"

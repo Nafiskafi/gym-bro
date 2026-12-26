@@ -1,38 +1,107 @@
-import { Link } from 'expo-router';
-import { Camera, ChevronRight, CirclePlus, Flame, Sparkles } from 'lucide-react-native';
-import { useMemo } from 'react';
+import { Link, useFocusEffect } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import {
+  Camera,
+  ChevronRight,
+  CirclePlus,
+  Flame,
+  Sparkles,
+  Trash2,
+} from 'lucide-react-native';
+import { useCallback, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { SectionTitle } from '@/components/SectionTitle';
+import {
+  deleteFoodEntry,
+  listFoodEntries,
+  sumNutrition,
+  type FoodEntry,
+  type MealCategory,
+} from '@/database/foodEntries';
+import { formatLocalDate, localDateKey } from '@/nutrition/catalog';
 import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 
-const macros = [
-  { label: 'Protein', value: 0, colorKey: 'protein' },
-  { label: 'Carbs', value: 0, colorKey: 'carbohydrate' },
-  { label: 'Fat', value: 0, colorKey: 'fat' },
-] as const;
+const mealSections: { value: MealCategory; label: string }[] = [
+  { value: 'breakfast', label: 'Breakfast' },
+  { value: 'lunch', label: 'Lunch' },
+  { value: 'dinner', label: 'Dinner' },
+  { value: 'snacks', label: 'Snacks' },
+  { value: 'other', label: 'Other' },
+];
 
 export default function TodayScreen(): React.JSX.Element {
   const { colors } = useAppTheme();
-  const greeting = useMemo(() => {
+  const db = useSQLiteContext();
+  const [dateKey, setDateKey] = useState(localDateKey(new Date()));
+  const [entries, setEntries] = useState<FoodEntry[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const greeting = (() => {
     const hour = new Date().getHours();
     if (hour < 12) return 'Good morning';
     if (hour < 17) return 'Good afternoon';
     return 'Good evening';
-  }, []);
-  const today = new Intl.DateTimeFormat(undefined, {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  }).format(new Date());
-  const openComingSoon = (feature: 'Photo food logging' | 'Manual food logging') => {
-    const milestone = feature === 'Photo food logging' ? 'Milestone 4' : 'Milestone 2';
-    Alert.alert(
-      `${feature} is coming`,
-      `This feature is planned for ${milestone}. No food or photo has been saved or uploaded.`,
-    );
+  })();
+  const totals = sumNutrition(entries);
+  const macroEnergy = [
+    { key: 'protein', value: totals.proteinGrams * 4, color: colors.protein },
+    {
+      key: 'carbohydrate',
+      value: totals.carbohydratesGrams * 4,
+      color: colors.carbohydrate,
+    },
+    { key: 'fat', value: totals.fatGrams * 9, color: colors.fat },
+  ];
+  const macroEnergyTotal = macroEnergy.reduce((sum, item) => sum + item.value, 0);
+
+  const refresh = useCallback(async () => {
+    const nextDate = localDateKey(new Date());
+    setDateKey(nextDate);
+    try {
+      const todaysEntries = await listFoodEntries(db, nextDate);
+      setEntries(todaysEntries);
+      setError(null);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Could not load today’s log.');
+    }
+  }, [db]);
+
+  useFocusEffect(
+    useCallback(() => {
+      void refresh();
+    }, [refresh]),
+  );
+
+  const removeEntry = (entry: FoodEntry) => {
+    Alert.alert('Remove food?', `Remove ${entry.food_name} from today’s log?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: () => {
+          void deleteFoodEntry(db, entry.id)
+            .then(refresh)
+            .catch((caught: unknown) =>
+              Alert.alert(
+                'Could not remove food',
+                caught instanceof Error ? caught.message : 'Please try again.',
+              ),
+            );
+        },
+      },
+    ]);
   };
+
+  const macroCards = [
+    { label: 'Protein', value: totals.proteinGrams, colorKey: 'protein' as const },
+    {
+      label: 'Carbs',
+      value: totals.carbohydratesGrams,
+      colorKey: 'carbohydrate' as const,
+    },
+    { label: 'Fat', value: totals.fatGrams, colorKey: 'fat' as const },
+  ];
 
   return (
     <Screen>
@@ -50,7 +119,9 @@ export default function TodayScreen(): React.JSX.Element {
 
       <View style={styles.greetingBlock}>
         <Text style={[styles.greeting, { color: colors.text }]}>{greeting}</Text>
-        <Text style={[styles.date, { color: colors.muted }]}>{today}</Text>
+        <Text style={[styles.date, { color: colors.muted }]}>
+          {formatLocalDate(dateKey)}
+        </Text>
       </View>
 
       <View style={[styles.calorieCard, { backgroundColor: colors.surface }]}>
@@ -58,11 +129,13 @@ export default function TodayScreen(): React.JSX.Element {
           <View>
             <Text style={[styles.overline, { color: colors.muted }]}>TODAY'S INTAKE</Text>
             <View style={styles.calorieNumberRow}>
-              <Text style={[styles.calorieNumber, { color: colors.text }]}>0</Text>
+              <Text style={[styles.calorieNumber, { color: colors.text }]}>
+                {Math.round(totals.caloriesKcal).toLocaleString()}
+              </Text>
               <Text style={[styles.calorieUnit, { color: colors.muted }]}>kcal</Text>
             </View>
             <Text style={[styles.calorieCaption, { color: colors.muted }]}>
-              logged so far
+              from {entries.length} {entries.length === 1 ? 'food' : 'foods'} logged
             </Text>
           </View>
           <View style={[styles.flameBadge, { backgroundColor: colors.accentSoft }]}>
@@ -70,19 +143,32 @@ export default function TodayScreen(): React.JSX.Element {
           </View>
         </View>
         <View
-          accessibilityLabel="Macro balance, no foods logged yet"
-          accessibilityRole="progressbar"
+          accessibilityLabel="Estimated calorie split across protein, carbohydrates, and fat"
           style={[styles.macroTrack, { backgroundColor: colors.surfaceSubtle }]}
         >
-          <View style={[styles.macroSegment, { backgroundColor: colors.border }]} />
+          {macroEnergy.map((item) => (
+            <View
+              key={item.key}
+              style={[
+                styles.macroProgress,
+                {
+                  width:
+                    macroEnergyTotal > 0
+                      ? `${(item.value / macroEnergyTotal) * 100}%`
+                      : '0%',
+                  backgroundColor: item.color,
+                },
+              ]}
+            />
+          ))}
         </View>
         <Text style={[styles.trackCaption, { color: colors.muted }]}>
-          Macro balance appears after logging food
+          Estimated calorie split · no daily goal set
         </Text>
       </View>
 
       <View style={styles.macroRow}>
-        {macros.map((macro) => (
+        {macroCards.map((macro) => (
           <View
             key={macro.label}
             style={[styles.macroCard, { backgroundColor: colors.surface }]}
@@ -96,7 +182,7 @@ export default function TodayScreen(): React.JSX.Element {
               </Text>
             </View>
             <Text style={[styles.macroValue, { color: colors.text }]}>
-              {macro.value}
+              {macro.value.toFixed(1)}
               <Text style={[styles.macroUnit, { color: colors.muted }]}> g</Text>
             </Text>
           </View>
@@ -106,8 +192,13 @@ export default function TodayScreen(): React.JSX.Element {
       <SectionTitle title="Add to your day" />
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Take a food photo, planned for a future milestone"
-        onPress={() => openComingSoon('Photo food logging')}
+        accessibilityLabel="Photo food recognition is not available yet"
+        onPress={() =>
+          Alert.alert(
+            'Photo logging is not ready yet',
+            'Food photo analysis needs a configured, secure AI service. You can log food manually while offline.',
+          )
+        }
         style={({ pressed }) => [
           styles.photoButton,
           { backgroundColor: pressed ? colors.accentPressed : colors.accent },
@@ -115,51 +206,125 @@ export default function TodayScreen(): React.JSX.Element {
       >
         <Camera color={colors.white} size={21} strokeWidth={2.2} />
         <Text style={styles.photoButtonText}>Take Food Photo</Text>
-        <Text style={styles.soonLabel}>COMING SOON</Text>
+        <Text style={styles.soonLabel}>COMING LATER</Text>
       </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Enter food manually, planned for a future milestone"
-        onPress={() => openComingSoon('Manual food logging')}
-        style={({ pressed }) => [
-          styles.manualButton,
-          {
-            borderColor: colors.border,
-            backgroundColor: pressed ? colors.surfaceSubtle : colors.surface,
-          },
-        ]}
-      >
-        <CirclePlus color={colors.accent} size={20} strokeWidth={2} />
-        <Text style={[styles.manualButtonText, { color: colors.text }]}>
-          Enter Food Manually
-        </Text>
-        <ChevronRight color={colors.muted} size={18} />
-      </Pressable>
+      <Link href="../food-entry" asChild>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Enter food manually"
+          style={({ pressed }) => [
+            styles.manualButton,
+            {
+              borderColor: colors.border,
+              backgroundColor: pressed ? colors.surfaceSubtle : colors.surface,
+            },
+          ]}
+        >
+          <CirclePlus color={colors.accent} size={20} strokeWidth={2} />
+          <Text style={[styles.manualButtonText, { color: colors.text }]}>
+            Enter Food Manually
+          </Text>
+          <ChevronRight color={colors.muted} size={18} />
+        </Pressable>
+      </Link>
 
       <View style={styles.timelineHeading}>
-        <SectionTitle title="Today's food" detail="0 items" />
+        <SectionTitle title="Today's food" detail={`${entries.length} items`} />
       </View>
-      <View
-        style={[
-          styles.emptyFoodCard,
-          { backgroundColor: colors.surface, borderColor: colors.border },
-        ]}
-      >
-        <View style={[styles.emptyIcon, { backgroundColor: colors.surfaceSubtle }]}>
-          <CirclePlus color={colors.muted} size={20} />
+      {error ? (
+        <View
+          accessibilityRole="alert"
+          style={[styles.emptyFoodCard, { backgroundColor: colors.surface }]}
+        >
+          <Text style={[styles.emptyTitle, { color: colors.text }]}>
+            Could not load food history
+          </Text>
+          <Text style={[styles.emptyDescription, { color: colors.muted }]}>{error}</Text>
+          <Pressable accessibilityRole="button" onPress={() => void refresh()}>
+            <Text style={[styles.retryText, { color: colors.accent }]}>Try again</Text>
+          </Pressable>
         </View>
-        <Text style={[styles.emptyTitle, { color: colors.text }]}>
-          Your food timeline starts here
-        </Text>
-        <Text style={[styles.emptyDescription, { color: colors.muted }]}>
-          Logging is being built in stages. Your entries will appear here in meal order.
-        </Text>
-      </View>
+      ) : entries.length === 0 ? (
+        <View
+          style={[
+            styles.emptyFoodCard,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <View style={[styles.emptyIcon, { backgroundColor: colors.surfaceSubtle }]}>
+            <CirclePlus color={colors.muted} size={20} />
+          </View>
+          <Text style={[styles.emptyTitle, { color: colors.text }]}>
+            Your food timeline starts here
+          </Text>
+          <Text style={[styles.emptyDescription, { color: colors.muted }]}>
+            Search the offline food catalogue and add your first meal.
+          </Text>
+        </View>
+      ) : (
+        <View style={[styles.timeline, { backgroundColor: colors.surface }]}>
+          {mealSections.map((section) => {
+            const mealEntries = entries.filter(
+              (entry) => entry.meal_category === section.value,
+            );
+            if (mealEntries.length === 0) return null;
+            const mealCalories = mealEntries.reduce(
+              (sum, entry) => sum + (entry.calories_kcal ?? 0),
+              0,
+            );
+            return (
+              <View key={section.value} style={styles.mealSection}>
+                <View style={styles.mealHeader}>
+                  <Text style={[styles.mealTitle, { color: colors.text }]}>
+                    {section.label}
+                  </Text>
+                  <Text style={[styles.mealCalories, { color: colors.muted }]}>
+                    {Math.round(mealCalories)} kcal
+                  </Text>
+                </View>
+                {mealEntries.map((entry) => (
+                  <View
+                    key={entry.id}
+                    style={[styles.entryRow, { borderTopColor: colors.border }]}
+                  >
+                    <Link
+                      href={{ pathname: '../food-entry', params: { entryId: entry.id } }}
+                      asChild
+                    >
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={`Edit ${entry.food_name}, ${entry.quantity_grams} grams`}
+                        style={styles.entryContent}
+                      >
+                        <Text style={[styles.entryName, { color: colors.text }]}>
+                          {entry.food_name}
+                        </Text>
+                        <Text style={[styles.entryMeta, { color: colors.muted }]}>
+                          {entry.quantity_grams} g ·{' '}
+                          {Math.round(entry.calories_kcal ?? 0)} kcal
+                        </Text>
+                      </Pressable>
+                    </Link>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`Remove ${entry.food_name}`}
+                      onPress={() => removeEntry(entry)}
+                      style={styles.removeButton}
+                    >
+                      <Trash2 color={colors.muted} size={17} />
+                    </Pressable>
+                  </View>
+                ))}
+              </View>
+            );
+          })}
+        </View>
+      )}
 
       <Link href="/(tabs)/history" asChild>
         <Pressable accessibilityRole="button" style={styles.reportLink}>
           <Text style={[styles.reportLinkText, { color: colors.accent }]}>
-            Daily nutrition report
+            Daily nutrition history
           </Text>
           <ChevronRight color={colors.accent} size={17} />
         </Pressable>
@@ -212,14 +377,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  macroTrack: {
-    flexDirection: 'row',
-    height: 8,
-    borderRadius: 6,
-    overflow: 'hidden',
-    marginTop: 23,
-  },
-  macroSegment: { flex: 1, opacity: 0.72 },
+  macroTrack: { height: 8, borderRadius: 6, overflow: 'hidden', marginTop: 23 },
+  macroProgress: { height: '100%', borderRadius: 6 },
   trackCaption: { fontSize: 11, marginTop: 9 },
   macroRow: { flexDirection: 'row', gap: 10, marginTop: 12 },
   macroCard: {
@@ -286,6 +445,32 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: 5,
     maxWidth: 260,
+  },
+  retryText: { fontSize: 13, fontWeight: '700', marginTop: 12, padding: 8 },
+  timeline: { borderRadius: 18, paddingHorizontal: 15 },
+  mealSection: { paddingTop: 15 },
+  mealHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingBottom: 8,
+  },
+  mealTitle: { fontSize: 13, fontWeight: '700' },
+  mealCalories: { fontSize: 11 },
+  entryRow: {
+    minHeight: 58,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  entryContent: { flex: 1, justifyContent: 'center', minHeight: 56 },
+  entryName: { fontSize: 13, fontWeight: '600' },
+  entryMeta: { fontSize: 11, marginTop: 3 },
+  removeButton: {
+    width: 42,
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   reportLink: {
     minHeight: 52,

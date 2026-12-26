@@ -1,6 +1,6 @@
 # GYM BRO Architecture
 
-GYM BRO starts as a local-first, mobile-first monorepo. The first milestone establishes navigation, theme foundations, and a versioned SQLite schema; it deliberately does not pretend that food logging, image analysis, or reports are already implemented.
+GYM BRO is a local-first, mobile-first monorepo. The current mobile app supports offline manual logging and date-based summaries. Image analysis and notification-driven reports remain future work.
 
 ## Workspace layout
 
@@ -19,7 +19,7 @@ The mobile app owns presentation, user confirmation, offline persistence, local-
 
 Expo Router provides the three primary destinations: Today, History, and Settings. Reusable components and app theme tokens live outside the route tree. `expo-sqlite` is provided at the application root and initialized with numbered migrations. Food entries store their own nutrition snapshot and ingredient rows so history remains readable if an external catalogue changes. Nutrition source attribution is stored separately.
 
-The initial schema is intentionally ready for subsequent milestones: entries, ingredient breakdowns, nutrition records and sources, saved foods/meals, daily reports, and preferences. Writes that span records will be wrapped in transactions. Photo files will not be retained by default.
+Manual logging reads a small built-in catalogue and stores per-entry nutrient snapshots in SQLite. Starter values are explicitly marked as approximate; they are not represented as verified USDA values. Entries retain their local date, time-zone name/offset, meal, amount, calculation method, and source identifier. History totals are recomputed from persisted entries, so edits and deletes are reflected immediately. The schema also reserves tables for ingredient breakdowns, saved foods/meals, daily reports, and preferences. Photo files are not retained.
 
 ## Backend boundary
 
@@ -30,7 +30,7 @@ Provider credentials belong only in server environment variables. No credential 
 ## Technical risks and mitigations
 
 - **Photo-based portion uncertainty:** represent ranges and confidence, make estimates editable, and require user confirmation before saving.
-- **Nutrition catalogue coverage:** distinguish verified records from estimates, preserve source/reference data, and never silently substitute invented values.
+- **Nutrition catalogue coverage:** the small starter list is an unverified estimate set. Replace or augment it with a licensed or attributed provider before presenting values as verified; never silently relabel estimates as authoritative.
 - **Local day boundaries:** persist UTC timestamps plus the consumed local calendar date and offset/time-zone context; calculate reports deterministically from entries.
 - **Mobile background scheduling:** treat notifications as reminders, not guaranteed midnight execution; regenerate missed reports from persisted entries when the app opens.
 - **Offline and provider failures:** keep manual logging and cached calculations on-device; AI remains an optional online capability.
