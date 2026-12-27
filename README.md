@@ -2,9 +2,9 @@
 
 **Know what you eat.**
 
-GYM BRO is a local-first nutrition tracking app. The current build supports offline manual food search, portion-based macro estimates, meal categorization, editing/removing entries, daily totals, date-based history, CSV sharing, and local history deletion. The Android app uses SQLite and does not require an account or provider keys for those workflows.
+GYM BRO is a local-first nutrition tracking app. It supports an offline USDA-backed food catalogue, casual food entry in English, Banglish, and Bangla, editable portions, meal categorization, daily totals, history, CSV sharing, and local history deletion. Unknown typed descriptions can optionally be understood by Gemini when the owner supplies a Google AI Studio key and explicitly enables online lookup.
 
-The starter food catalogue is intentionally small. Its calorie and macro values are **rough GYM BRO estimates**, not verified nutrition database records; the UI and export identify them as estimates. Image recognition, custom foods, natural-language multi-food entry, richer detailed reports, notifications, verified nutrition-provider integration, and production authentication are not included yet.
+The local catalogue contains USDA Foundation Foods and SR Legacy records plus ingredient-based cooked-dish recipes. All calorie and macro values are **estimates**; cooked recipes and portions can vary, and the UI identifies AI-generated values separately. Food descriptions are sent to Google only when online lookup is enabled with the owner's key and consent. Photos are never sent. On-device photo analysis is not included in this milestone.
 
 ## Requirements
 
@@ -30,9 +30,9 @@ The API workspace currently contains a health endpoint only (it listens on port 
 npm run api:dev
 ```
 
-`.env.example` documents server-side settings reserved for future provider integration. No AI or nutrition provider credentials are needed for offline manual logging.
+`.env.example` documents server-side settings reserved for future backend integration. No AI or nutrition provider credentials are needed for offline logging.
 
-Pushing a tag such as `v0.2.3-m2` builds a debug-signed ARM64 Android preview APK and attaches it to a GitHub prerelease. It is for testing on 64-bit Android devices only—not a Play Store or production release. The APK can be installed from the GitHub prerelease assets; allow installation from the browser or file manager when Android asks.
+Pushing a tag such as `v0.3.0-m3` builds a debug-signed ARM64 Android preview APK and attaches it to a GitHub prerelease. It is for testing on 64-bit Android devices only—not a Play Store or production release. The APK can be installed from the GitHub prerelease assets; allow installation from the browser or file manager when Android asks.
 
 ## Checks
 
@@ -45,6 +45,6 @@ npm run format:check
 
 ## Privacy and scope
 
-There is no AI image upload, analytics, or cloud sync. Photos are not retained. Future photo analysis will require a backend provider credential in a server-side environment; it will never be embedded in the mobile app. Starter nutrition values are estimates and are not medical advice.
+There is no photo analysis, analytics, or cloud sync. Photos are not sent by any feature. Online typed-food understanding is optional and disabled by default; when enabled with consent, typed food text is sent to Google using the owner's key. The key is stored with Expo SecureStore, not in the repository or SQLite. Nutrition and portion values are estimates and are not medical advice.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for design boundaries and risks, and [docs/ROADMAP.md](docs/ROADMAP.md) for the staged implementation plan.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for design boundaries and risks, [docs/ROADMAP.md](docs/ROADMAP.md) for the staged implementation plan, [docs/PHASE1_RECIPES.md](docs/PHASE1_RECIPES.md) for owner-reviewable recipe estimates, and [docs/PHASE2_MANUAL_TESTS.md](docs/PHASE2_MANUAL_TESTS.md) for device testing.

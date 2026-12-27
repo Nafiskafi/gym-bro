@@ -15,13 +15,16 @@ const columns = [
   'fibre_g_estimate',
   'nutrition_method',
   'source_id',
+  'food_id',
+  'per100g_json',
 ];
 
 export async function exportFoodHistoryCsv(db: SQLiteDatabase): Promise<string> {
   const entries = await db.getAllAsync<FoodEntry>(
     `SELECT id, food_name, consumed_at, local_date, meal_category,
             quantity_grams, calories_kcal, protein_grams, carbohydrates_grams,
-            fat_grams, fibre_grams, nutrition_method, source_id, note
+            fat_grams, fibre_grams, nutrition_method, source_id, note,
+            food_id, per100g_json
        FROM food_entries
       ORDER BY local_date DESC, consumed_at DESC`,
   );
@@ -38,6 +41,8 @@ export async function exportFoodHistoryCsv(db: SQLiteDatabase): Promise<string> 
     entry.fibre_grams,
     entry.nutrition_method,
     entry.source_id,
+    entry.food_id,
+    entry.per100g_json,
   ]);
   return [columns, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
@@ -49,6 +54,10 @@ export async function clearFoodHistory(db: SQLiteDatabase): Promise<void> {
     await db.runAsync('DELETE FROM saved_meals');
     await db.runAsync('DELETE FROM saved_foods');
     await db.runAsync('DELETE FROM daily_reports');
+    await db.runAsync('DELETE FROM food_lookup_cache');
+    await db.runAsync('DELETE FROM food_description_cache');
+    await db.runAsync('DELETE FROM pending_food_lookups');
+    await db.runAsync('DELETE FROM custom_foods');
   });
 }
 

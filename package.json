@@ -20,6 +20,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "data:generate": "node scripts/generate-fdc-foods.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

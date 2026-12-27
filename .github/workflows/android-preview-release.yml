@@ -76,5 +76,5 @@ jobs:
               release-artifacts/gym-bro-android-preview.apk \
               --title "GYM BRO $GITHUB_REF_NAME" \
               --prerelease \
-              --notes "Milestone 2 Android preview for ARM64 devices. This release fixes the startup freeze in earlier previews by packaging the production JavaScript bundle. Supports offline manual food search, estimated nutrition, meal logging, editable daily entries, date-based summaries, CSV sharing, and local history deletion. Starter catalogue values are rough estimates, not verified nutrition data. AI photo recognition, notifications, and provider-verified nutrition are not included. This APK is debug-signed and for testing only; it is not a production or Play Store release."
+              --notes "GYM BRO v0.3.0 test pre-release for ARM64 Android. Log food casually in English, Banglish, or Bangla using the offline food list. Optional AI text lookup uses your own Google AI Studio key and sends the typed food description to Google only when enabled with consent. Nutrition values and portions are estimates. Photo analysis is not included. This APK is debug-signed and for testing only; it is not a production or Play Store release."
           fi

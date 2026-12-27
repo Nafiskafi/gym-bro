@@ -17,23 +17,27 @@
 - [x] SQLite persistence and recomputed daily totals
 - [x] Date-based history, CSV sharing, local history deletion
 - [ ] Custom foods and saved meals
-- [ ] Natural-language multi-food entry
+- [x] Exact casual food names and quantities for fast offline entry
 
 ## Milestone 3 — Nutrition database
 
-- [ ] Provider abstraction and verified, attributed catalogue records
-- [x] Small starter catalogue for common South Asian and international foods (rough estimates only)
-- Portion conversions and ingredient-based nutrient calculations
-- Tests for nutrient and serving calculations, including double-count prevention
+- [x] Local USDA Foundation Foods and SR Legacy records with source attribution
+- [x] Cooked South Asian dishes calculated from ingredient recipes
+- [x] Portion conversions and ingredient-based nutrient calculations
+- [x] Tests for nutrient and serving calculations, including double-count prevention
 
-## Milestone 4 — AI food recognition
+## Milestone 4 — Typed description understanding
 
-- Camera and gallery selection with explicit upload disclosure
-- Secure, authenticated API and modular vision provider
-- Structured detection, confidence, plausible quantity ranges, and uncertainty handling
-- Editable confirmation screen before an entry is saved
+- [x] Optional consent-gated understanding of full typed descriptions
+- [x] Owner key in SecureStore and a provider interface that can be replaced
+- [x] Structured, validated results, cached descriptions, and pending confirmation
+- [x] Mocked provider tests and a manual device checklist
 
-## Milestone 5 — Daily reporting
+## Milestone 5 — On-device photo analysis
+
+- On-device photo selection and analysis only; do not upload photos
+
+## Milestone 6 — Daily reporting
 
 - [x] Deterministic local-date daily totals and meal summaries
 - [ ] Daily report snapshots and configured local notifications
@@ -41,13 +45,13 @@
 - Historical reports and configurable local notifications
 - Recovery for reports missed while the app was not running
 
-## Milestone 6 — Quality and optimization
+## Milestone 7 — Quality and optimization
 
 - Device and screen-size testing, accessibility, and error-state polish
 - Image, database, and low-end Android performance work
 - iOS compatibility and regression coverage
 
-## Milestone 7 — Production preparation
+## Milestone 8 — Production preparation
 
 - Production authentication and provider configuration
 - Privacy, security, and data export/deletion review
