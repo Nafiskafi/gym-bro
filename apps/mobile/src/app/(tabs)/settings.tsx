@@ -389,11 +389,12 @@ export default function SettingsScreen(): React.JSX.Element {
         </View>
         <View style={styles.privacyCopy}>
           <Text style={[styles.privacyTitle, { color: colors.text }]}>
-            Your food stays on your device
+            Your food log stays on your device
           </Text>
           <Text style={[styles.privacyDescription, { color: colors.muted }]}>
-            Food photos are never sent. Online text lookup is optional, requires your key
-            and consent, and can be disabled at any time.
+            Food photos are never sent. Optional AI text lookup sends the food description
+            you type to Google when enabled with your key and consent. You can disable it
+            at any time.
           </Text>
         </View>
       </View>
@@ -401,8 +402,8 @@ export default function SettingsScreen(): React.JSX.Element {
         YOUR DATA
       </Text>
       <Text style={[styles.dataDescription, { color: colors.muted }]}>
-        Food history is stored on this device. Nutrition numbers in the starter catalogue
-        are estimates and are included with their source labels in the export.
+        Food history is stored on this device. Nutrition values are estimates and are
+        included with their source labels in the export.
       </Text>
       <Pressable
         accessibilityRole="button"

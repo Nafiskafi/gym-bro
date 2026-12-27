@@ -202,8 +202,8 @@ export default function TodayScreen(): React.JSX.Element {
         accessibilityLabel="Photo food recognition is not available yet"
         onPress={() =>
           Alert.alert(
-            'Photo logging is not ready yet',
-            'Food photo analysis needs a configured, secure AI service. You can log food manually while offline.',
+            'Photo analysis is not included',
+            'This test release supports offline food entry and optional AI text lookup. You can log food manually while offline.',
           )
         }
         style={({ pressed }) => [

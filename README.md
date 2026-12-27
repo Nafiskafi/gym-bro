@@ -2,7 +2,7 @@
 
 **Know what you eat.**
 
-GYM BRO is a local-first nutrition tracking app. It supports an offline USDA-backed food catalogue, fast exact-match casual text entry, editable portions, meal categorization, daily totals, history, CSV sharing, and local history deletion. Unknown typed descriptions can optionally be understood by Gemini when the owner supplies a Google AI Studio key and explicitly enables online lookup.
+GYM BRO is a local-first nutrition tracking app. It supports an offline USDA-backed food catalogue, casual food entry in English, Banglish, and Bangla, editable portions, meal categorization, daily totals, history, CSV sharing, and local history deletion. Unknown typed descriptions can optionally be understood by Gemini when the owner supplies a Google AI Studio key and explicitly enables online lookup.
 
 The local catalogue contains USDA Foundation Foods and SR Legacy records plus ingredient-based cooked-dish recipes. All calorie and macro values are **estimates**; cooked recipes and portions can vary, and the UI identifies AI-generated values separately. Food descriptions are sent to Google only when online lookup is enabled with the owner's key and consent. Photos are never sent. On-device photo analysis is not included in this milestone.
 
@@ -32,7 +32,7 @@ npm run api:dev
 
 `.env.example` documents server-side settings reserved for future backend integration. No AI or nutrition provider credentials are needed for offline logging.
 
-Pushing a tag such as `v0.2.3-m2` builds a debug-signed ARM64 Android preview APK and attaches it to a GitHub prerelease. It is for testing on 64-bit Android devices only—not a Play Store or production release. The APK can be installed from the GitHub prerelease assets; allow installation from the browser or file manager when Android asks.
+Pushing a tag such as `v0.3.0-m3` builds a debug-signed ARM64 Android preview APK and attaches it to a GitHub prerelease. It is for testing on 64-bit Android devices only—not a Play Store or production release. The APK can be installed from the GitHub prerelease assets; allow installation from the browser or file manager when Android asks.
 
 ## Checks
 
@@ -45,6 +45,6 @@ npm run format:check
 
 ## Privacy and scope
 
-There is no AI image upload, analytics, or cloud sync. Photos are not sent by any feature. Online typed-food understanding is optional and disabled by default; only the full typed description and local food ID/name list are sent after the owner enables the feature. The owner key is stored with Expo SecureStore, not in the repository or SQLite. Starter nutrition values are estimates and are not medical advice.
+There is no photo analysis, analytics, or cloud sync. Photos are not sent by any feature. Online typed-food understanding is optional and disabled by default; when enabled with consent, typed food text is sent to Google using the owner's key. The key is stored with Expo SecureStore, not in the repository or SQLite. Nutrition and portion values are estimates and are not medical advice.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for design boundaries and risks, [docs/ROADMAP.md](docs/ROADMAP.md) for the staged implementation plan, [docs/PHASE1_RECIPES.md](docs/PHASE1_RECIPES.md) for owner-reviewable recipe estimates, and [docs/PHASE2_MANUAL_TESTS.md](docs/PHASE2_MANUAL_TESTS.md) for device testing.
