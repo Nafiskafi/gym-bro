@@ -1,4 +1,4 @@
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import {
   Camera,
@@ -33,6 +33,7 @@ const mealSections: { value: MealCategory; label: string }[] = [
 
 export default function TodayScreen(): React.JSX.Element {
   const { colors } = useAppTheme();
+  const router = useRouter();
   const db = useSQLiteContext();
   const [dateKey, setDateKey] = useState(localDateKey(new Date()));
   const [entries, setEntries] = useState<FoodEntry[]>([]);
@@ -208,25 +209,24 @@ export default function TodayScreen(): React.JSX.Element {
         <Text style={styles.photoButtonText}>Take Food Photo</Text>
         <Text style={styles.soonLabel}>COMING LATER</Text>
       </Pressable>
-      <Link href="../food-entry" asChild>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Enter food manually"
-          style={({ pressed }) => [
-            styles.manualButton,
-            {
-              borderColor: colors.border,
-              backgroundColor: pressed ? colors.surfaceSubtle : colors.surface,
-            },
-          ]}
-        >
-          <CirclePlus color={colors.accent} size={20} strokeWidth={2} />
-          <Text style={[styles.manualButtonText, { color: colors.text }]}>
-            Enter Food Manually
-          </Text>
-          <ChevronRight color={colors.muted} size={18} />
-        </Pressable>
-      </Link>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Enter food manually"
+        onPress={() => router.push('/food-entry')}
+        style={({ pressed }) => [
+          styles.manualButton,
+          {
+            borderColor: colors.border,
+            backgroundColor: pressed ? colors.surfaceSubtle : colors.surface,
+          },
+        ]}
+      >
+        <CirclePlus color={colors.accent} size={20} strokeWidth={2} />
+        <Text style={[styles.manualButtonText, { color: colors.text }]}>
+          Enter Food Manually
+        </Text>
+        <ChevronRight color={colors.muted} size={18} />
+      </Pressable>
 
       <View style={styles.timelineHeading}>
         <SectionTitle title="Today's food" detail={`${entries.length} items`} />
