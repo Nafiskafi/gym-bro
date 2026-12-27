@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-export const DATABASE_VERSION = 1;
+export const DATABASE_VERSION = 2;
 
 export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
@@ -142,6 +142,38 @@ export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
         CREATE TABLE preferences (
           key TEXT PRIMARY KEY NOT NULL,
           value TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+      `);
+    }
+
+    if (version.user_version < 2) {
+      await db.execAsync(`
+        ALTER TABLE food_entries ADD COLUMN food_id TEXT;
+        ALTER TABLE food_entries ADD COLUMN per100g_json TEXT;
+
+        CREATE TABLE custom_foods (
+          id TEXT PRIMARY KEY NOT NULL,
+          name TEXT NOT NULL,
+          normalized_name TEXT NOT NULL UNIQUE,
+          aliases_json TEXT NOT NULL DEFAULT '[]',
+          per100g_json TEXT NOT NULL,
+          units_json TEXT NOT NULL DEFAULT '{"g":1}',
+          default_unit TEXT NOT NULL DEFAULT 'g',
+          source TEXT NOT NULL DEFAULT 'user',
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE INDEX custom_foods_normalized_name_idx ON custom_foods(normalized_name);
+
+        CREATE TABLE food_lookup_cache (
+          normalized_name TEXT PRIMARY KEY NOT NULL,
+          food_id TEXT,
+          per100g_json TEXT NOT NULL,
+          units_json TEXT NOT NULL DEFAULT '{"g":1}',
+          default_unit TEXT NOT NULL DEFAULT 'g',
+          source TEXT NOT NULL,
+          created_at TEXT NOT NULL,
           updated_at TEXT NOT NULL
         );
       `);

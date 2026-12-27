@@ -48,18 +48,18 @@ international foods. Each record:
 
 Starting portion weights (editable estimates, keep in the data, not in UI code):
 
-| Food / unit | Grams |
-|---|---|
-| 1 plate cooked rice | 250 |
-| 1 cup cooked rice | 160 |
-| 1 roti | 40 |
-| 1 paratha | 80 |
-| 1 shingara | 60 |
-| 1 bowl dal | 200 |
-| 1 cup tea | 150 |
-| 1 glass (milk, drinks) | 250 |
-| 1 egg | 50 |
-| 1 piece chicken or fish | 80 |
+| Food / unit             | Grams  |
+| ----------------------- | ------ |
+| 1 plate cooked rice     | 250    |
+| 1 cup cooked rice       | 160    |
+| 1 roti                  | 40     |
+| 1 paratha               | 80     |
+| 1 shingara              | 60     |
+| 1 bowl dal              | 200    |
+| 1 cup tea               | 150    |
+| 1 glass (milk, drinks)  | 250    |
+| 1 egg                   | 50     |
+| 1 piece chicken or fish | 80     |
 | 1 tablespoon / teaspoon | 15 / 5 |
 
 Starting recipes: shingara (per 60 g piece): 25 g flour, 30 g potato, 8 g oil.

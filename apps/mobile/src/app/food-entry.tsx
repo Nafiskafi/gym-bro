@@ -1,22 +1,35 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Check, ChevronLeft, Search } from 'lucide-react-native';
+import { Check, ChevronLeft } from 'lucide-react-native';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import {
-  addFoodEntry,
+  addCustomFood,
+  addFoodEntries,
+  listCustomFoods,
   updateFoodEntry,
+  type CustomFood,
   type FoodEntry,
   type MealCategory,
+  type NewFoodEntry,
 } from '@/database/foodEntries';
 import {
+  allFoods,
   calculateNutrition,
-  searchFoods,
-  starterFoods,
+  findFoodById,
   type NutritionRecord,
 } from '@/nutrition/catalog';
+import { parseCasualFoodText, type ParsedFoodItem } from '@/nutrition/parse';
 import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 
 const meals: { value: MealCategory; label: string }[] = [
@@ -27,15 +40,27 @@ const meals: { value: MealCategory; label: string }[] = [
   { value: 'other', label: 'Other' },
 ];
 
+type EditableItem = ParsedFoodItem & {
+  food: NutritionRecord | null;
+  customName?: string;
+  customKcal?: number;
+  customProtein?: number;
+  customCarbs?: number;
+  customFat?: number;
+  customFibre?: number;
+};
+
 export default function FoodEntryScreen(): React.JSX.Element {
   const { entryId } = useLocalSearchParams<{ entryId?: string }>();
   const db = useSQLiteContext();
   const router = useRouter();
   const { colors } = useAppTheme();
-  const [query, setQuery] = useState('');
-  const [selectedFood, setSelectedFood] = useState<NutritionRecord | null>(null);
-  const [quantity, setQuantity] = useState('100');
+  const [text, setText] = useState('');
   const [meal, setMeal] = useState<MealCategory>('other');
+  const [customFoods, setCustomFoods] = useState<CustomFood[]>([]);
+  const [itemOverrides, setItemOverrides] = useState<
+    Record<number, Partial<EditableItem>>
+  >({});
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const saveGuard = useRef(false);
@@ -43,80 +68,144 @@ export default function FoodEntryScreen(): React.JSX.Element {
 
   useFocusEffect(
     useCallback(() => {
-      if (!entryId) return;
       let active = true;
-      void db
-        .getFirstAsync<FoodEntry>(
-          `SELECT id, food_name, consumed_at, local_date, meal_category,
-                  quantity_grams, calories_kcal, protein_grams,
-                  carbohydrates_grams, fat_grams, fibre_grams,
-                  nutrition_method, source_id, note
-             FROM food_entries WHERE id = ?`,
-          entryId,
-        )
-        .then((entry) => {
-          if (!active) return;
-          if (!entry) {
-            setLoadError('This food entry could not be found.');
-            return;
-          }
-          const match = starterFoods.find((food) => food.name === entry.food_name);
-          if (!match) {
-            setLoadError(
-              'This entry uses a custom food that is not available in the starter catalogue.',
-            );
-            return;
-          }
-          setSelectedFood(match);
-          setQuery(match.name);
-          setQuantity(String(entry.quantity_grams));
-          setMeal(entry.meal_category);
+      void listCustomFoods(db)
+        .then((foods) => {
+          if (active) setCustomFoods(foods);
         })
         .catch((error: unknown) => {
-          if (active) {
+          if (active)
             setLoadError(
-              error instanceof Error ? error.message : 'Could not load this entry.',
+              error instanceof Error ? error.message : 'Could not load saved foods.',
             );
-          }
         });
+      if (entryId) {
+        void db
+          .getFirstAsync<
+            FoodEntry & { food_id: string | null; per100g_json: string | null }
+          >(
+            `SELECT id, food_name, consumed_at, local_date, meal_category,
+                    quantity_grams, calories_kcal, protein_grams,
+                    carbohydrates_grams, fat_grams, fibre_grams,
+                    nutrition_method, source_id, note, food_id, per100g_json
+               FROM food_entries WHERE id = ?`,
+            entryId,
+          )
+          .then((entry) => {
+            if (!active) return;
+            if (!entry) return;
+            setText(entry.food_name);
+            setMeal(entry.meal_category);
+            setItemOverrides({
+              0: {
+                grams: entry.quantity_grams,
+              },
+            });
+          });
+      }
       return () => {
         active = false;
       };
     }, [db, entryId]),
   );
 
-  const quantityGrams = Number(quantity);
-  const validQuantity =
-    quantity.trim() !== '' &&
-    Number.isFinite(quantityGrams) &&
-    quantityGrams > 0 &&
-    quantityGrams <= 10000;
-  const preview = useMemo(
-    () =>
-      selectedFood && validQuantity
-        ? calculateNutrition(selectedFood, quantityGrams)
-        : null,
-    [quantityGrams, selectedFood, validQuantity],
-  );
-  const results = useMemo(() => searchFoods(query).slice(0, 6), [query]);
+  const items = useMemo<EditableItem[]>(() => {
+    if (!text.trim()) return [];
+    return parseCasualFoodText(text).map((item, index) => {
+      let food = item.foodId ? (findFoodById(item.foodId) ?? null) : null;
+      if (!food && item.confidence === 'low') {
+        const custom = customFoods.find(
+          (entry) => entry.name.toLocaleLowerCase() === normalize(item.rawText),
+        );
+        if (custom) {
+          food = {
+            id: custom.id,
+            name: custom.name,
+            basis: 'generic-food',
+            caloriesKcal: custom.per100g.kcal,
+            proteinGrams: custom.per100g.protein,
+            carbohydratesGrams: custom.per100g.carbs,
+            fatGrams: custom.per100g.fat,
+            fibreGrams: custom.per100g.fibre,
+            isEstimate: true,
+            aliases: [custom.name],
+            units: { g: 1 },
+            defaultUnit: 'g',
+            source: 'user',
+            per100gSourceId: 'user',
+          };
+        }
+      }
+      return { ...item, food, ...(itemOverrides[index] ?? {}) };
+    });
+  }, [customFoods, itemOverrides, text]);
+
+  const updateItem = (index: number, patch: Partial<EditableItem>) => {
+    setItemOverrides((current) => ({
+      ...current,
+      [index]: { ...(current[index] ?? {}), ...patch },
+    }));
+  };
 
   const submit = async () => {
-    if (!selectedFood || !validQuantity || saving || saveGuard.current) return;
+    if (items.length === 0 || saving || saveGuard.current) return;
     saveGuard.current = true;
     setSaving(true);
     try {
-      if (entryId) {
+      if (entryId && items.length === 1) {
+        const item = items[0];
+        if (!item.food)
+          throw new Error('Set a known food or custom nutrition values before saving.');
         await updateFoodEntry(db, entryId, {
-          food: selectedFood,
-          quantityGrams,
+          food: item.food,
+          quantityGrams: item.grams,
           mealCategory: meal,
         });
       } else {
-        await addFoodEntry(db, {
-          food: selectedFood,
-          quantityGrams,
-          mealCategory: meal,
-        });
+        const inputs: NewFoodEntry[] = [];
+        for (const item of items) {
+          if (!item.food) {
+            const name = (item.customName ?? item.rawText).trim();
+            const kcal = Number(item.customKcal);
+            if (!name || !Number.isFinite(kcal) || kcal < 0) {
+              throw new Error(`Enter a name and nutrition for "${item.rawText}".`);
+            }
+            const custom = await addCustomFood(db, {
+              name,
+              per100g: {
+                kcal,
+                protein: Number(item.customProtein) || 0,
+                carbs: Number(item.customCarbs) || 0,
+                fat: Number(item.customFat) || 0,
+                fibre: Number(item.customFibre) || 0,
+              },
+            });
+            const resolvedFood: NutritionRecord = {
+              id: custom.id,
+              name: custom.name,
+              basis: 'generic-food',
+              caloriesKcal: custom.per100g.kcal,
+              proteinGrams: custom.per100g.protein,
+              carbohydratesGrams: custom.per100g.carbs,
+              fatGrams: custom.per100g.fat,
+              fibreGrams: custom.per100g.fibre,
+              isEstimate: true,
+              aliases: [custom.name],
+              units: { g: 1 },
+              defaultUnit: 'g',
+              source: 'user',
+              per100gSourceId: 'user',
+            };
+            inputs.push({
+              food: resolvedFood,
+              quantityGrams: item.grams,
+              mealCategory: meal,
+            });
+            continue;
+          }
+          inputs.push({ food: item.food, quantityGrams: item.grams, mealCategory: meal });
+        }
+        await addFoodEntries(db, inputs);
       }
       router.back();
     } catch (error) {
@@ -132,7 +221,10 @@ export default function FoodEntryScreen(): React.JSX.Element {
 
   return (
     <Screen>
-      <View style={styles.keyboard}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.keyboard}
+      >
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Go back"
@@ -146,9 +238,8 @@ export default function FoodEntryScreen(): React.JSX.Element {
           {isEditing ? 'Edit food' : 'Add food'}
         </Text>
         <Text style={[styles.subtitle, { color: colors.muted }]}>
-          Search the offline catalogue and adjust the amount you ate.
+          Type what you ate. Everything stays on this device.
         </Text>
-
         {loadError ? (
           <Text
             accessibilityRole="alert"
@@ -158,248 +249,231 @@ export default function FoodEntryScreen(): React.JSX.Element {
           </Text>
         ) : null}
 
-        <Text style={[styles.fieldLabel, { color: colors.text }]}>Food</Text>
-        <View
+        <TextInput
+          accessibilityLabel="Casual food description"
+          autoCapitalize="none"
+          multiline
+          placeholder="e.g. 2 shingara and dudh cha"
+          placeholderTextColor={colors.muted}
+          onChangeText={setText}
           style={[
-            styles.searchBox,
-            { backgroundColor: colors.surface, borderColor: colors.border },
+            styles.largeInput,
+            {
+              color: colors.text,
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            },
           ]}
-        >
-          <Search color={colors.muted} size={18} />
-          <TextInput
-            accessibilityLabel="Search foods"
-            autoCapitalize="none"
-            onChangeText={(text) => {
-              setQuery(text);
-              if (selectedFood?.name !== text) setSelectedFood(null);
-            }}
-            placeholder="Search foods"
-            placeholderTextColor={colors.muted}
-            returnKeyType="search"
-            style={[styles.searchInput, { color: colors.text }]}
-            value={query}
-          />
-        </View>
+          value={text}
+        />
 
-        {!selectedFood ? (
-          <View style={styles.results}>
-            {results.map((food) => (
-              <Pressable
-                key={food.id}
-                accessibilityRole="button"
-                onPress={() => {
-                  setSelectedFood(food);
-                  setQuery(food.name);
-                }}
-                style={({ pressed }) => [
-                  styles.foodResult,
-                  {
-                    borderBottomColor: colors.border,
-                    backgroundColor: pressed ? colors.surfaceSubtle : colors.surface,
-                  },
-                ]}
-              >
-                <View style={styles.foodCopy}>
-                  <Text style={[styles.foodName, { color: colors.text }]}>
-                    {food.name}
-                  </Text>
-                  <Text style={[styles.foodMeta, { color: colors.muted }]}>
-                    {food.basis === 'dish-estimate'
-                      ? 'Approximate cooked-dish estimate'
-                      : 'Approximate generic-food estimate'}
-                  </Text>
-                </View>
-                <Text style={[styles.foodCalories, { color: colors.muted }]}>
-                  {food.caloriesKcal} kcal / 100 g
-                </Text>
-              </Pressable>
-            ))}
-            {results.length === 0 ? (
-              <Text style={[styles.emptySearch, { color: colors.muted }]}>
-                No match in the offline starter catalogue.
-              </Text>
-            ) : null}
-          </View>
-        ) : (
-          <>
-            <View style={[styles.selectedFood, { backgroundColor: colors.accentSoft }]}>
-              <Check color={colors.accent} size={17} />
-              <Text style={[styles.selectedText, { color: colors.accent }]}>
-                {selectedFood.name}
-              </Text>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => {
-                  setSelectedFood(null);
-                  setQuery('');
-                }}
-              >
-                <Text style={[styles.changeText, { color: colors.accent }]}>Change</Text>
-              </Pressable>
-            </View>
-
-            <Text
-              style={[styles.fieldLabel, styles.quantityLabel, { color: colors.text }]}
-            >
-              Amount
-            </Text>
+        {items.map((item, index) => {
+          const nutrition = item.food ? calculateNutrition(item.food, item.grams) : null;
+          return (
             <View
+              key={`${item.rawText}-${index}`}
               style={[
-                styles.quantityInputWrap,
+                styles.itemCard,
                 { backgroundColor: colors.surface, borderColor: colors.border },
               ]}
             >
-              <TextInput
-                accessibilityLabel="Quantity in grams"
-                keyboardType="decimal-pad"
-                onChangeText={setQuantity}
-                selectTextOnFocus
-                style={[styles.quantityInput, { color: colors.text }]}
-                value={quantity}
-              />
-              <Text style={[styles.gramsText, { color: colors.muted }]}>grams</Text>
-            </View>
-            {!validQuantity ? (
-              <Text style={[styles.validation, { color: colors.accent }]}>
-                Enter an amount greater than 0 and no more than 10,000 g.
-              </Text>
-            ) : null}
-
-            <Text style={[styles.fieldLabel, styles.mealLabel, { color: colors.text }]}>
-              Meal
-            </Text>
-            <View style={styles.mealOptions}>
-              {meals.map((option) => {
-                const active = meal === option.value;
-                return (
-                  <Pressable
-                    key={option.value}
-                    accessibilityRole="radio"
-                    accessibilityState={{ checked: active }}
-                    onPress={() => setMeal(option.value)}
-                    style={[
-                      styles.mealOption,
-                      {
-                        backgroundColor: active ? colors.accentSoft : colors.surface,
-                        borderColor: active ? colors.accentSoft : colors.border,
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.mealOptionText,
-                        { color: active ? colors.accent : colors.muted },
-                      ]}
-                    >
-                      {option.label}
+              {item.food ? (
+                <>
+                  <Text style={[styles.itemName, { color: colors.text }]}>
+                    {item.food.name}
+                  </Text>
+                  {item.confidence === 'low' ? (
+                    <Text style={[styles.suggestion, { color: colors.accent }]}>
+                      Did you mean a similar food?
                     </Text>
-                  </Pressable>
-                );
-              })}
+                  ) : null}
+                  <TextInput
+                    accessibilityLabel="Change food"
+                    onChangeText={(value) => {
+                      const normalized = normalize(value);
+                      const replacement = allFoods.find((food) =>
+                        [food.name, ...food.aliases].some(
+                          (alias) => normalize(alias) === normalized,
+                        ),
+                      );
+                      if (replacement) updateItem(index, { food: replacement });
+                    }}
+                    placeholder="Change food"
+                    placeholderTextColor={colors.muted}
+                    style={[
+                      styles.field,
+                      { color: colors.text, borderColor: colors.border },
+                    ]}
+                  />
+                </>
+              ) : (
+                <>
+                  <Text style={[styles.itemName, { color: colors.text }]}>
+                    Not recognised yet
+                  </Text>
+                  <TextInput
+                    accessibilityLabel="Custom food name"
+                    placeholder="Food name"
+                    placeholderTextColor={colors.muted}
+                    onChangeText={(value) => {
+                      updateItem(index, { customName: value });
+                    }}
+                    style={[
+                      styles.field,
+                      { color: colors.text, borderColor: colors.border },
+                    ]}
+                    value={item.customName ?? item.rawText}
+                  />
+                  {[
+                    ['kcal', 'customKcal'],
+                    ['protein g', 'customProtein'],
+                    ['carbs g', 'customCarbs'],
+                    ['fat g', 'customFat'],
+                    ['fibre g', 'customFibre'],
+                  ].map(([label, key]) => (
+                    <TextInput
+                      key={key}
+                      keyboardType="decimal-pad"
+                      placeholder={`${label} per 100 g`}
+                      placeholderTextColor={colors.muted}
+                      onChangeText={(value) =>
+                        updateItem(index, {
+                          [key]: Number(value),
+                        } as Partial<EditableItem>)
+                      }
+                      style={[
+                        styles.field,
+                        { color: colors.text, borderColor: colors.border },
+                      ]}
+                    />
+                  ))}
+                </>
+              )}
+              <View style={styles.quantityRow}>
+                <Text style={[styles.quantityLabel, { color: colors.muted }]}>Grams</Text>
+                <TextInput
+                  accessibilityLabel={`${item.food?.name ?? item.rawText} grams`}
+                  keyboardType="decimal-pad"
+                  onChangeText={(value) =>
+                    updateItem(index, { grams: Number(value) || 0 })
+                  }
+                  style={[
+                    styles.gramsInput,
+                    { color: colors.text, borderColor: colors.border },
+                  ]}
+                  value={String(item.grams)}
+                />
+              </View>
+              {nutrition ? (
+                <Text style={[styles.nutrition, { color: colors.muted }]}>
+                  {nutrition.caloriesKcal} kcal · {nutrition.proteinGrams} g protein ·{' '}
+                  {nutrition.carbohydratesGrams} g carbs · {nutrition.fatGrams} g fat ·
+                  estimate
+                </Text>
+              ) : null}
             </View>
+          );
+        })}
 
-            {preview ? (
-              <View
+        <Text style={[styles.fieldLabel, { color: colors.text }]}>Meal</Text>
+        <View style={styles.mealOptions}>
+          {meals.map((option) => {
+            const active = meal === option.value;
+            return (
+              <Pressable
+                key={option.value}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: active }}
+                onPress={() => setMeal(option.value)}
                 style={[
-                  styles.preview,
-                  { backgroundColor: colors.surface, borderColor: colors.border },
+                  styles.mealOption,
+                  {
+                    backgroundColor: active ? colors.accentSoft : colors.surface,
+                    borderColor: active ? colors.accent : colors.border,
+                  },
                 ]}
               >
-                <Text style={[styles.previewTitle, { color: colors.text }]}>
-                  Approximate nutrition
+                <Text
+                  style={[
+                    styles.mealOptionText,
+                    { color: active ? colors.accent : colors.muted },
+                  ]}
+                >
+                  {option.label}
                 </Text>
-                <Text style={[styles.previewText, { color: colors.muted }]}>
-                  {preview.caloriesKcal} kcal · {preview.proteinGrams} g protein ·{' '}
-                  {preview.carbohydratesGrams} g carbs · {preview.fatGrams} g fat ·{' '}
-                  {preview.fibreGrams} g fibre
-                </Text>
-              </View>
-            ) : null}
+              </Pressable>
+            );
+          })}
+        </View>
 
-            <Text style={[styles.disclaimer, { color: colors.muted }]}>
-              Starter catalogue values are rough estimates, not verified database results.
-              Recipes and preparation vary. This is not medical advice.
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ disabled: !validQuantity || saving }}
-              disabled={!validQuantity || saving}
-              onPress={() => void submit()}
-              style={[
-                styles.saveButton,
-                {
-                  backgroundColor:
-                    !validQuantity || saving ? colors.muted : colors.accent,
-                },
-              ]}
-            >
-              <Check color={colors.white} size={18} />
-              <Text style={styles.saveButtonText}>
-                {saving ? 'Saving…' : isEditing ? 'Save changes' : 'Add to today'}
-              </Text>
-            </Pressable>
-          </>
-        )}
-      </View>
+        <Text style={[styles.disclaimer, { color: colors.muted }]}>
+          All nutrition is estimated. Edit grams if the portion differs.
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: items.length === 0 || saving }}
+          disabled={items.length === 0 || saving}
+          onPress={() => void submit()}
+          style={[
+            styles.saveButton,
+            {
+              backgroundColor:
+                items.length === 0 || saving ? colors.muted : colors.accent,
+            },
+          ]}
+        >
+          <Check color={colors.white} size={18} />
+          <Text style={styles.saveButtonText}>
+            {saving ? 'Saving…' : isEditing ? 'Save changes' : 'Save all'}
+          </Text>
+        </Pressable>
+      </ScrollView>
     </Screen>
   );
 }
 
+function normalize(value: string): string {
+  return value.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 const styles = StyleSheet.create({
-  keyboard: { flex: 1 },
+  keyboard: { flexGrow: 1, paddingBottom: 30 },
   back: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 2 },
   backText: { fontSize: 13, fontWeight: '600' },
   title: { fontSize: 28, lineHeight: 35, fontWeight: '700', marginTop: 9 },
-  subtitle: { fontSize: 13, lineHeight: 19, marginTop: 3, marginBottom: 24 },
-  error: { fontSize: 13, lineHeight: 18, marginBottom: 10 },
-  fieldLabel: { fontSize: 13, fontWeight: '700', marginBottom: 8 },
-  searchBox: {
-    minHeight: 49,
+  subtitle: { fontSize: 13, lineHeight: 19, marginTop: 3, marginBottom: 20 },
+  error: { fontSize: 13, marginBottom: 10 },
+  largeInput: {
+    minHeight: 110,
     borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 13,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 9,
+    borderRadius: 16,
+    padding: 14,
+    fontSize: 16,
+    textAlignVertical: 'top',
   },
-  searchInput: { flex: 1, minHeight: 46, fontSize: 14 },
-  results: { marginTop: 5 },
-  foodResult: {
-    minHeight: 61,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 8,
-  },
-  foodCopy: { flex: 1 },
-  foodName: { fontSize: 13, fontWeight: '600' },
-  foodMeta: { fontSize: 10, marginTop: 3 },
-  foodCalories: { fontSize: 10, textAlign: 'right' },
-  emptySearch: { fontSize: 13, textAlign: 'center', paddingVertical: 22 },
-  selectedFood: {
-    minHeight: 47,
-    borderRadius: 13,
-    paddingHorizontal: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  selectedText: { flex: 1, fontSize: 13, fontWeight: '700' },
-  changeText: { fontSize: 12, fontWeight: '600', padding: 8 },
-  quantityLabel: { marginTop: 22 },
-  quantityInputWrap: {
-    minHeight: 50,
+  itemCard: { borderWidth: 1, borderRadius: 16, padding: 14, marginTop: 10 },
+  itemName: { fontSize: 14, fontWeight: '700' },
+  suggestion: { fontSize: 11, marginTop: 4 },
+  field: {
+    minHeight: 44,
     borderWidth: 1,
-    borderRadius: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    marginTop: 7,
+    fontSize: 13,
   },
-  quantityInput: { flex: 1, minHeight: 48, fontSize: 17, fontWeight: '600' },
-  gramsText: { fontSize: 13 },
-  validation: { fontSize: 11, marginTop: 6 },
-  mealLabel: { marginTop: 20 },
+  quantityRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+  quantityLabel: { flex: 1, fontSize: 12 },
+  gramsInput: {
+    width: 100,
+    minHeight: 44,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    fontSize: 14,
+  },
+  nutrition: { fontSize: 11, lineHeight: 17, marginTop: 9 },
+  fieldLabel: { fontSize: 13, fontWeight: '700', marginTop: 18, marginBottom: 8 },
   mealOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
   mealOption: {
     minHeight: 36,
@@ -409,9 +483,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   mealOptionText: { fontSize: 11, fontWeight: '600' },
-  preview: { borderWidth: 1, borderRadius: 15, padding: 13, marginTop: 20 },
-  previewTitle: { fontSize: 12, fontWeight: '700' },
-  previewText: { fontSize: 11, lineHeight: 17, marginTop: 5 },
   disclaimer: { fontSize: 10, lineHeight: 15, marginTop: 12 },
   saveButton: {
     minHeight: 52,
