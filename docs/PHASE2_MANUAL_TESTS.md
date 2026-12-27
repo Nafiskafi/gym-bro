@@ -3,16 +3,26 @@
 ## Offline and exact local matches
 
 1. Enable airplane mode and leave Online food lookup disabled with no saved key.
-2. Enter each description and confirm the local result appears without an "Understanding…" request:
+2. Enter `mango`; confirm the default portion is one whole fruit (200 g).
+3. Enter each description and confirm the local food, portion and estimated kcal appear
+   immediately:
+   - `milk`
+   - `banana`
+   - `paratha`
+   - `piyaju`
+   - `daal`
+   - `ekta dim`
+   - `duita ruti ar daal`
+   - `rice with dal`
    - `1 plate rice`
    - `2 roti and 1 egg`
    - `2 shingara`
    - `dudh cha`
    - `200g chicken`
-3. Enter `asdfgh`; confirm it has no local food match and is not assigned a tiny portion.
-4. Enter a likely typo such as `mangoo`; confirm it remains a suggestion or manual item rather than
+4. Enter `asdfgh`; confirm it has no local food match and is not assigned a tiny portion.
+5. Enter a likely typo such as `mangoo`; confirm it remains a suggestion or manual item rather than
    being silently assigned a food.
-5. Enter `fried triangle snack with potato inside` and `rice mixed with lentils, yellow and soft`
+6. Enter `fried triangle snack with potato inside` and `rice mixed with lentils, yellow and soft`
    with no key or with lookup disabled. Confirm the full text stays in the editor, no request is
    made, and manual entry remains available.
 

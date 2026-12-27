@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { calculateNutrition, findFoodById } from './catalog';
-import { parseCasualFoodText } from './parse';
+import { allFoods, calculateNutrition, findFoodById } from './catalog';
+import { needsOnlineFoodUnderstanding, parseCasualFoodText } from './parse';
 
 describe('casual food parser', () => {
   it('parses 1 plate rice', () => {
@@ -76,5 +76,69 @@ describe('casual food parser', () => {
   it('does not auto-accept fuzzy suggestions', () => {
     const [item] = parseCasualFoodText('mangoo');
     expect(item.foodId).toBeNull();
+  });
+
+  it.each([
+    ['mango', [{ alias: 'mango', grams: 200, kcal: 120 }]],
+    ['milk', [{ alias: 'milk', grams: 250, kcal: 150 }]],
+    ['banana', [{ alias: 'banana', grams: 118, kcal: 114.5 }]],
+    ['paratha', [{ alias: 'paratha', grams: 80, kcal: 260.8 }]],
+    ['piyaju', [{ alias: 'piyaju', grams: 60, kcal: 162.4 }]],
+    ['daal', [{ alias: 'daal', grams: 200, kcal: 232 }]],
+    ['ekta dim', [{ alias: 'dim', grams: 50, kcal: 71.5 }]],
+    [
+      'duita ruti ar daal',
+      [
+        { alias: 'ruti', grams: 80, kcal: 237.6 },
+        { alias: 'daal', grams: 200, kcal: 232 },
+      ],
+    ],
+    [
+      'rice with dal',
+      [
+        { alias: 'rice', grams: 250, kcal: 325 },
+        { alias: 'dal', grams: 200, kcal: 232 },
+      ],
+    ],
+  ])('matches "%s" offline with expected foods, grams and kcal', (text, expected) => {
+    const items = parseCasualFoodText(text);
+    expect(items).toHaveLength(expected.length);
+    expect(
+      items.map((item, index) => {
+        expect(item.foodId).not.toBeNull();
+        const food = findFoodById(item.foodId ?? '');
+        expect(food).toBeDefined();
+        expect(food?.aliases.map((alias) => alias.toLocaleLowerCase())).toContain(
+          expected[index].alias,
+        );
+        return {
+          alias: expected[index].alias,
+          grams: item.grams,
+          kcal: food ? calculateNutrition(food, item.grams).caloriesKcal : null,
+        };
+      }),
+    ).toEqual(expected);
+  });
+
+  it('gives every food a useful default portion and mango one whole fruit', () => {
+    expect(
+      allFoods.every(
+        (food) =>
+          Number.isFinite(food.units[food.defaultUnit]) &&
+          food.units[food.defaultUnit] > 1,
+      ),
+    ).toBe(true);
+    expect(parseCasualFoodText('mango')[0].grams).toBe(200);
+  });
+
+  it('keeps failed local matches eligible for online understanding', () => {
+    expect(needsOnlineFoodUnderstanding(parseCasualFoodText('mangoo'))).toBe(true);
+    expect(
+      needsOnlineFoodUnderstanding(parseCasualFoodText('fried triangle snack')),
+    ).toBe(true);
+    expect(needsOnlineFoodUnderstanding(parseCasualFoodText('mango'))).toBe(false);
+    expect(needsOnlineFoodUnderstanding(parseCasualFoodText('rice with dal'))).toBe(
+      false,
+    );
   });
 });

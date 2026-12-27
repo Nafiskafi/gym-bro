@@ -372,8 +372,8 @@ const foods = entries.map((row) => {
       fat: round(nutrients.fat),
       fibre: roundOrNull(nutrients.fibre),
     },
-    units: { g: 1, kg: 1000 },
-    defaultUnit: 'g',
+    units: { g: 1, kg: 1000, serving: 100 },
+    defaultUnit: 'serving',
     source: row.fdc_id,
   };
 });
@@ -395,8 +395,8 @@ function findForRecipe(terms) {
       fat: round(nutrients.fat),
       fibre: roundOrNull(nutrients.fibre),
     },
-    units: { g: 1, kg: 1000 },
-    defaultUnit: 'g',
+    units: { g: 1, kg: 1000, serving: 100 },
+    defaultUnit: 'serving',
     source: record.fdc_id,
   };
   foods.push(food);
@@ -668,7 +668,7 @@ const recipes = [
   recipeFood(
     'recipe-begun-bhaji',
     'Begun bhaji',
-    ['begun bhaji', 'beguni', 'বেগুন ভাজি'],
+    ['begun bhaji', 'বেগুন ভাজি'],
     100,
     'piece',
     { piece: 100, g: 1, kg: 1000 },
@@ -797,6 +797,23 @@ const recipes = [
       },
     ],
   ),
+  recipeFood(
+    'recipe-piyaju',
+    'Piyaju',
+    ['piyaju', 'pyaju', 'piaju', 'পিয়াজু'],
+    60,
+    'piece',
+    { piece: 60, g: 1, kg: 1000 },
+    [
+      { label: 'lentils', grams: 25, terms: ['Lentils, dry', 'Lentils, raw'] },
+      { label: 'onion', grams: 10, terms: ['Onions, raw', 'Onion, raw'] },
+      {
+        label: 'vegetable oil',
+        grams: 8,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
+    ],
+  ),
 ];
 
 const missingRecipeIngredients = [];
@@ -835,12 +852,18 @@ if (rice) {
 }
 addAliases(findGeneratedFood(['Flour, wheat, all-purpose']), ['flour']);
 const roti = findGeneratedFood(['Bread, chapati or roti, plain, commercially prepared']);
-addAliases(roti, ['roti', 'chapati', 'রুটি']);
+addAliases(roti, ['roti', 'ruti', 'chapati', 'রুটি']);
 if (roti) {
   roti.defaultUnit = 'piece';
   roti.units = { ...roti.units, piece: 40 };
 }
-addAliases(findGeneratedFood(['Lentils, mature seeds, cooked']), ['dal', 'daal', 'ডাল']);
+const lentils = foods.find(
+  (food) => food.name === 'Lentils, mature seeds, cooked, boiled, without salt',
+);
+if (!lentils) throw new Error('Cooked USDA lentil record is missing.');
+addAliases(lentils, ['dal', 'daal', 'ডাল']);
+lentils.defaultUnit = 'bowl';
+lentils.units = { ...lentils.units, bowl: 200 };
 addAliases(findGeneratedFood(['Egg, whole, raw, fresh']), ['egg', 'dim', 'ডিম']);
 const egg = findGeneratedFood(['Egg, whole, raw, fresh']);
 if (egg) {
@@ -854,6 +877,37 @@ if (chicken) {
   chicken.units = { ...chicken.units, piece: 80 };
 }
 addAliases(findGeneratedFood(['Mangos, raw']), ['mango', 'আম']);
+const mango = findGeneratedFood(['Mangos, raw']);
+if (mango) {
+  mango.defaultUnit = 'fruit';
+  mango.units = { ...mango.units, fruit: 200 };
+}
+const banana = findGeneratedFood([
+  'Bananas, ripe and slightly ripe, raw',
+  'Bananas, raw',
+]);
+addAliases(banana, ['banana', 'kola', 'কলা']);
+if (banana) {
+  banana.defaultUnit = 'piece';
+  banana.units = { ...banana.units, piece: 118 };
+}
+const milk = findGeneratedFood([
+  'Milk, whole, 3.25% milkfat, with added vitamin D',
+  'Milk, whole',
+]);
+addAliases(milk, ['milk', 'দুধ']);
+if (milk) {
+  milk.defaultUnit = 'glass';
+  milk.units = { ...milk.units, glass: 250 };
+}
+const paratha = findGeneratedFood([
+  'Bread, paratha, whole wheat, commercially prepared, frozen',
+]);
+addAliases(paratha, ['paratha', 'porota', 'পরোটা']);
+if (paratha) {
+  paratha.defaultUnit = 'piece';
+  paratha.units = { ...paratha.units, piece: 80 };
+}
 addAliases(findGeneratedFood(['Fish, herring, Atlantic, raw']), ['atlantic herring']);
 addAliases(findGeneratedFood(['spinach, raw']), ['shak', 'শাক']);
 
@@ -866,6 +920,12 @@ if (foods.length < 250) {
 const sourceById = new Map(allFoods.map((food) => [String(food.fdc_id), food]));
 const foodIds = new Set(foods.map((food) => food.id));
 for (const food of foods) {
+  const defaultGrams = food.units[food.defaultUnit];
+  if (!Number.isFinite(defaultGrams) || defaultGrams <= 1) {
+    throw new Error(
+      `Food ${food.id} has an unusable one-unit default (${food.defaultUnit}: ${defaultGrams} g).`,
+    );
+  }
   if (food.source === 'recipe') {
     if (!food.cookedWeight || !food.recipe?.length) {
       throw new Error(`Recipe ${food.id} is missing its cooked weight or ingredients.`);

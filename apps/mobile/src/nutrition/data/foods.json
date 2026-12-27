@@ -7,8 +7,8 @@
       "Restaurant Chinese fried rice without meat"
     ],
     "per100g": { "kcal": 174, "protein": 3.8, "carbs": 32.5, "fat": 3.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "334536"
   },
   {
@@ -16,8 +16,8 @@
     "name": "Flour, rice, white, unenriched",
     "aliases": ["Flour, rice, white, unenriched", "Flour rice white unenriched"],
     "per100g": { "kcal": 359, "protein": 6.9, "carbs": 79.8, "fat": 1.3, "fibre": 0.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "790214"
   },
   {
@@ -31,8 +31,8 @@
       "fat": 3.9,
       "fibre": null
     },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1104812"
   },
   {
@@ -40,8 +40,8 @@
     "name": "Flour, rice, glutinous",
     "aliases": ["Flour, rice, glutinous", "Flour rice glutinous"],
     "per100g": { "kcal": 358, "protein": 6.7, "carbs": 80.1, "fat": 1.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1104867"
   },
   {
@@ -52,8 +52,8 @@
       "Rice brown long grain unenriched raw"
     ],
     "per100g": { "kcal": 368.4, "protein": 7.3, "carbs": 76.7, "fat": 3.3, "fibre": 3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2512380"
   },
   {
@@ -64,8 +64,8 @@
       "Rice white long grain unenriched raw"
     ],
     "per100g": { "kcal": 369.6, "protein": 7, "carbs": 80.3, "fat": 1, "fibre": 0.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2512381"
   },
   {
@@ -79,8 +79,8 @@
       "fat": 1.7,
       "fibre": 4.3
     },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2710821"
   },
   {
@@ -88,8 +88,8 @@
     "name": "Rice, black, unenriched, raw",
     "aliases": ["Rice, black, unenriched, raw", "Rice black unenriched raw"],
     "per100g": { "kcal": 360.5, "protein": 7.6, "carbs": 77.2, "fat": 3.4, "fibre": 4.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2710825"
   },
   {
@@ -97,8 +97,8 @@
     "name": "Rice, red, unenriched, dry, raw",
     "aliases": ["Rice, red, unenriched, dry, raw", "Rice red unenriched dry raw"],
     "per100g": { "kcal": 360, "protein": 8.6, "carbs": 76.2, "fat": 3.4, "fibre": 4.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2710838"
   },
   {
@@ -106,8 +106,8 @@
     "name": "Brown rice, puffed, organic",
     "aliases": ["Brown rice, puffed, organic", "Brown rice puffed organic"],
     "per100g": { "kcal": 384.5, "protein": 7.5, "carbs": 82.3, "fat": 2.8, "fibre": 2.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2779248"
   },
   {
@@ -121,8 +121,8 @@
       "fat": 1.9,
       "fibre": null
     },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2644283"
   },
   {
@@ -130,8 +130,8 @@
     "name": "Lentils, sprouted, raw",
     "aliases": ["Lentils, sprouted, raw", "Lentils sprouted raw"],
     "per100g": { "kcal": 106, "protein": 9, "carbs": 22.1, "fat": 0.6, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168427"
   },
   {
@@ -142,8 +142,8 @@
       "Lentils sprouted cooked stir-fried without salt"
     ],
     "per100g": { "kcal": 101, "protein": 8.8, "carbs": 21.3, "fat": 0.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168428"
   },
   {
@@ -154,8 +154,8 @@
       "Lentils sprouted cooked stir-fried with salt"
     ],
     "per100g": { "kcal": 101, "protein": 8.8, "carbs": 21.3, "fat": 0.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168551"
   },
   {
@@ -166,8 +166,8 @@
       "Soup lentil with ham canned ready-to-serve"
     ],
     "per100g": { "kcal": 56, "protein": 3.7, "carbs": 8.2, "fat": 1.1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171549"
   },
   {
@@ -175,8 +175,8 @@
     "name": "SMART SOUP, French Lentil",
     "aliases": ["SMART SOUP, French Lentil", "SMART SOUP French Lentil"],
     "per100g": { "kcal": 53, "protein": 2.9, "carbs": 9.5, "fat": 1.1, "fibre": 2.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171577"
   },
   {
@@ -184,8 +184,8 @@
     "name": "Lentils, raw",
     "aliases": ["Lentils, raw", "Lentils raw"],
     "per100g": { "kcal": 352, "protein": 24.6, "carbs": 63.4, "fat": 1.1, "fibre": 10.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172420"
   },
   {
@@ -193,11 +193,14 @@
     "name": "Lentils, mature seeds, cooked, boiled, without salt",
     "aliases": [
       "Lentils, mature seeds, cooked, boiled, without salt",
-      "Lentils mature seeds cooked boiled without salt"
+      "Lentils mature seeds cooked boiled without salt",
+      "dal",
+      "daal",
+      "ডাল"
     ],
     "per100g": { "kcal": 116, "protein": 9, "carbs": 20.1, "fat": 0.4, "fibre": 7.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100, "bowl": 200 },
+    "defaultUnit": "bowl",
     "source": "172421"
   },
   {
@@ -205,8 +208,8 @@
     "name": "Lentils, pink or red, raw",
     "aliases": ["Lentils, pink or red, raw", "Lentils pink or red raw"],
     "per100g": { "kcal": 358, "protein": 23.9, "carbs": 63.1, "fat": 2.2, "fibre": 10.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174284"
   },
   {
@@ -217,8 +220,8 @@
       "Lentils mature seeds cooked boiled with salt"
     ],
     "per100g": { "kcal": 114, "protein": 9, "carbs": 19.5, "fat": 0.4, "fibre": 7.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175254"
   },
   {
@@ -229,8 +232,8 @@
       "Beef chuck shoulder clod shoulder tender medallion separable lean and fat trimmed to 0\" fat choice raw"
     ],
     "per100g": { "kcal": 145, "protein": 20.5, "carbs": 0, "fat": 6.4, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172122"
   },
   {
@@ -241,8 +244,8 @@
       "Beef chuck shoulder clod shoulder tender medallion separable lean and fat trimmed to 0\" fat select cooked grilled"
     ],
     "per100g": { "kcal": 172, "protein": 26.5, "carbs": 0.3, "fat": 6.4, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172136"
   },
   {
@@ -253,8 +256,8 @@
       "Beef chuck shoulder clod shoulder tender medallion separable lean and fat trimmed to 0\" fat choice cooked grilled"
     ],
     "per100g": { "kcal": 181, "protein": 26.1, "carbs": 0, "fat": 7.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173355"
   },
   {
@@ -265,8 +268,8 @@
       "Beef chuck shoulder clod shoulder tender medallion separable lean and fat trimmed to 0\" fat select raw"
     ],
     "per100g": { "kcal": 142, "protein": 20.9, "carbs": 0, "fat": 5.8, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173356"
   },
   {
@@ -277,8 +280,8 @@
       "Beef chuck shoulder clod shoulder tender medallion separable lean and fat trimmed to 0\" fat all grades raw"
     ],
     "per100g": { "kcal": 144, "protein": 20.5, "carbs": 0, "fat": 6.2, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173365"
   },
   {
@@ -289,8 +292,8 @@
       "Beef chuck shoulder clod shoulder tender medallion separable lean and fat trimmed to 0\" fat all grades cooked grilled"
     ],
     "per100g": { "kcal": 177, "protein": 26.2, "carbs": 0, "fat": 7.2, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173366"
   },
   {
@@ -301,8 +304,8 @@
       "Egg whole raw frozen pasteurized"
     ],
     "per100g": { "kcal": 150, "protein": 12.3, "carbs": 0.9, "fat": 10.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "323604"
   },
   {
@@ -313,8 +316,8 @@
       "Egg white raw frozen pasteurized"
     ],
     "per100g": { "kcal": 48, "protein": 10.1, "carbs": 0.7, "fat": 0.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "323697"
   },
   {
@@ -322,8 +325,8 @@
     "name": "Egg, white, dried",
     "aliases": ["Egg, white, dried", "Egg white dried"],
     "per100g": { "kcal": 376, "protein": 79.9, "carbs": 6, "fat": 0.7, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "323793"
   },
   {
@@ -331,8 +334,8 @@
     "name": "Egg, whole, dried",
     "aliases": ["Egg, whole, dried", "Egg whole dried"],
     "per100g": { "kcal": 575, "protein": 48.1, "carbs": 1.9, "fat": 39.8, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "329490"
   },
   {
@@ -340,8 +343,8 @@
     "name": "Egg, yolk, raw, frozen, pasteurized",
     "aliases": ["Egg, yolk, raw, frozen, pasteurized", "Egg yolk raw frozen pasteurized"],
     "per100g": { "kcal": 296, "protein": 15.6, "carbs": 0.6, "fat": 25.1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "329596"
   },
   {
@@ -349,8 +352,8 @@
     "name": "Egg, yolk, dried",
     "aliases": ["Egg, yolk, dried", "Egg yolk dried"],
     "per100g": { "kcal": 654, "protein": 34.2, "carbs": 1.1, "fat": 55.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "329716"
   },
   {
@@ -358,8 +361,8 @@
     "name": "Eggs, Grade A, Large, egg white",
     "aliases": ["Eggs, Grade A, Large, egg white", "Eggs Grade A Large egg white"],
     "per100g": { "kcal": 55, "protein": 10.7, "carbs": 2.4, "fat": 0, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "747997"
   },
   {
@@ -367,8 +370,8 @@
     "name": "Eggs, Grade A, Large, egg yolk",
     "aliases": ["Eggs, Grade A, Large, egg yolk", "Eggs Grade A Large egg yolk"],
     "per100g": { "kcal": 334, "protein": 16.2, "carbs": 1, "fat": 28.8, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "748236"
   },
   {
@@ -376,8 +379,8 @@
     "name": "Eggs, Grade A, Large, egg whole",
     "aliases": ["Eggs, Grade A, Large, egg whole", "Eggs Grade A Large egg whole"],
     "per100g": { "kcal": 148, "protein": 12.4, "carbs": 1, "fat": 10, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "748967"
   },
   {
@@ -385,8 +388,8 @@
     "name": "Eggplant, raw",
     "aliases": ["Eggplant, raw", "Eggplant raw"],
     "per100g": { "kcal": 22.4, "protein": 0.9, "carbs": 5.4, "fat": 0.1, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2685577"
   },
   {
@@ -397,8 +400,8 @@
       "Chicken broilers or fryers drumstick meat only cooked braised"
     ],
     "per100g": { "kcal": 156, "protein": 23.9, "carbs": 0, "fat": 6, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "331897"
   },
   {
@@ -409,8 +412,8 @@
       "Chicken broiler or fryers breast skinless boneless meat only cooked braised"
     ],
     "per100g": { "kcal": 166, "protein": 32.1, "carbs": 0, "fat": 3.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "331960"
   },
   {
@@ -421,8 +424,8 @@
       "Chicken ground with additives raw"
     ],
     "per100g": { "kcal": 138.1, "protein": 17.9, "carbs": 0, "fat": 7.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2514746"
   },
   {
@@ -437,7 +440,7 @@
       "মুরগি"
     ],
     "per100g": { "kcal": 112.2, "protein": 22.5, "carbs": 0, "fat": 1.9, "fibre": null },
-    "units": { "g": 1, "kg": 1000, "piece": 80 },
+    "units": { "g": 1, "kg": 1000, "serving": 100, "piece": 80 },
     "defaultUnit": "piece",
     "source": "2646170"
   },
@@ -449,8 +452,8 @@
       "Chicken thigh boneless skinless raw"
     ],
     "per100g": { "kcal": 149.3, "protein": 18.6, "carbs": 0, "fat": 7.9, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2646171"
   },
   {
@@ -464,8 +467,8 @@
       "fat": 2.5,
       "fibre": null
     },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2759004"
   },
   {
@@ -476,8 +479,8 @@
       "Restaurant Latino chicken and rice entree prepared"
     ],
     "per100g": { "kcal": 174, "protein": 12, "carbs": 20, "fat": 5.1, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167659"
   },
   {
@@ -485,8 +488,8 @@
     "name": "Restaurant, Chinese, lemon chicken",
     "aliases": ["Restaurant, Chinese, lemon chicken", "Restaurant Chinese lemon chicken"],
     "per100g": { "kcal": 252, "protein": 11.9, "carbs": 20.6, "fat": 13.6, "fibre": 1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167674"
   },
   {
@@ -497,8 +500,8 @@
       "Restaurant Chinese general tso's chicken"
     ],
     "per100g": { "kcal": 295, "protein": 12.9, "carbs": 24, "fat": 16.4, "fibre": 0.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167675"
   },
   {
@@ -509,8 +512,8 @@
       "Restaurant Chinese kung pao chicken"
     ],
     "per100g": { "kcal": 129, "protein": 9.8, "carbs": 6.9, "fat": 7, "fibre": 1.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167676"
   },
   {
@@ -518,8 +521,8 @@
     "name": "Frankfurter, beef, unheated",
     "aliases": ["Frankfurter, beef, unheated", "Frankfurter beef unheated"],
     "per100g": { "kcal": 314, "protein": 11.7, "carbs": 2.9, "fat": 28, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "323121"
   },
   {
@@ -530,8 +533,8 @@
       "Beef loin tenderloin roast separable lean only boneless trimmed to 0\" fat select cooked roasted"
     ],
     "per100g": { "kcal": 176, "protein": 27.7, "carbs": 0, "fat": 6.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746758"
   },
   {
@@ -542,8 +545,8 @@
       "Beef loin top loin steak boneless lip-on separable lean only trimmed to 1/8\" fat choice raw"
     ],
     "per100g": { "kcal": 155, "protein": 22.8, "carbs": 0, "fat": 6.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746759"
   },
   {
@@ -554,8 +557,8 @@
       "Beef round eye of round roast boneless separable lean only trimmed to 0\" fat select raw"
     ],
     "per100g": { "kcal": 122, "protein": 23.4, "carbs": 0, "fat": 2.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746760"
   },
   {
@@ -566,8 +569,8 @@
       "Beef round top round roast boneless separable lean only trimmed to 0\" fat select raw"
     ],
     "per100g": { "kcal": 123, "protein": 23.7, "carbs": 0, "fat": 2.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746761"
   },
   {
@@ -578,8 +581,8 @@
       "Beef short loin porterhouse steak separable lean only trimmed to 1/8\" fat select raw"
     ],
     "per100g": { "kcal": 145, "protein": 22.7, "carbs": 0, "fat": 5.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746762"
   },
   {
@@ -590,8 +593,8 @@
       "Beef short loin t-bone steak bone-in separable lean only trimmed to 1/8\" fat choice cooked grilled"
     ],
     "per100g": { "kcal": 219, "protein": 27.3, "carbs": 0, "fat": 11.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746763"
   },
   {
@@ -602,8 +605,8 @@
       "Sausage breakfast sausage beef pre-cooked unprepared"
     ],
     "per100g": { "kcal": 328, "protein": 13.3, "carbs": 3.4, "fat": 28.7, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746779"
   },
   {
@@ -614,8 +617,8 @@
       "Beef ground 90% lean meat / 10% fat raw"
     ],
     "per100g": { "kcal": 190.1, "protein": 18.2, "carbs": 0, "fat": 12.9, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2514743"
   },
   {
@@ -626,8 +629,8 @@
       "Beef ground 80% lean meat / 20% fat raw"
     ],
     "per100g": { "kcal": 247.8, "protein": 17.5, "carbs": 0, "fat": 19.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2514744"
   },
   {
@@ -638,8 +641,8 @@
       "Lambsquarters cooked boiled drained with salt"
     ],
     "per100g": { "kcal": 32, "protein": 3.2, "carbs": 5, "fat": 0.7, "fibre": 2.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168534"
   },
   {
@@ -650,8 +653,8 @@
       "Lambsquarters raw Northern Plains Indians"
     ],
     "per100g": { "kcal": 47, "protein": 4.2, "carbs": 7, "fat": 0.3, "fibre": 6.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168995"
   },
   {
@@ -659,8 +662,8 @@
     "name": "Lambsquarters, raw",
     "aliases": ["Lambsquarters, raw", "Lambsquarters raw"],
     "per100g": { "kcal": 43, "protein": 4.2, "carbs": 7.3, "fat": 0.8, "fibre": 4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169244"
   },
   {
@@ -671,8 +674,8 @@
       "Lambsquarters cooked boiled drained without salt"
     ],
     "per100g": { "kcal": 32, "protein": 3.2, "carbs": 5, "fat": 0.7, "fibre": 2.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169245"
   },
   {
@@ -683,8 +686,8 @@
       "Lambsquarters steamed Northern Plains Indians"
     ],
     "per100g": { "kcal": 48, "protein": 4.1, "carbs": 7.5, "fat": 0.2, "fibre": 5.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169815"
   },
   {
@@ -695,8 +698,8 @@
       "Lamb composite of trimmed retail cuts separable lean and fat trimmed to 1/4\" fat choice raw"
     ],
     "per100g": { "kcal": 267, "protein": 16.9, "carbs": 0, "fat": 21.6, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172479"
   },
   {
@@ -707,8 +710,8 @@
       "Lamb composite of trimmed retail cuts separable lean and fat trimmed to 1/4\" fat choice cooked"
     ],
     "per100g": { "kcal": 294, "protein": 24.5, "carbs": 0, "fat": 20.9, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172480"
   },
   {
@@ -719,8 +722,8 @@
       "Lamb foreshank separable lean and fat trimmed to 1/4\" fat choice raw"
     ],
     "per100g": { "kcal": 201, "protein": 18.9, "carbs": 0, "fat": 13.4, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172481"
   },
   {
@@ -731,8 +734,8 @@
       "Lamb foreshank separable lean and fat trimmed to 1/4\" fat choice cooked braised"
     ],
     "per100g": { "kcal": 243, "protein": 28.4, "carbs": 0, "fat": 13.5, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172482"
   },
   {
@@ -743,8 +746,8 @@
       "Lamb foreshank separable lean only trimmed to 1/4\" fat choice raw"
     ],
     "per100g": { "kcal": 120, "protein": 21.1, "carbs": 0, "fat": 3.3, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172483"
   },
   {
@@ -752,8 +755,8 @@
     "name": "Mutton, cooked, roasted (Navajo)",
     "aliases": ["Mutton, cooked, roasted (Navajo)", "Mutton cooked roasted Navajo"],
     "per100g": { "kcal": 234, "protein": 33.4, "carbs": 0.1, "fat": 11.1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167634"
   },
   {
@@ -764,8 +767,8 @@
       "Tortilla includes plain and from mutton sandwich Navajo"
     ],
     "per100g": { "kcal": 237, "protein": 7.3, "carbs": 49.9, "fat": 1, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168041"
   },
   {
@@ -776,8 +779,8 @@
       "Stew dumpling with mutton Navajo"
     ],
     "per100g": { "kcal": 101, "protein": 8.7, "carbs": 8, "fat": 3.8, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168042"
   },
   {
@@ -785,8 +788,8 @@
     "name": "Stew, hominy with mutton (Navajo)",
     "aliases": ["Stew, hominy with mutton (Navajo)", "Stew hominy with mutton Navajo"],
     "per100g": { "kcal": 83, "protein": 6.7, "carbs": 9.4, "fat": 2.1, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168043"
   },
   {
@@ -794,8 +797,8 @@
     "name": "Stew, mutton, corn, squash (Navajo)",
     "aliases": ["Stew, mutton, corn, squash (Navajo)", "Stew mutton corn squash Navajo"],
     "per100g": { "kcal": 103, "protein": 8.6, "carbs": 7.3, "fat": 4.3, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168044"
   },
   {
@@ -803,8 +806,8 @@
     "name": "Fish, haddock, raw",
     "aliases": ["Fish, haddock, raw", "Fish haddock raw"],
     "per100g": { "kcal": 74, "protein": 16.3, "carbs": 0, "fat": 0.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "333374"
   },
   {
@@ -812,8 +815,8 @@
     "name": "Fish, pollock, raw",
     "aliases": ["Fish, pollock, raw", "Fish pollock raw"],
     "per100g": { "kcal": 56, "protein": 12.3, "carbs": 0, "fat": 0.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "333476"
   },
   {
@@ -824,8 +827,8 @@
       "Fish tuna light canned in water drained solids"
     ],
     "per100g": { "kcal": 90, "protein": 19, "carbs": 0.1, "fat": 0.9, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "334194"
   },
   {
@@ -836,8 +839,8 @@
       "Fish salmon sockeye wild caught raw"
     ],
     "per100g": { "kcal": 136.2, "protein": 22.3, "carbs": 0, "fat": 4.9, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2684440"
   },
   {
@@ -848,8 +851,8 @@
       "Fish salmon Atlantic farm raised raw"
     ],
     "per100g": { "kcal": 203.1, "protein": 20.3, "carbs": 0, "fat": 13.1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2684441"
   },
   {
@@ -857,8 +860,8 @@
     "name": "Fish, tilapia, farm raised, raw",
     "aliases": ["Fish, tilapia, farm raised, raw", "Fish tilapia farm raised raw"],
     "per100g": { "kcal": 100, "protein": 19, "carbs": 0, "fat": 2.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2684442"
   },
   {
@@ -869,8 +872,8 @@
       "Fish cod Atlantic wild caught raw"
     ],
     "per100g": { "kcal": 70.5, "protein": 16.1, "carbs": 0, "fat": 0.7, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2684444"
   },
   {
@@ -878,8 +881,8 @@
     "name": "Fish, catfish, farm raised, raw",
     "aliases": ["Fish, catfish, farm raised, raw", "Fish catfish farm raised raw"],
     "per100g": { "kcal": 133.8, "protein": 16.5, "carbs": 0, "fat": 7.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2684445"
   },
   {
@@ -893,8 +896,8 @@
       "fat": 8.1,
       "fibre": null
     },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2747672"
   },
   {
@@ -905,8 +908,8 @@
       "Pepperidge Farm Goldfish Baked Snack Crackers Original"
     ],
     "per100g": { "kcal": 467, "protein": 9.4, "carbs": 65.8, "fat": 18.4, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167594"
   },
   {
@@ -917,8 +920,8 @@
       "Fish herring eggs on giant kelp Pacific Alaska Native"
     ],
     "per100g": { "kcal": 63, "protein": 11.3, "carbs": 2.6, "fat": 0.8, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168989"
   },
   {
@@ -929,8 +932,8 @@
       "Fish herring eggs Pacific dry Alaska Native"
     ],
     "per100g": { "kcal": 312, "protein": 60.4, "carbs": 2.8, "fat": 6.6, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168990"
   },
   {
@@ -941,8 +944,8 @@
       "Fish herring eggs Pacific plain Alaska Native"
     ],
     "per100g": { "kcal": 74, "protein": 9.6, "carbs": 4.5, "fat": 1.9, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169806"
   },
   {
@@ -953,8 +956,8 @@
       "Fish herring Pacific flesh air-dried packed in oil Alaska Native"
     ],
     "per100g": { "kcal": 489, "protein": 44.5, "carbs": 0, "fat": 34.6, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169807"
   },
   {
@@ -962,8 +965,8 @@
     "name": "Fish, herring, Atlantic, kippered",
     "aliases": ["Fish, herring, Atlantic, kippered", "Fish herring Atlantic kippered"],
     "per100g": { "kcal": 217, "protein": 24.6, "carbs": 0, "fat": 12.4, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173668"
   },
   {
@@ -971,8 +974,8 @@
     "name": "Fish, herring, Pacific, raw",
     "aliases": ["Fish, herring, Pacific, raw", "Fish herring Pacific raw"],
     "per100g": { "kcal": 195, "protein": 16.4, "carbs": 0, "fat": 13.9, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173669"
   },
   {
@@ -983,8 +986,8 @@
       "Fish herring Pacific cooked dry heat"
     ],
     "per100g": { "kcal": 250, "protein": 21, "carbs": 0, "fat": 17.8, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174233"
   },
   {
@@ -996,8 +999,8 @@
       "atlantic herring"
     ],
     "per100g": { "kcal": 158, "protein": 18, "carbs": 0, "fat": 9, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175116"
   },
   {
@@ -1008,8 +1011,8 @@
       "Fish herring Atlantic cooked dry heat"
     ],
     "per100g": { "kcal": 203, "protein": 23, "carbs": 0, "fat": 11.6, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175117"
   },
   {
@@ -1017,8 +1020,8 @@
     "name": "Fish, herring, Atlantic, pickled",
     "aliases": ["Fish, herring, Atlantic, pickled", "Fish herring Atlantic pickled"],
     "per100g": { "kcal": 262, "protein": 14.2, "carbs": 9.6, "fat": 18, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175118"
   },
   {
@@ -1026,8 +1029,8 @@
     "name": "Fish, tilapia, raw",
     "aliases": ["Fish, tilapia, raw", "Fish tilapia raw"],
     "per100g": { "kcal": 96, "protein": 20.1, "carbs": 0, "fat": 1.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175176"
   },
   {
@@ -1035,8 +1038,8 @@
     "name": "Fish, tilapia, cooked, dry heat",
     "aliases": ["Fish, tilapia, cooked, dry heat", "Fish tilapia cooked dry heat"],
     "per100g": { "kcal": 128, "protein": 26.2, "carbs": 0, "fat": 2.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175177"
   },
   {
@@ -1047,8 +1050,8 @@
       "Crustaceans shrimp farm raised raw"
     ],
     "per100g": { "kcal": 75.7, "protein": 15.6, "carbs": 0.5, "fat": 0.8, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2684443"
   },
   {
@@ -1059,8 +1062,8 @@
       "CRACKER BARREL country fried shrimp platter"
     ],
     "per100g": { "kcal": 287, "protein": 12.6, "carbs": 21.4, "fat": 16.8, "fibre": 0.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168074"
   },
   {
@@ -1068,8 +1071,8 @@
     "name": "DENNY'S, golden fried shrimp",
     "aliases": ["DENNY'S, golden fried shrimp", "DENNY'S golden fried shrimp"],
     "per100g": { "kcal": 319, "protein": 13.9, "carbs": 20.9, "fat": 20, "fibre": 1.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168077"
   },
   {
@@ -1080,8 +1083,8 @@
       "Restaurant Chinese shrimp and vegetables"
     ],
     "per100g": { "kcal": 78, "protein": 5.9, "carbs": 4.5, "fat": 4.1, "fibre": 1.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168080"
   },
   {
@@ -1089,8 +1092,8 @@
     "name": "APPLEBEE'S, Double Crunch Shrimp",
     "aliases": ["APPLEBEE'S, Double Crunch Shrimp", "APPLEBEE'S Double Crunch Shrimp"],
     "per100g": { "kcal": 323, "protein": 12.3, "carbs": 26, "fat": 18.9, "fibre": 2.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169008"
   },
   {
@@ -1101,8 +1104,8 @@
       "T.G.I. FRIDAY'S FRIDAY'S Shrimp breaded"
     ],
     "per100g": { "kcal": 302, "protein": 11.9, "carbs": 20.9, "fat": 19, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169832"
   },
   {
@@ -1113,8 +1116,8 @@
       "Restaurant family style shrimp breaded and fried"
     ],
     "per100g": { "kcal": 308, "protein": 12.7, "carbs": 22.3, "fat": 18.7, "fibre": 1.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169838"
   },
   {
@@ -1125,8 +1128,8 @@
       "Soup cream of shrimp canned condensed"
     ],
     "per100g": { "kcal": 72, "protein": 2.2, "carbs": 6.5, "fat": 4.1, "fibre": 0.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171159"
   },
   {
@@ -1137,8 +1140,8 @@
       "Crustaceans shrimp mixed species cooked breaded and fried"
     ],
     "per100g": { "kcal": 242, "protein": 21.4, "carbs": 11.5, "fat": 12.3, "fibre": 0.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171970"
   },
   {
@@ -1149,8 +1152,8 @@
       "Crustaceans shrimp mixed species cooked moist heat may contain additives to retain moisture"
     ],
     "per100g": { "kcal": 119, "protein": 22.8, "carbs": 1.5, "fat": 1.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171971"
   },
   {
@@ -1158,8 +1161,8 @@
     "name": "Flour, potato",
     "aliases": ["Flour, potato", "Flour potato"],
     "per100g": { "kcal": 352.7, "protein": 8.1, "carbs": 79.9, "fat": 1, "fibre": 5.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2261422"
   },
   {
@@ -1170,8 +1173,8 @@
       "Potatoes russet without skin raw"
     ],
     "per100g": { "kcal": 81, "protein": 2.3, "carbs": 17.8, "fat": 0.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2346401"
   },
   {
@@ -1179,8 +1182,8 @@
     "name": "Potatoes, red, without skin, raw",
     "aliases": ["Potatoes, red, without skin, raw", "Potatoes red without skin raw"],
     "per100g": { "kcal": 73.4, "protein": 2.1, "carbs": 16.3, "fat": 0.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2346402"
   },
   {
@@ -1188,8 +1191,8 @@
     "name": "Potatoes, gold, without skin, raw",
     "aliases": ["Potatoes, gold, without skin, raw", "Potatoes gold without skin raw"],
     "per100g": { "kcal": 71.6, "protein": 1.8, "carbs": 16, "fat": 0.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2346403"
   },
   {
@@ -1200,8 +1203,8 @@
       "Sweet potatoes orange flesh without skin raw"
     ],
     "per100g": { "kcal": 77.4, "protein": 1.6, "carbs": 17.3, "fat": 0.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2346404"
   },
   {
@@ -1212,8 +1215,8 @@
       "Snacks potato chips made from dried potatoes reduced fat"
     ],
     "per100g": { "kcal": 502, "protein": 4.6, "carbs": 64.8, "fat": 26.1, "fibre": 3.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167553"
   },
   {
@@ -1224,8 +1227,8 @@
       "Snacks potato chips made from dried potatoes sour-cream and onion-flavor"
     ],
     "per100g": { "kcal": 547, "protein": 6.6, "carbs": 51.3, "fat": 37, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167554"
   },
   {
@@ -1236,8 +1239,8 @@
       "Potatoes hash brown refrigerated unprepared"
     ],
     "per100g": { "kcal": 84, "protein": 1.8, "carbs": 19.2, "fat": 0.1, "fibre": 1.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167604"
   },
   {
@@ -1248,8 +1251,8 @@
       "Potatoes hash brown refrigerated prepared pan-fried in canola oil"
     ],
     "per100g": { "kcal": 242, "protein": 3.2, "carbs": 34, "fat": 10.3, "fibre": 3.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167605"
   },
   {
@@ -1260,8 +1263,8 @@
       "Sweet Potatoes french fried frozen as packaged salt added in processing"
     ],
     "per100g": { "kcal": 182, "protein": 2.2, "carbs": 35.6, "fat": 8.9, "fibre": 5.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167606"
   },
   {
@@ -1272,8 +1275,8 @@
       "Eggplant cooked boiled drained without salt"
     ],
     "per100g": { "kcal": 35, "protein": 0.8, "carbs": 8.7, "fat": 0.2, "fibre": 2.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169229"
   },
   {
@@ -1284,8 +1287,8 @@
       "Eggplant cooked boiled drained with salt"
     ],
     "per100g": { "kcal": 33, "protein": 0.8, "carbs": 8.1, "fat": 0.2, "fibre": 2.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169352"
   },
   {
@@ -1293,8 +1296,8 @@
     "name": "Eggplant, pickled",
     "aliases": ["Eggplant, pickled", "Eggplant pickled"],
     "per100g": { "kcal": 49, "protein": 0.9, "carbs": 9.8, "fat": 0.7, "fibre": 2.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169892"
   },
   {
@@ -1302,8 +1305,8 @@
     "name": "Spinach, baby",
     "aliases": ["Spinach, baby", "Spinach baby"],
     "per100g": { "kcal": 20.7, "protein": 2.9, "carbs": 2.4, "fat": 0.6, "fibre": 1.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1999632"
   },
   {
@@ -1311,8 +1314,8 @@
     "name": "Spinach, mature",
     "aliases": ["Spinach, mature", "Spinach mature"],
     "per100g": { "kcal": 21.6, "protein": 2.9, "carbs": 2.6, "fat": 0.6, "fibre": 1.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1999633"
   },
   {
@@ -1320,8 +1323,8 @@
     "name": "Mustard spinach, (tendergreen), raw",
     "aliases": ["Mustard spinach, (tendergreen), raw", "Mustard spinach tendergreen raw"],
     "per100g": { "kcal": 22, "protein": 2.2, "carbs": 3.9, "fat": 0.3, "fibre": 2.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168438"
   },
   {
@@ -1332,8 +1335,8 @@
       "Mustard spinach tendergreen cooked boiled drained without salt"
     ],
     "per100g": { "kcal": 16, "protein": 1.7, "carbs": 2.8, "fat": 0.2, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168439"
   },
   {
@@ -1341,8 +1344,8 @@
     "name": "New Zealand spinach, raw",
     "aliases": ["New Zealand spinach, raw", "New Zealand spinach raw", "shak", "শাক"],
     "per100g": { "kcal": 14, "protein": 1.5, "carbs": 2.5, "fat": 0.2, "fibre": 1.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168440"
   },
   {
@@ -1353,8 +1356,8 @@
       "New Zealand spinach cooked boiled drained without salt"
     ],
     "per100g": { "kcal": 12, "protein": 1.3, "carbs": 2.1, "fat": 0.2, "fibre": 1.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168441"
   },
   {
@@ -1362,8 +1365,8 @@
     "name": "Spinach, raw",
     "aliases": ["Spinach, raw", "Spinach raw"],
     "per100g": { "kcal": 23, "protein": 2.9, "carbs": 3.6, "fat": 0.4, "fibre": 2.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168462"
   },
   {
@@ -1374,8 +1377,8 @@
       "Spinach cooked boiled drained without salt"
     ],
     "per100g": { "kcal": 23, "protein": 3, "carbs": 3.8, "fat": 0.3, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168463"
   },
   {
@@ -1386,8 +1389,8 @@
       "Kraft Foods Shake N Bake Original Recipe Coating for Pork dry"
     ],
     "per100g": { "kcal": 377, "protein": 6.1, "carbs": 79.8, "fat": 3.7, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167514"
   },
   {
@@ -1395,8 +1398,8 @@
     "name": "BURGER KING, Vanilla Shake",
     "aliases": ["BURGER KING, Vanilla Shake", "BURGER KING Vanilla Shake"],
     "per100g": { "kcal": 168, "protein": 3.2, "carbs": 19, "fat": 8.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170700"
   },
   {
@@ -1404,8 +1407,8 @@
     "name": "Milk shakes, thick chocolate",
     "aliases": ["Milk shakes, thick chocolate", "Milk shakes thick chocolate"],
     "per100g": { "kcal": 119, "protein": 3.1, "carbs": 21.2, "fat": 2.7, "fibre": 0.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170883"
   },
   {
@@ -1413,8 +1416,8 @@
     "name": "Milk shakes, thick vanilla",
     "aliases": ["Milk shakes, thick vanilla", "Milk shakes thick vanilla"],
     "per100g": { "kcal": 112, "protein": 3.9, "carbs": 17.8, "fat": 3, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170884"
   },
   {
@@ -1425,8 +1428,8 @@
       "Beverages UNILEVER SLIMFAST Shake Mix powder 3-2-1 Plan"
     ],
     "per100g": { "kcal": 448, "protein": 8.1, "carbs": 73.9, "fat": 13.3, "fibre": 18.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173172"
   },
   {
@@ -1437,8 +1440,8 @@
       "Beverages UNILEVER SLIMFAST Shake Mix high protein whey powder 3-2-1 Plan"
     ],
     "per100g": { "kcal": 433, "protein": 27.9, "carbs": 50, "fat": 13.5, "fibre": 18.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173174"
   },
   {
@@ -1446,8 +1449,8 @@
     "name": "Shake, fast food, vanilla",
     "aliases": ["Shake, fast food, vanilla", "Shake fast food vanilla"],
     "per100g": { "kcal": 148, "protein": 3.4, "carbs": 19.6, "fat": 6.5, "fibre": 0.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173226"
   },
   {
@@ -1458,8 +1461,8 @@
       "Beverages nutritional shake mix high protein powder"
     ],
     "per100g": { "kcal": 392, "protein": 53.6, "carbs": 20.4, "fat": 10.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174181"
   },
   {
@@ -1470,8 +1473,8 @@
       "Beverages ABBOTT ENSURE Nutritional Shake Ready-to-Drink"
     ],
     "per100g": { "kcal": 105, "protein": 3.8, "carbs": 16.9, "fat": 2.5, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174823"
   },
   {
@@ -1482,8 +1485,8 @@
       "Beverages shake fast food strawberry"
     ],
     "per100g": { "kcal": 113, "protein": 3.4, "carbs": 18.9, "fat": 2.8, "fibre": 0.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175102"
   },
   {
@@ -1491,8 +1494,8 @@
     "name": "Tomatoes, grape, raw",
     "aliases": ["Tomatoes, grape, raw", "Tomatoes grape raw"],
     "per100g": { "kcal": 27, "protein": 0.8, "carbs": 5.5, "fat": 0.6, "fibre": 2.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "321360"
   },
   {
@@ -1500,8 +1503,8 @@
     "name": "Tomatoes, canned, red, ripe, diced",
     "aliases": ["Tomatoes, canned, red, ripe, diced", "Tomatoes canned red ripe diced"],
     "per100g": { "kcal": 18, "protein": 0.8, "carbs": 3.3, "fat": 0.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "333281"
   },
   {
@@ -1509,8 +1512,8 @@
     "name": "Tomato, roma",
     "aliases": ["Tomato, roma", "Tomato roma"],
     "per100g": { "kcal": 19, "protein": 0.7, "carbs": 3.8, "fat": 0.4, "fibre": 1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1999634"
   },
   {
@@ -1521,8 +1524,8 @@
       "Tomato juice with added ingredients from concentrate shelf stable"
     ],
     "per100g": { "kcal": 19.9, "protein": 0.9, "carbs": 4.3, "fat": 0.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2003596"
   },
   {
@@ -1533,8 +1536,8 @@
       "Tomatoes whole canned solids and liquids with salt added"
     ],
     "per100g": { "kcal": 19.1, "protein": 0.9, "carbs": 4.3, "fat": 0.2, "fibre": 0.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2685578"
   },
   {
@@ -1545,8 +1548,8 @@
       "Tomato sauce canned with salt added"
     ],
     "per100g": { "kcal": 29.1, "protein": 1.4, "carbs": 6.3, "fat": 0.4, "fibre": 1.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2685579"
   },
   {
@@ -1557,8 +1560,8 @@
       "Tomato paste canned without salt added"
     ],
     "per100g": { "kcal": 88.5, "protein": 4.2, "carbs": 20.2, "fat": 0.7, "fibre": 4.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2685580"
   },
   {
@@ -1566,8 +1569,8 @@
     "name": "Tomatoes, crushed, canned",
     "aliases": ["Tomatoes, crushed, canned", "Tomatoes crushed canned"],
     "per100g": { "kcal": 32.3, "protein": 1.4, "carbs": 7.1, "fat": 0.4, "fibre": 1.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2685581"
   },
   {
@@ -1575,8 +1578,8 @@
     "name": "Tomato, puree, canned",
     "aliases": ["Tomato, puree, canned", "Tomato puree canned"],
     "per100g": { "kcal": 34.8, "protein": 1.6, "carbs": 8, "fat": 0.3, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2685582"
   },
   {
@@ -1587,8 +1590,8 @@
       "Onion rings breaded par fried frozen prepared heated in oven"
     ],
     "per100g": { "kcal": 288, "protein": 4.5, "carbs": 36.3, "fat": 14.4, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "324317"
   },
   {
@@ -1596,8 +1599,8 @@
     "name": "Onions, red, raw",
     "aliases": ["Onions, red, raw", "Onions red raw"],
     "per100g": { "kcal": 44, "protein": 0.9, "carbs": 9.9, "fat": 0.1, "fibre": 2.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "790577"
   },
   {
@@ -1605,8 +1608,8 @@
     "name": "Onions, yellow, raw",
     "aliases": ["Onions, yellow, raw", "Onions yellow raw"],
     "per100g": { "kcal": 38, "protein": 0.8, "carbs": 8.6, "fat": 0.1, "fibre": 1.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "790646"
   },
   {
@@ -1614,8 +1617,8 @@
     "name": "Onions, white, raw",
     "aliases": ["Onions, white, raw", "Onions white raw"],
     "per100g": { "kcal": 35, "protein": 0.9, "carbs": 7.7, "fat": 0.1, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1104962"
   },
   {
@@ -1626,8 +1629,8 @@
       "Snacks corn-based extruded onion-flavor"
     ],
     "per100g": { "kcal": 499, "protein": 7.7, "carbs": 65.1, "fat": 22.6, "fibre": 3.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167948"
   },
   {
@@ -1638,8 +1641,8 @@
       "Snacks potato chips sour-cream-and-onion-flavor"
     ],
     "per100g": { "kcal": 531, "protein": 8.1, "carbs": 51.5, "fat": 33.9, "fibre": 5.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167963"
   },
   {
@@ -1650,8 +1653,8 @@
       "CRACKER BARREL onion rings thick-cut"
     ],
     "per100g": { "kcal": 327, "protein": 4.8, "carbs": 41, "fat": 16, "fibre": 2.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169021"
   },
   {
@@ -1662,8 +1665,8 @@
       "Restaurant family style onion rings"
     ],
     "per100g": { "kcal": 356, "protein": 4.9, "carbs": 40.7, "fat": 19.3, "fibre": 2.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169027"
   },
   {
@@ -1674,8 +1677,8 @@
       "Pickles chowchow with cauliflower onion mustard sweet"
     ],
     "per100g": { "kcal": 121, "protein": 1.5, "carbs": 26.6, "fat": 0.9, "fibre": 1.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169397"
   },
   {
@@ -1683,8 +1686,8 @@
     "name": "Garlic, raw",
     "aliases": ["Garlic, raw", "Garlic raw"],
     "per100g": { "kcal": 143, "protein": 6.6, "carbs": 28.2, "fat": 0.4, "fibre": 2.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1104647"
   },
   {
@@ -1692,8 +1695,8 @@
     "name": "Garlic bread, frozen",
     "aliases": ["Garlic bread, frozen", "Garlic bread frozen"],
     "per100g": { "kcal": 350, "protein": 8.4, "carbs": 41.7, "fat": 16.6, "fibre": 2.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167939"
   },
   {
@@ -1704,8 +1707,8 @@
       "HORMEL ALWAYS TENDER Pork Loin Filets Lemon Garlic-Flavored"
     ],
     "per100g": { "kcal": 118, "protein": 17.8, "carbs": 1.8, "fat": 4.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168318"
   },
   {
@@ -1716,8 +1719,8 @@
       "Fast foods breadstick soft prepared with garlic and parmesan cheese"
     ],
     "per100g": { "kcal": 343, "protein": 12.2, "carbs": 44.5, "fat": 12.9, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170788"
   },
   {
@@ -1728,8 +1731,8 @@
       "PIZZA HUT breadstick parmesan garlic"
     ],
     "per100g": { "kcal": 343, "protein": 12.2, "carbs": 44.5, "fat": 12.9, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170789"
   },
   {
@@ -1737,8 +1740,8 @@
     "name": "Spices, garlic powder",
     "aliases": ["Spices, garlic powder", "Spices garlic powder"],
     "per100g": { "kcal": 331, "protein": 16.6, "carbs": 72.7, "fat": 0.7, "fibre": 9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171325"
   },
   {
@@ -1746,8 +1749,8 @@
     "name": "Ginger root, raw",
     "aliases": ["Ginger root, raw", "Ginger root raw"],
     "per100g": { "kcal": 80, "protein": 1.8, "carbs": 17.8, "fat": 0.8, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169231"
   },
   {
@@ -1758,8 +1761,8 @@
       "Ginger root pickled canned with artificial sweetener"
     ],
     "per100g": { "kcal": 20, "protein": 0.3, "carbs": 4.8, "fat": 0.1, "fibre": 2.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169765"
   },
   {
@@ -1767,8 +1770,8 @@
     "name": "Spices, ginger, ground",
     "aliases": ["Spices, ginger, ground", "Spices ginger ground"],
     "per100g": { "kcal": 335, "protein": 9, "carbs": 71.6, "fat": 4.2, "fibre": 14.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170926"
   },
   {
@@ -1776,8 +1779,8 @@
     "name": "Cake, gingerbread, dry mix",
     "aliases": ["Cake, gingerbread, dry mix", "Cake gingerbread dry mix"],
     "per100g": { "kcal": 437, "protein": 4.4, "carbs": 74.6, "fat": 13.8, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172701"
   },
   {
@@ -1788,8 +1791,8 @@
       "Cake gingerbread prepared from recipe"
     ],
     "per100g": { "kcal": 356, "protein": 3.9, "carbs": 49.2, "fat": 16.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172702"
   },
   {
@@ -1797,8 +1800,8 @@
     "name": "Beverages, carbonated, ginger ale",
     "aliases": ["Beverages, carbonated, ginger ale", "Beverages carbonated ginger ale"],
     "per100g": { "kcal": 34, "protein": 0, "carbs": 8.8, "fat": 0, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174846"
   },
   {
@@ -1806,8 +1809,8 @@
     "name": "Cookies, gingersnaps",
     "aliases": ["Cookies, gingersnaps", "Cookies gingersnaps"],
     "per100g": { "kcal": 416, "protein": 5.6, "carbs": 76.9, "fat": 9.8, "fibre": 2.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174956"
   },
   {
@@ -1818,8 +1821,8 @@
       "Archway Home Style Cookies Reduced Fat Ginger Snaps"
     ],
     "per100g": { "kcal": 424, "protein": 4.7, "carbs": 76.2, "fat": 11.1, "fibre": 1.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "175077"
   },
   {
@@ -1830,8 +1833,8 @@
       "Tortilla wheat flour shelf stable"
     ],
     "per100g": { "kcal": 299.1, "protein": 7.9, "carbs": 50.3, "fat": 7.4, "fibre": 2.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2758996"
   },
   {
@@ -1842,8 +1845,8 @@
       "Pan Dulce La Ricura Salpora de Arroz con Azucar cookie-like contains wheat flour and rice flour"
     ],
     "per100g": { "kcal": 445, "protein": 8.8, "carbs": 66.3, "fat": 16.1, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167938"
   },
   {
@@ -1854,8 +1857,8 @@
       "Cornmeal yellow self-rising bolted with wheat flour added enriched"
     ],
     "per100g": { "kcal": 348, "protein": 8.4, "carbs": 73.4, "fat": 2.9, "fibre": 6.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168869"
   },
   {
@@ -1866,8 +1869,8 @@
       "Wheat flour whole-grain Includes foods for USDA's Food Distribution Program"
     ],
     "per100g": { "kcal": 340, "protein": 13.2, "carbs": 72, "fat": 2.5, "fibre": 10.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168893"
   },
   {
@@ -1878,8 +1881,8 @@
       "Wheat flour white all-purpose enriched bleached"
     ],
     "per100g": { "kcal": 364, "protein": 10.3, "carbs": 76.3, "fat": 1, "fibre": 2.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168894"
   },
   {
@@ -1890,8 +1893,8 @@
       "Wheat flour white all-purpose self-rising enriched"
     ],
     "per100g": { "kcal": 354, "protein": 9.9, "carbs": 74.2, "fat": 1, "fibre": 2.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168895"
   },
   {
@@ -1902,8 +1905,8 @@
       "Wheat flour white bread enriched"
     ],
     "per100g": { "kcal": 361, "protein": 12, "carbs": 72.5, "fat": 1.7, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168896"
   },
   {
@@ -1911,8 +1914,8 @@
     "name": "Wheat flours, bread, unenriched",
     "aliases": ["Wheat flours, bread, unenriched", "Wheat flours bread unenriched"],
     "per100g": { "kcal": 361, "protein": 12, "carbs": 72.5, "fat": 1.7, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168913"
   },
   {
@@ -1923,8 +1926,8 @@
       "Cornmeal white self-rising bolted with wheat flour added enriched"
     ],
     "per100g": { "kcal": 348, "protein": 8.4, "carbs": 73.4, "fat": 2.9, "fibre": 6.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168924"
   },
   {
@@ -1935,8 +1938,8 @@
       "Wheat flour white all-purpose enriched unbleached"
     ],
     "per100g": { "kcal": 364, "protein": 10.3, "carbs": 76.3, "fat": 1, "fibre": 2.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168936"
   },
   {
@@ -1947,8 +1950,8 @@
       "Chicken broiler rotisserie BBQ drumstick meat only"
     ],
     "per100g": { "kcal": 172, "protein": 27.7, "carbs": 0, "fat": 6.8, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171114"
   },
   {
@@ -1959,8 +1962,8 @@
       "Chicken broiler rotisserie BBQ thigh meat only"
     ],
     "per100g": { "kcal": 193, "protein": 24.1, "carbs": 0, "fat": 10.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171118"
   },
   {
@@ -1971,8 +1974,8 @@
       "Chicken broilers or fryers rotisserie original seasoning thigh meat only cooked"
     ],
     "per100g": { "kcal": 196, "protein": 24.1, "carbs": 0, "fat": 11.1, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171120"
   },
   {
@@ -1983,8 +1986,8 @@
       "Chicken broilers or fryers rotisserie original seasoning wing meat only cooked"
     ],
     "per100g": { "kcal": 197, "protein": 27.7, "carbs": 0, "fat": 9.5, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171121"
   },
   {
@@ -1995,8 +1998,8 @@
       "Chicken broilers or fryers rotisserie original seasoning back meat and skin cooked"
     ],
     "per100g": { "kcal": 260, "protein": 23.2, "carbs": 0, "fat": 18.6, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171122"
   },
   {
@@ -2007,8 +2010,8 @@
       "Chicken broilers or fryers rotisserie original seasoning breast meat and skin cooked"
     ],
     "per100g": { "kcal": 184, "protein": 27.5, "carbs": 0, "fat": 8.2, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171123"
   },
   {
@@ -2019,8 +2022,8 @@
       "Chicken broiler rotisserie BBQ back meat and skin"
     ],
     "per100g": { "kcal": 251, "protein": 20.3, "carbs": 0.4, "fat": 18.9, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171124"
   },
   {
@@ -2031,8 +2034,8 @@
       "Chicken broiler rotisserie BBQ breast meat and skin"
     ],
     "per100g": { "kcal": 175, "protein": 26.4, "carbs": 0.1, "fat": 7.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171125"
   },
   {
@@ -2043,8 +2046,8 @@
       "Chicken broiler rotisserie BBQ drumstick meat and skin"
     ],
     "per100g": { "kcal": 206, "protein": 25.7, "carbs": 0.1, "fat": 11.5, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171126"
   },
   {
@@ -2055,8 +2058,8 @@
       "Chicken broiler rotisserie BBQ thigh meat and skin"
     ],
     "per100g": { "kcal": 226, "protein": 22.5, "carbs": 0.1, "fat": 15.1, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171127"
   },
   {
@@ -2066,11 +2069,12 @@
       "Bread, chapati or roti, plain, commercially prepared",
       "Bread chapati or roti plain commercially prepared",
       "roti",
+      "ruti",
       "chapati",
       "রুটি"
     ],
     "per100g": { "kcal": 297, "protein": 11.3, "carbs": 46.4, "fat": 7.5, "fibre": 4.9 },
-    "units": { "g": 1, "kg": 1000, "piece": 40 },
+    "units": { "g": 1, "kg": 1000, "serving": 100, "piece": 40 },
     "defaultUnit": "piece",
     "source": "171844"
   },
@@ -2082,8 +2086,8 @@
       "Bread chapati or roti whole wheat commercially prepared frozen"
     ],
     "per100g": { "kcal": 299, "protein": 7.9, "carbs": 46.1, "fat": 9.2, "fibre": 9.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174075"
   },
   {
@@ -2091,11 +2095,14 @@
     "name": "Bread, paratha, whole wheat, commercially prepared, frozen",
     "aliases": [
       "Bread, paratha, whole wheat, commercially prepared, frozen",
-      "Bread paratha whole wheat commercially prepared frozen"
+      "Bread paratha whole wheat commercially prepared frozen",
+      "paratha",
+      "porota",
+      "পরোটা"
     ],
     "per100g": { "kcal": 326, "protein": 6.4, "carbs": 45.4, "fat": 13.2, "fibre": 9.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100, "piece": 80 },
+    "defaultUnit": "piece",
     "source": "174076"
   },
   {
@@ -2106,8 +2113,8 @@
       "Flour bread white enriched unbleached"
     ],
     "per100g": { "kcal": 363, "protein": 14.3, "carbs": 72.8, "fat": 1.7, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "790146"
   },
   {
@@ -2115,8 +2122,8 @@
     "name": "Bread, white, commercial",
     "aliases": ["Bread, white, commercial", "Bread white commercial"],
     "per100g": { "kcal": 263.4, "protein": 9.5, "carbs": 50, "fat": 2.8, "fibre": 2.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2758993"
   },
   {
@@ -2133,8 +2140,8 @@
       "fat": 3.5,
       "fibre": 5.9
     },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2758994"
   },
   {
@@ -2148,8 +2155,8 @@
       "fat": 4.8,
       "fibre": 5.9
     },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2758995"
   },
   {
@@ -2160,8 +2167,8 @@
       "Bread white commercially prepared"
     ],
     "per100g": { "kcal": 270, "protein": 9.4, "carbs": 49.2, "fat": 3.6, "fibre": 2.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "325871"
   },
   {
@@ -2172,8 +2179,8 @@
       "Bread whole-wheat commercially prepared"
     ],
     "per100g": { "kcal": 254, "protein": 12.3, "carbs": 43.1, "fat": 3.6, "fibre": 6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "335240"
   },
   {
@@ -2184,8 +2191,8 @@
       "Bread salvadoran sweet cheese quesadilla salvadorena"
     ],
     "per100g": { "kcal": 374, "protein": 7.1, "carbs": 47.8, "fat": 17.1, "fibre": 0.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167526"
   },
   {
@@ -2196,8 +2203,8 @@
       "Bread pound cake type pan de torta salvadoran"
     ],
     "per100g": { "kcal": 390, "protein": 7.1, "carbs": 51.3, "fat": 17.5, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167527"
   },
   {
@@ -2205,8 +2212,8 @@
     "name": "Bread, white wheat",
     "aliases": ["Bread, white wheat", "Bread white wheat"],
     "per100g": { "kcal": 238, "protein": 10.7, "carbs": 43.9, "fat": 2.2, "fibre": 9.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167532"
   },
   {
@@ -2217,8 +2224,8 @@
       "Restaurant Chinese vegetable chow mein without meat or noodles"
     ],
     "per100g": { "kcal": 43, "protein": 1.3, "carbs": 5.7, "fat": 1.7, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168084"
   },
   {
@@ -2226,8 +2233,8 @@
     "name": "Noodles, chinese, chow mein",
     "aliases": ["Noodles, chinese, chow mein", "Noodles chinese chow mein"],
     "per100g": { "kcal": 471, "protein": 10.9, "carbs": 63.6, "fat": 21.2, "fibre": 6.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168905"
   },
   {
@@ -2235,8 +2242,8 @@
     "name": "Noodles, japanese, soba, dry",
     "aliases": ["Noodles, japanese, soba, dry", "Noodles japanese soba dry"],
     "per100g": { "kcal": 336, "protein": 14.4, "carbs": 74.6, "fat": 0.7, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168906"
   },
   {
@@ -2244,8 +2251,8 @@
     "name": "Noodles, japanese, soba, cooked",
     "aliases": ["Noodles, japanese, soba, cooked", "Noodles japanese soba cooked"],
     "per100g": { "kcal": 99, "protein": 5.1, "carbs": 21.4, "fat": 0.1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168907"
   },
   {
@@ -2253,8 +2260,8 @@
     "name": "Noodles, japanese, somen, dry",
     "aliases": ["Noodles, japanese, somen, dry", "Noodles japanese somen dry"],
     "per100g": { "kcal": 356, "protein": 11.4, "carbs": 74.1, "fat": 0.8, "fibre": 4.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168908"
   },
   {
@@ -2262,8 +2269,8 @@
     "name": "Noodles, japanese, somen, cooked",
     "aliases": ["Noodles, japanese, somen, cooked", "Noodles japanese somen cooked"],
     "per100g": { "kcal": 131, "protein": 4, "carbs": 27.5, "fat": 0.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168909"
   },
   {
@@ -2271,8 +2278,8 @@
     "name": "Rice noodles, cooked",
     "aliases": ["Rice noodles, cooked", "Rice noodles cooked"],
     "per100g": { "kcal": 108, "protein": 1.8, "carbs": 24, "fat": 0.2, "fibre": 1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168914"
   },
   {
@@ -2283,8 +2290,8 @@
       "Noodles egg cooked enriched with added salt"
     ],
     "per100g": { "kcal": 138, "protein": 4.5, "carbs": 25.2, "fat": 2.1, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168919"
   },
   {
@@ -2295,8 +2302,8 @@
       "Noodles egg unenriched cooked without added salt"
     ],
     "per100g": { "kcal": 138, "protein": 4.5, "carbs": 25.2, "fat": 2.1, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168926"
   },
   {
@@ -2304,8 +2311,8 @@
     "name": "Noodles, egg, dry, enriched",
     "aliases": ["Noodles, egg, dry, enriched", "Noodles egg dry enriched"],
     "per100g": { "kcal": 384, "protein": 14.2, "carbs": 71.3, "fat": 4.4, "fibre": 3.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169731"
   },
   {
@@ -2316,8 +2323,8 @@
       "Cheese cottage lowfat 2% milkfat"
     ],
     "per100g": { "kcal": 84, "protein": 11, "carbs": 4.3, "fat": 2.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "328841"
   },
   {
@@ -2325,8 +2332,8 @@
     "name": "Cheese, ricotta, whole milk",
     "aliases": ["Cheese, ricotta, whole milk", "Cheese ricotta whole milk"],
     "per100g": { "kcal": 157, "protein": 7.8, "carbs": 6.9, "fat": 11, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746766"
   },
   {
@@ -2337,8 +2344,8 @@
       "Milk lowfat fluid 1% milkfat with added vitamin A and vitamin D"
     ],
     "per100g": { "kcal": 43, "protein": 3.4, "carbs": 5.2, "fat": 1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746772"
   },
   {
@@ -2349,8 +2356,8 @@
       "Milk nonfat fluid with added vitamin A and vitamin D fat free or skim"
     ],
     "per100g": { "kcal": 34, "protein": 3.4, "carbs": 4.9, "fat": 0.1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746776"
   },
   {
@@ -2361,8 +2368,8 @@
       "Milk reduced fat fluid 2% milkfat with added vitamin A and vitamin D"
     ],
     "per100g": { "kcal": 50, "protein": 3.4, "carbs": 4.9, "fat": 1.9, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746778"
   },
   {
@@ -2370,11 +2377,13 @@
     "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
     "aliases": [
       "Milk, whole, 3.25% milkfat, with added vitamin D",
-      "Milk whole 3.25% milkfat with added vitamin D"
+      "Milk whole 3.25% milkfat with added vitamin D",
+      "milk",
+      "দুধ"
     ],
     "per100g": { "kcal": 60, "protein": 3.3, "carbs": 4.6, "fat": 3.2, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100, "glass": 250 },
+    "defaultUnit": "glass",
     "source": "746782"
   },
   {
@@ -2385,8 +2394,8 @@
       "Soy milk unsweetened plain shelf stable"
     ],
     "per100g": { "kcal": 38.5, "protein": 3.5, "carbs": 1.3, "fat": 2.1, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1999630"
   },
   {
@@ -2397,8 +2406,8 @@
       "Almond milk unsweetened plain shelf stable"
     ],
     "per100g": { "kcal": 14.6, "protein": 0.6, "carbs": 0.3, "fat": 1.2, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1999631"
   },
   {
@@ -2409,8 +2418,8 @@
       "Soy milk sweetened plain refrigerated"
     ],
     "per100g": { "kcal": 40.7, "protein": 2.8, "carbs": 3, "fat": 2, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2257044"
   },
   {
@@ -2421,8 +2430,8 @@
       "Almond milk unsweetened plain refrigerated"
     ],
     "per100g": { "kcal": 19.3, "protein": 0.7, "carbs": 0.7, "fat": 1.6, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2257045"
   },
   {
@@ -2430,8 +2439,8 @@
     "name": "Yogurt, Greek, plain, nonfat",
     "aliases": ["Yogurt, Greek, plain, nonfat", "Yogurt Greek plain nonfat"],
     "per100g": { "kcal": 61, "protein": 10.3, "carbs": 3.6, "fat": 0.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "330137"
   },
   {
@@ -2439,8 +2448,8 @@
     "name": "Yogurt, Greek, strawberry, nonfat",
     "aliases": ["Yogurt, Greek, strawberry, nonfat", "Yogurt Greek strawberry nonfat"],
     "per100g": { "kcal": 83, "protein": 8.1, "carbs": 12.2, "fat": 0.2, "fibre": 0.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "330415"
   },
   {
@@ -2448,8 +2457,8 @@
     "name": "Yogurt, plain, whole milk",
     "aliases": ["Yogurt, plain, whole milk", "Yogurt plain whole milk"],
     "per100g": { "kcal": 77.3, "protein": 3.8, "carbs": 5.6, "fat": 4.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2259793"
   },
   {
@@ -2457,8 +2466,8 @@
     "name": "Yogurt, Greek, plain, whole milk",
     "aliases": ["Yogurt, Greek, plain, whole milk", "Yogurt Greek plain whole milk"],
     "per100g": { "kcal": 94.5, "protein": 8.8, "carbs": 4.8, "fat": 4.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2259794"
   },
   {
@@ -2466,8 +2475,8 @@
     "name": "Yogurt, plain, nonfat",
     "aliases": ["Yogurt, plain, nonfat", "Yogurt plain nonfat"],
     "per100g": { "kcal": 50.1, "protein": 4.2, "carbs": 8.1, "fat": 0.1, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2647437"
   },
   {
@@ -2478,8 +2487,8 @@
       "Candies confectioner's coating yogurt"
     ],
     "per100g": { "kcal": 522, "protein": 5.9, "carbs": 63.9, "fat": 27, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167569"
   },
   {
@@ -2487,8 +2496,8 @@
     "name": "Tofu yogurt",
     "aliases": ["Tofu yogurt", "Tofu yogurt"],
     "per100g": { "kcal": 94, "protein": 3.5, "carbs": 16, "fat": 1.8, "fibre": 0.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167722"
   },
   {
@@ -2499,8 +2508,8 @@
       "Frozen yogurts chocolate nonfat milk sweetened without sugar"
     ],
     "per100g": { "kcal": 107, "protein": 4.4, "carbs": 19.7, "fat": 0.8, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168103"
   },
   {
@@ -2508,8 +2517,8 @@
     "name": "Frozen yogurts, chocolate",
     "aliases": ["Frozen yogurts, chocolate", "Frozen yogurts chocolate"],
     "per100g": { "kcal": 131, "protein": 3, "carbs": 21.6, "fat": 3.6, "fibre": 2.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168104"
   },
   {
@@ -2520,8 +2529,8 @@
       "Frozen yogurts flavors other than chocolate"
     ],
     "per100g": { "kcal": 127, "protein": 3, "carbs": 21.6, "fat": 3.6, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168105"
   },
   {
@@ -2529,8 +2538,8 @@
     "name": "Bananas, overripe, raw",
     "aliases": ["Bananas, overripe, raw", "Bananas overripe raw"],
     "per100g": { "kcal": 85, "protein": 0.7, "carbs": 20.1, "fat": 0.2, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1105073"
   },
   {
@@ -2538,11 +2547,14 @@
     "name": "Bananas, ripe and slightly ripe, raw",
     "aliases": [
       "Bananas, ripe and slightly ripe, raw",
-      "Bananas ripe and slightly ripe raw"
+      "Bananas ripe and slightly ripe raw",
+      "banana",
+      "kola",
+      "কলা"
     ],
     "per100g": { "kcal": 97, "protein": 0.7, "carbs": 23, "fat": 0.3, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100, "piece": 118 },
+    "defaultUnit": "piece",
     "source": "1105314"
   },
   {
@@ -2553,8 +2565,8 @@
       "Peppers banana or Hungarian wax seeded raw"
     ],
     "per100g": { "kcal": 23.9, "protein": 0.7, "carbs": 5, "fat": 0.1, "fibre": 1.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2747660"
   },
   {
@@ -2565,8 +2577,8 @@
       "Puddings banana dry mix instant prepared with 2% milk"
     ],
     "per100g": { "kcal": 105, "protein": 2.8, "carbs": 19.7, "fat": 1.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167588"
   },
   {
@@ -2577,8 +2589,8 @@
       "Puddings banana dry mix regular prepared with 2% milk"
     ],
     "per100g": { "kcal": 101, "protein": 2.9, "carbs": 18.4, "fat": 1.7, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167589"
   },
   {
@@ -2586,8 +2598,8 @@
     "name": "Melon, banana (Navajo)",
     "aliases": ["Melon, banana (Navajo)", "Melon banana Navajo"],
     "per100g": { "kcal": 21, "protein": 0.8, "carbs": 4.1, "fat": 0.2, "fibre": 0.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167629"
   },
   {
@@ -2598,8 +2610,8 @@
       "Fruit salad pineapple and papaya and banana and guava tropical canned heavy syrup solids and liquids"
     ],
     "per100g": { "kcal": 86, "protein": 0.4, "carbs": 22.4, "fat": 0.1, "fibre": 1.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167764"
   },
   {
@@ -2610,8 +2622,8 @@
       "Fruit juice smoothie BOLTHOUSE FARMS strawberry banana"
     ],
     "per100g": { "kcal": 52, "protein": 0.4, "carbs": 12.4, "fat": 0.3, "fibre": 0.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167799"
   },
   {
@@ -2619,8 +2631,8 @@
     "name": "Mango, Tommy Atkins, peeled, raw",
     "aliases": ["Mango, Tommy Atkins, peeled, raw", "Mango Tommy Atkins peeled raw"],
     "per100g": { "kcal": 61.6, "protein": 0.6, "carbs": 15.3, "fat": 0.6, "fibre": 1.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2710833"
   },
   {
@@ -2628,8 +2640,8 @@
     "name": "Mango, Ataulfo, peeled, raw",
     "aliases": ["Mango, Ataulfo, peeled, raw", "Mango Ataulfo peeled raw"],
     "per100g": { "kcal": 70.6, "protein": 0.7, "carbs": 17.4, "fat": 0.7, "fibre": 1.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2710834"
   },
   {
@@ -2637,8 +2649,8 @@
     "name": "Mango nectar, canned",
     "aliases": ["Mango nectar, canned", "Mango nectar canned"],
     "per100g": { "kcal": 51, "protein": 0.1, "carbs": 13.1, "fat": 0.1, "fibre": 0.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167785"
   },
   {
@@ -2649,8 +2661,8 @@
       "Fruit juice smoothie NAKED JUICE MIGHTY MANGO"
     ],
     "per100g": { "kcal": 63, "protein": 0.4, "carbs": 15, "fat": 0, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167795"
   },
   {
@@ -2658,8 +2670,8 @@
     "name": "Mangosteen, canned, syrup pack",
     "aliases": ["Mangosteen, canned, syrup pack", "Mangosteen canned syrup pack"],
     "per100g": { "kcal": 73, "protein": 0.4, "carbs": 17.9, "fat": 0.6, "fibre": 1.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169090"
   },
   {
@@ -2667,8 +2679,8 @@
     "name": "Mango, dried, sweetened",
     "aliases": ["Mango, dried, sweetened", "Mango dried sweetened"],
     "per100g": { "kcal": 319, "protein": 2.5, "carbs": 78.6, "fat": 1.2, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169091"
   },
   {
@@ -2676,8 +2688,8 @@
     "name": "Mangos, raw",
     "aliases": ["Mangos, raw", "Mangos raw", "mango", "আম"],
     "per100g": { "kcal": 60, "protein": 0.8, "carbs": 15, "fat": 0.4, "fibre": 1.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100, "fruit": 200 },
+    "defaultUnit": "fruit",
     "source": "169910"
   },
   {
@@ -2688,8 +2700,8 @@
       "Beverages V8 V-FUSION Juices Peach Mango"
     ],
     "per100g": { "kcal": 49, "protein": 0.4, "carbs": 11.4, "fat": 0, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171933"
   },
   {
@@ -2700,8 +2712,8 @@
       "Yogurt Greek 2% fat mango CHOBANI"
     ],
     "per100g": { "kcal": 93, "protein": 7.6, "carbs": 11.8, "fat": 1.7, "fibre": 0.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "172199"
   },
   {
@@ -2712,8 +2724,8 @@
       "Beverages V8 SPLASH Smoothies Peach Mango"
     ],
     "per100g": { "kcal": 37, "protein": 1.2, "carbs": 7.8, "fat": 0, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173186"
   },
   {
@@ -2724,8 +2736,8 @@
       "Apples red delicious with skin raw"
     ],
     "per100g": { "kcal": 55.6, "protein": 0.2, "carbs": 14.8, "fat": 0.2, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1750339"
   },
   {
@@ -2733,8 +2745,8 @@
     "name": "Apples, fuji, with skin, raw",
     "aliases": ["Apples, fuji, with skin, raw", "Apples fuji with skin raw"],
     "per100g": { "kcal": 58.2, "protein": 0.1, "carbs": 15.7, "fat": 0.2, "fibre": 2.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1750340"
   },
   {
@@ -2742,8 +2754,8 @@
     "name": "Apples, gala, with skin, raw",
     "aliases": ["Apples, gala, with skin, raw", "Apples gala with skin raw"],
     "per100g": { "kcal": 54.9, "protein": 0.1, "carbs": 14.8, "fat": 0.2, "fibre": 2.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1750341"
   },
   {
@@ -2754,8 +2766,8 @@
       "Apples granny smith with skin raw"
     ],
     "per100g": { "kcal": 53, "protein": 0.3, "carbs": 14.1, "fat": 0.1, "fibre": 2.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1750342"
   },
   {
@@ -2763,8 +2775,8 @@
     "name": "Apples, honeycrisp, with skin, raw",
     "aliases": ["Apples, honeycrisp, with skin, raw", "Apples honeycrisp with skin raw"],
     "per100g": { "kcal": 54, "protein": 0.1, "carbs": 14.7, "fat": 0.1, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "1750343"
   },
   {
@@ -2772,8 +2784,8 @@
     "name": "Pineapple, raw",
     "aliases": ["Pineapple, raw", "Pineapple raw"],
     "per100g": { "kcal": 54, "protein": 0.5, "carbs": 14.1, "fat": 0.2, "fibre": 0.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2346398"
   },
   {
@@ -2781,8 +2793,8 @@
     "name": "Oranges, raw, navels",
     "aliases": ["Oranges, raw, navels", "Oranges raw navels"],
     "per100g": { "kcal": 47, "protein": 0.9, "carbs": 11.8, "fat": 0.2, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746771"
   },
   {
@@ -2793,8 +2805,8 @@
       "Orange juice no pulp not fortified from concentrate refrigerated"
     ],
     "per100g": { "kcal": 45.7, "protein": 0.7, "carbs": 10.3, "fat": 0.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2003591"
   },
   {
@@ -2805,8 +2817,8 @@
       "Orange juice no pulp not fortified not from concentrate refrigerated"
     ],
     "per100g": { "kcal": 45, "protein": 0.8, "carbs": 10, "fat": 0.4, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2003597"
   },
   {
@@ -2814,8 +2826,8 @@
     "name": "Peppers, bell, orange, raw",
     "aliases": ["Peppers, bell, orange, raw", "Peppers bell orange raw"],
     "per100g": { "kcal": 27.4, "protein": 0.9, "carbs": 6.7, "fat": 0.2, "fibre": 1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2258591"
   },
   {
@@ -2826,8 +2838,8 @@
       "Oranges raw navels Includes foods for USDA's Food Distribution Program"
     ],
     "per100g": { "kcal": 47, "protein": 0.9, "carbs": 11.8, "fat": 0.2, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "327501"
   },
   {
@@ -2835,8 +2847,8 @@
     "name": "Sherbet, orange",
     "aliases": ["Sherbet, orange", "Sherbet orange"],
     "per100g": { "kcal": 144, "protein": 1.1, "carbs": 30.4, "fat": 2, "fibre": 1.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167577"
   },
   {
@@ -2847,8 +2859,8 @@
       "Restaurant Chinese orange chicken"
     ],
     "per100g": { "kcal": 262, "protein": 14.5, "carbs": 22.5, "fat": 12.7, "fibre": 0.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167679"
   },
   {
@@ -2856,8 +2868,8 @@
     "name": "Orange Pineapple Juice Blend",
     "aliases": ["Orange Pineapple Juice Blend", "Orange Pineapple Juice Blend"],
     "per100g": { "kcal": 51, "protein": 0.4, "carbs": 12.2, "fat": 0.1, "fibre": 0.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167792"
   },
   {
@@ -2868,8 +2880,8 @@
       "Frozen novelties juice type orange"
     ],
     "per100g": { "kcal": 95, "protein": 0.5, "carbs": 23.2, "fat": 0, "fibre": 0.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168113"
   },
   {
@@ -2880,8 +2892,8 @@
       "Pastry Pastelitos de Guava guava pastries"
     ],
     "per100g": { "kcal": 379, "protein": 5.5, "carbs": 47.8, "fat": 18.5, "fibre": 2.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167528"
   },
   {
@@ -2892,8 +2904,8 @@
       "Guava nectar canned with added ascorbic acid"
     ],
     "per100g": { "kcal": 63, "protein": 0.1, "carbs": 16.3, "fat": 0.1, "fibre": 1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167784"
   },
   {
@@ -2904,8 +2916,8 @@
       "Guava nectar with sucralose canned"
     ],
     "per100g": { "kcal": 48, "protein": 0.3, "carbs": 13.3, "fat": 0.1, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168210"
   },
   {
@@ -2916,8 +2928,8 @@
       "Beverages V8 SPLASH Juice Drinks Guava Passion Fruit"
     ],
     "per100g": { "kcal": 33, "protein": 0, "carbs": 7.8, "fat": 0, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171930"
   },
   {
@@ -2925,8 +2937,8 @@
     "name": "Guavas, common, raw",
     "aliases": ["Guavas, common, raw", "Guavas common raw"],
     "per100g": { "kcal": 68, "protein": 2.6, "carbs": 14.3, "fat": 1, "fibre": 5.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173044"
   },
   {
@@ -2934,8 +2946,8 @@
     "name": "Guavas, strawberry, raw",
     "aliases": ["Guavas, strawberry, raw", "Guavas strawberry raw"],
     "per100g": { "kcal": 69, "protein": 0.6, "carbs": 17.4, "fat": 0.6, "fibre": 5.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173045"
   },
   {
@@ -2943,8 +2955,8 @@
     "name": "Guava sauce, cooked",
     "aliases": ["Guava sauce, cooked", "Guava sauce cooked"],
     "per100g": { "kcal": 36, "protein": 0.3, "carbs": 9.5, "fat": 0.1, "fibre": 3.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174686"
   },
   {
@@ -2952,8 +2964,8 @@
     "name": "Papaya nectar, canned",
     "aliases": ["Papaya nectar, canned", "Papaya nectar canned"],
     "per100g": { "kcal": 57, "protein": 0.2, "carbs": 14.5, "fat": 0.2, "fibre": 0.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169107"
   },
   {
@@ -2961,8 +2973,8 @@
     "name": "Papayas, raw",
     "aliases": ["Papayas, raw", "Papayas raw"],
     "per100g": { "kcal": 43, "protein": 0.5, "carbs": 10.8, "fat": 0.3, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169926"
   },
   {
@@ -2973,8 +2985,8 @@
       "Papaya canned heavy syrup drained"
     ],
     "per100g": { "kcal": 206, "protein": 0.1, "carbs": 55.8, "fat": 0.6, "fibre": 1.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169927"
   },
   {
@@ -2985,8 +2997,8 @@
       "Pillsbury Golden Layer Buttermilk Biscuits Artificial Flavor refrigerated dough"
     ],
     "per100g": { "kcal": 307, "protein": 5.9, "carbs": 41.2, "fat": 13.2, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167512"
   },
   {
@@ -2997,8 +3009,8 @@
       "Pillsbury Grands Buttermilk Biscuits refrigerated dough"
     ],
     "per100g": { "kcal": 293, "protein": 6.2, "carbs": 42.4, "fat": 11.3, "fibre": 1.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167921"
   },
   {
@@ -3009,8 +3021,8 @@
       "Cookies animal crackers includes arrowroot tea biscuits"
     ],
     "per100g": { "kcal": 446, "protein": 6.9, "carbs": 74.1, "fat": 13.8, "fibre": 1.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168014"
   },
   {
@@ -3021,8 +3033,8 @@
       "Sausage egg and cheese breakfast biscuit"
     ],
     "per100g": { "kcal": 324, "protein": 9.5, "carbs": 21.6, "fat": 22.1, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169781"
   },
   {
@@ -3033,8 +3045,8 @@
       "JIMMY DEAN Sausage Egg and Cheese Breakfast Biscuit frozen unprepared"
     ],
     "per100g": { "kcal": 328, "protein": 9.3, "carbs": 21.1, "fat": 22.9, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "169784"
   },
   {
@@ -3042,8 +3054,8 @@
     "name": "Fast food, biscuit",
     "aliases": ["Fast food, biscuit", "Fast food biscuit"],
     "per100g": { "kcal": 370, "protein": 7.1, "carbs": 42.8, "fat": 18.9, "fibre": 2.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170302"
   },
   {
@@ -3051,8 +3063,8 @@
     "name": "KFC, biscuit",
     "aliases": ["KFC, biscuit", "KFC biscuit"],
     "per100g": { "kcal": 358, "protein": 7.5, "carbs": 43.6, "fat": 17.1, "fibre": 2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170339"
   },
   {
@@ -3063,8 +3075,8 @@
       "McDONALD'S Southern Style Chicken Biscuit"
     ],
     "per100g": { "kcal": 304, "protein": 11.9, "carbs": 30.6, "fat": 14.9, "fibre": 1.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170776"
   },
   {
@@ -3072,8 +3084,8 @@
     "name": "Crackers, water biscuits",
     "aliases": ["Crackers, water biscuits", "Crackers water biscuits"],
     "per100g": { "kcal": 384, "protein": 7.1, "carbs": 72.8, "fat": 7.1, "fibre": 7.1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171856"
   },
   {
@@ -3084,8 +3096,8 @@
       "Cookies chocolate cream covered biscuit sticks"
     ],
     "per100g": { "kcal": 447, "protein": 10, "carbs": 51.1, "fat": 22.5, "fibre": 5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171866"
   },
   {
@@ -3096,8 +3108,8 @@
       "Cookies oatmeal soft with raisins"
     ],
     "per100g": { "kcal": 430, "protein": 5.8, "carbs": 69.6, "fat": 14.3, "fibre": 3.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "333008"
   },
   {
@@ -3108,8 +3120,8 @@
       "Pie Crust Cookie-type Graham Cracker Ready Crust"
     ],
     "per100g": { "kcal": 501, "protein": 5.1, "carbs": 64.3, "fat": 24.8, "fibre": 1.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167520"
   },
   {
@@ -3120,8 +3132,8 @@
       "Pie Crust Cookie-type Chocolate Ready Crust"
     ],
     "per100g": { "kcal": 484, "protein": 6.1, "carbs": 64.5, "fat": 22.4, "fibre": 2.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167521"
   },
   {
@@ -3132,8 +3144,8 @@
       "Glutino Gluten Free Cookies Chocolate Vanilla Creme"
     ],
     "per100g": { "kcal": 474, "protein": 2.2, "carbs": 76, "fat": 17.9, "fibre": 2.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167592"
   },
   {
@@ -3144,8 +3156,8 @@
       "Glutino Gluten Free Cookies Vanilla Creme"
     ],
     "per100g": { "kcal": 487, "protein": 2.2, "carbs": 77.3, "fat": 18.8, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167593"
   },
   {
@@ -3156,8 +3168,8 @@
       "Nabisco Nabisco Snackwell's Fat Free Devil's Food Cookie Cakes"
     ],
     "per100g": { "kcal": 305, "protein": 5, "carbs": 74.3, "fat": 1.1, "fibre": 1.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167924"
   },
   {
@@ -3168,8 +3180,8 @@
       "Sage Valley Gluten Free Vanilla Sandwich Cookies"
     ],
     "per100g": { "kcal": 499, "protein": 3.1, "carbs": 71.9, "fat": 22.2, "fibre": 1 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168007"
   },
   {
@@ -3180,8 +3192,8 @@
       "Candies MARS SNACKFOOD US TWIX chocolate fudge cookie bars"
     ],
     "per100g": { "kcal": 553, "protein": 7.3, "carbs": 56, "fat": 33.3, "fibre": 3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168102"
   },
   {
@@ -3192,8 +3204,8 @@
       "Pepperidge Farm Goldfish Baked Snack Crackers Pizza"
     ],
     "per100g": { "kcal": 469, "protein": 9.7, "carbs": 65.1, "fat": 18.9, "fibre": 3.5 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167596"
   },
   {
@@ -3204,8 +3216,8 @@
       "Pepperidge Farm Goldfish Baked Snack Crackers Explosive Pizza"
     ],
     "per100g": { "kcal": 458, "protein": 9.6, "carbs": 67.2, "fat": 16.8, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168006"
   },
   {
@@ -3213,8 +3225,8 @@
     "name": "Pizza rolls, frozen, unprepared",
     "aliases": ["Pizza rolls, frozen, unprepared", "Pizza rolls frozen unprepared"],
     "per100g": { "kcal": 328, "protein": 8.7, "carbs": 50.7, "fat": 10, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "168957"
   },
   {
@@ -3225,8 +3237,8 @@
       "School Lunch pizza BIG DADDY'S LS 16\" 51% Whole Grain Rolled Edge Cheese Pizza frozen"
     ],
     "per100g": { "kcal": 243, "protein": 13.9, "carbs": 27.1, "fat": 8.8, "fibre": 2.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170305"
   },
   {
@@ -3237,8 +3249,8 @@
       "Pizza cheese topping regular crust frozen cooked"
     ],
     "per100g": { "kcal": 268, "protein": 10.4, "carbs": 29, "fat": 12.3, "fibre": 2.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170317"
   },
   {
@@ -3249,8 +3261,8 @@
       "DIGIORNO Pizza cheese topping cheese stuffed crust frozen baked"
     ],
     "per100g": { "kcal": 279, "protein": 13.5, "carbs": 29.9, "fat": 11.7, "fibre": 1.9 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170361"
   },
   {
@@ -3261,8 +3273,8 @@
       "DIGIORNO Pizza cheese topping rising crust frozen baked"
     ],
     "per100g": { "kcal": 256, "protein": 12.8, "carbs": 31.8, "fat": 8.6, "fibre": 2.4 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170362"
   },
   {
@@ -3273,8 +3285,8 @@
       "DIGIORNO Pizza supreme topping rising crust frozen baked"
     ],
     "per100g": { "kcal": 255, "protein": 11.7, "carbs": 27.9, "fat": 10.7, "fibre": 2.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170363"
   },
   {
@@ -3285,8 +3297,8 @@
       "DIGIORNO Pizza supreme topping thin crispy crust frozen baked"
     ],
     "per100g": { "kcal": 255, "protein": 11.4, "carbs": 28.1, "fat": 10.8, "fibre": 2.8 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170364"
   },
   {
@@ -3297,8 +3309,8 @@
       "Fast Food Pizza Chain 14\" pizza sausage topping thick crust"
     ],
     "per100g": { "kcal": 282, "protein": 11.1, "carbs": 30.4, "fat": 12.9, "fibre": 2.3 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170365"
   },
   {
@@ -3309,8 +3321,8 @@
       "Interstate Brands Corp Wonder Hamburger Rolls"
     ],
     "per100g": { "kcal": 273, "protein": 8.1, "carbs": 50.8, "fat": 4.2, "fibre": 2.6 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "167923"
   },
   {
@@ -3322,8 +3334,8 @@
       "flour"
     ],
     "per100g": { "kcal": 366, "protein": 10.9, "carbs": 77.3, "fat": 1.5, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "789890"
   },
   {
@@ -3331,8 +3343,8 @@
     "name": "Oil, soybean, salad or cooking",
     "aliases": ["Oil, soybean, salad or cooking", "Oil soybean salad or cooking"],
     "per100g": { "kcal": 884, "protein": 0, "carbs": 0, "fat": 100, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171411"
   },
   {
@@ -3340,8 +3352,8 @@
     "name": "Beverages, water, tap, drinking",
     "aliases": ["Beverages, water, tap, drinking", "Beverages water tap drinking"],
     "per100g": { "kcal": 0, "protein": 0, "carbs": 0, "fat": 0, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "173647"
   },
   {
@@ -3349,8 +3361,8 @@
     "name": "Sugars, granulated",
     "aliases": ["Sugars, granulated", "Sugars granulated"],
     "per100g": { "kcal": 385, "protein": 0, "carbs": 99.6, "fat": 0.3, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "746784"
   },
   {
@@ -3361,8 +3373,8 @@
       "Beverages tea green brewed decaffeinated"
     ],
     "per100g": { "kcal": 0, "protein": 0, "carbs": 0, "fat": 0, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "171910"
   },
   {
@@ -3378,7 +3390,7 @@
       "চাল"
     ],
     "per100g": { "kcal": 130, "protein": 2.7, "carbs": 28.2, "fat": 0.3, "fibre": 0.4 },
-    "units": { "g": 1, "kg": 1000, "plate": 250, "cup": 160 },
+    "units": { "g": 1, "kg": 1000, "serving": 100, "plate": 250, "cup": 160 },
     "defaultUnit": "plate",
     "source": "168935"
   },
@@ -3387,8 +3399,8 @@
     "name": "Onions, raw",
     "aliases": ["Onions, raw", "Onions raw"],
     "per100g": { "kcal": 40, "protein": 1.1, "carbs": 9.3, "fat": 0.1, "fibre": 1.7 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170000"
   },
   {
@@ -3399,8 +3411,8 @@
       "Tomatoes red ripe raw year round average"
     ],
     "per100g": { "kcal": 18, "protein": 0.9, "carbs": 3.9, "fat": 0.2, "fibre": 1.2 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "170457"
   },
   {
@@ -3411,8 +3423,8 @@
       "Beef chuck roast boneless choice raw"
     ],
     "per100g": { "kcal": 237.1, "protein": 18.4, "carbs": 0, "fat": 17.8, "fibre": null },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "2646174"
   },
   {
@@ -3420,8 +3432,8 @@
     "name": "Lamb, ground, raw",
     "aliases": ["Lamb, ground, raw", "Lamb ground raw"],
     "per100g": { "kcal": 282, "protein": 16.6, "carbs": 0, "fat": 23.4, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000 },
-    "defaultUnit": "g",
+    "units": { "g": 1, "kg": 1000, "serving": 100 },
+    "defaultUnit": "serving",
     "source": "174370"
   },
   {
@@ -3607,7 +3619,7 @@
   {
     "id": "recipe-begun-bhaji",
     "name": "Begun bhaji",
-    "aliases": ["begun bhaji", "beguni", "বেগুন ভাজি"],
+    "aliases": ["begun bhaji", "বেগুন ভাজি"],
     "per100g": { "kcal": 108.6, "protein": 0.8, "carbs": 4.9, "fat": 10.1, "fibre": 2.2 },
     "units": { "piece": 100, "g": 1, "kg": 1000 },
     "defaultUnit": "piece",
@@ -3733,11 +3745,32 @@
     "cookedWeight": 40
   },
   {
+    "id": "recipe-piyaju",
+    "name": "Piyaju",
+    "aliases": ["piyaju", "pyaju", "piaju", "পিয়াজু"],
+    "per100g": {
+      "kcal": 270.7,
+      "protein": 10,
+      "carbs": 27.5,
+      "fat": 14.1,
+      "fibre": null
+    },
+    "units": { "piece": 60, "g": 1, "kg": 1000 },
+    "defaultUnit": "piece",
+    "source": "recipe",
+    "recipe": [
+      { "foodId": "fdc-2644283", "grams": 25 },
+      { "foodId": "fdc-170000", "grams": 10 },
+      { "foodId": "fdc-171411", "grams": 8 }
+    ],
+    "cookedWeight": 60
+  },
+  {
     "id": "fdc-171287",
     "name": "Egg, whole, raw, fresh",
     "aliases": ["Egg, whole, raw, fresh", "Egg whole raw fresh", "egg", "dim", "ডিম"],
     "per100g": { "kcal": 143, "protein": 12.6, "carbs": 0.7, "fat": 9.5, "fibre": 0 },
-    "units": { "g": 1, "kg": 1000, "piece": 50 },
+    "units": { "g": 1, "kg": 1000, "serving": 100, "piece": 50 },
     "defaultUnit": "piece",
     "source": "171287"
   }

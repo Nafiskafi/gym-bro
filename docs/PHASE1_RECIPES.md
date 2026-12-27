@@ -32,7 +32,8 @@ substitute, not Hilsa nutrition data.
 | Rasgulla                                    |           30 g / piece | 25 g whole milk (746782); 5 g granulated sugar (746784)                                                                                           |
 | Jilapi                                      |           50 g / piece | 30 g all-purpose wheat flour (789890); 15 g granulated sugar (746784); 5 g soybean oil (171411)                                                   |
 | Puri                                        |           40 g / piece | 30 g all-purpose wheat flour (789890); 10 g soybean oil (171411)                                                                                  |
+| Piyaju                                      |           60 g / piece | 25 g dry lentils (2644283); 10 g raw onion (170000); 8 g soybean oil (171411)                                                                     |
 
 No recipe is duplicated. The catalogue currently has no recipe for shingara variants, samosa,
-piyaju, beguni, fuchka, chotpoti, or jhalmuri; these should remain manual or AI-understood entries
-until an owner-reviewed recipe is added.
+beguni, fuchka, chotpoti, or jhalmuri; these should remain manual or AI-understood entries until an
+owner-reviewed recipe is added.

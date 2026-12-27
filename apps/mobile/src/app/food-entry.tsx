@@ -38,7 +38,11 @@ import {
   findFoodById,
   type NutritionRecord,
 } from '@/nutrition/catalog';
-import { parseCasualFoodText, type ParsedFoodItem } from '@/nutrition/parse';
+import {
+  needsOnlineFoodUnderstanding,
+  parseCasualFoodText,
+  type ParsedFoodItem,
+} from '@/nutrition/parse';
 import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 import { readGoogleAiKey } from '@/services/lookupKey';
 import {
@@ -236,8 +240,7 @@ export default function FoodEntryScreen(): React.JSX.Element {
     if (!lookupReady || isEditing || !text.trim()) return;
     if (pendingStatus === 'ready') return;
     const parsed = parseCasualFoodText(text);
-    const allExact = parsed.length > 0 && parsed.every((item) => item.foodId !== null);
-    if (allExact || text.trim().length > 300) return;
+    if (!needsOnlineFoodUnderstanding(parsed) || text.trim().length > 300) return;
     if (!lookupEnabled || !lookupKey) {
       return;
     }
@@ -375,16 +378,7 @@ export default function FoodEntryScreen(): React.JSX.Element {
       }
 
       const needsUnderstanding = items.some((item) => item.food === null);
-      const manualNutritionEntered = items.every(
-        (item) => item.food !== null || Number.isFinite(item.customKcal),
-      );
-      if (
-        needsUnderstanding &&
-        lookupEnabled &&
-        lookupKey &&
-        !manualNutritionEntered &&
-        !entryId
-      ) {
+      if (needsUnderstanding && lookupEnabled && lookupKey && !entryId) {
         const queuedId = pendingId ?? (await savePendingFoodLookup(db, text, meal));
         pendingIdRef.current = queuedId;
         setPendingId(queuedId);

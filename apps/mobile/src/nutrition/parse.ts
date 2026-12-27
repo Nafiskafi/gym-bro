@@ -54,7 +54,9 @@ const numberWords: Record<string, number> = {
   four: 4,
   five: 5,
   ek: 1,
+  ekta: 1,
   dui: 2,
+  duita: 2,
   tin: 3,
   char: 4,
   half: 0.5,
@@ -202,7 +204,7 @@ export function parseCasualFoodText(text: string): ParsedFoodItem[] {
   const segments = text
     .replace(/[\n]+/g, ',')
     .replace(/\+/g, ',')
-    .replace(/\s+(ar|and|আর|এবং)\s+/giu, ',')
+    .replace(/\s+(ar|and|with|আর|এবং)\s+/giu, ',')
     .split(',')
     .map((segment) => segment.trim())
     .filter(Boolean);
@@ -234,4 +236,8 @@ export function parseCasualFoodText(text: string): ParsedFoodItem[] {
       confidence: matched.confidence,
     };
   });
+}
+
+export function needsOnlineFoodUnderstanding(items: ParsedFoodItem[]): boolean {
+  return items.some((item) => item.foodId === null);
 }
