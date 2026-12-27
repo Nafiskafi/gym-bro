@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import prettier from 'prettier';
 
 const root = process.cwd();
 const foundationZip =
@@ -14,6 +15,13 @@ const output =
   process.argv.find((arg) => arg.startsWith('--out='))?.slice(5) ??
   path.join(root, 'apps/mobile/src/nutrition/data/foods.json');
 
+const temporaryDirectories = [];
+process.on('exit', () => {
+  for (const directory of temporaryDirectories) {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 for (const zipPath of [foundationZip, legacyZip]) {
   if (!fs.existsSync(zipPath)) {
     throw new Error(`Missing local USDA ZIP: ${zipPath}`);
@@ -22,6 +30,7 @@ for (const zipPath of [foundationZip, legacyZip]) {
 
 function extract(zipPath, label) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), `gym-bro-${label}-`));
+  temporaryDirectories.push(directory);
   execFileSync('unzip', ['-q', '-o', zipPath, '-d', directory], { stdio: 'inherit' });
   const nested = fs
     .readdirSync(directory)
@@ -110,25 +119,44 @@ function nutrientsFor(fdcId) {
     protein: nutrients.get('1003') ?? null,
     carbs: nutrients.get('1005') ?? nutrients.get('1050') ?? null,
     fat: nutrients.get('1004') ?? nutrients.get('2044') ?? null,
-    fibre: nutrients.get('1079') ?? nutrients.get('2033') ?? null,
+    fibre: nutrients.get('1079') ?? null,
   };
 }
 
 function isUsable(fdcId) {
   const values = nutrientsFor(fdcId);
+  const macroTotal = values.protein + values.carbs + values.fat;
+  const fibreIsPlausible =
+    values.fibre === null || (values.fibre >= 0 && values.fibre <= values.carbs);
+  const macroCalories = values.protein * 4 + values.carbs * 4 + values.fat * 9;
+  const caloriesArePlausible =
+    values.kcal !== null &&
+    Math.abs(values.kcal - macroCalories) <= Math.max(50, macroCalories * 0.35);
   return (
     values.kcal !== null &&
     values.kcal >= 0 &&
     values.kcal <= 900 &&
-    (values.protein === null || (values.protein >= 0 && values.protein <= 100)) &&
-    (values.carbs === null || (values.carbs >= 0 && values.carbs <= 100)) &&
-    (values.fat === null || (values.fat >= 0 && values.fat <= 100))
+    values.protein !== null &&
+    values.protein >= 0 &&
+    values.protein <= 100 &&
+    values.carbs !== null &&
+    values.carbs >= 0 &&
+    values.carbs <= 100 &&
+    values.fat !== null &&
+    values.fat >= 0 &&
+    values.fat <= 100 &&
+    macroTotal <= 100 &&
+    fibreIsPlausible &&
+    caloriesArePlausible
   );
 }
 
 function round(value) {
   const number = Number(value);
   return Number.isFinite(number) ? Math.round((number + Number.EPSILON) * 10) / 10 : 0;
+}
+function roundOrNull(value) {
+  return value === null ? null : round(value);
 }
 
 const foundationIds = new Set(
@@ -138,6 +166,9 @@ const foundationIds = new Set(
 );
 const banned =
   /(babyfood|infant|dog food|cat food|meal replacement|multivitamin|vitamin|mineral)/i;
+function isBannedDescription(description) {
+  return banned.test(description) && !/^milk[, ]/i.test(description);
+}
 
 function findRecords(terms, limit = 12) {
   const found = new Map();
@@ -145,8 +176,25 @@ function findRecords(terms, limit = 12) {
     const normalizedTerm = term.toLowerCase();
     const matches = allFoods
       .filter((row) => row.description)
-      .filter((row) => !banned.test(row.description))
+      .filter((row) => !isBannedDescription(row.description))
       .filter((row) => isUsable(row.fdc_id))
+      .filter((row) => {
+        const description = row.description.toLowerCase();
+        if (
+          normalizedTerm.includes('milk') &&
+          /potato|margarine|milk substitute/.test(description)
+        ) {
+          return false;
+        }
+        if (
+          normalizedTerm.includes('oil') &&
+          (!/^oil[, ]/.test(description) ||
+            /butter|margarine|spread|hydrogenated/.test(description))
+        ) {
+          return false;
+        }
+        return true;
+      })
       .filter((row) => row.description.toLowerCase().includes(normalizedTerm))
       .sort((left, right) => {
         const leftFoundation = foundationIds.has(left.fdc_id) ? 1 : 0;
@@ -163,7 +211,25 @@ function recordFor(terms) {
     const matches = allFoods
       .filter((row) => row.description?.toLowerCase().includes(term.toLowerCase()))
       .filter((row) => isUsable(row.fdc_id))
-      .filter((row) => !banned.test(row.description))
+      .filter((row) => !isBannedDescription(row.description))
+      .filter((row) => {
+        const query = term.toLowerCase();
+        const description = row.description.toLowerCase();
+        if (
+          query.includes('milk') &&
+          /potato|margarine|milk substitute/.test(description)
+        ) {
+          return false;
+        }
+        if (
+          query.includes('oil') &&
+          (!/^oil[, ]/.test(description) ||
+            /butter|margarine|spread|hydrogenated/.test(description))
+        ) {
+          return false;
+        }
+        return true;
+      })
       .sort((left, right) => {
         const leftFoundation = foundationIds.has(left.fdc_id) ? 1 : 0;
         const rightFoundation = foundationIds.has(right.fdc_id) ? 1 : 0;
@@ -304,7 +370,7 @@ const foods = entries.map((row) => {
       protein: round(nutrients.protein),
       carbs: round(nutrients.carbs),
       fat: round(nutrients.fat),
-      fibre: round(nutrients.fibre ?? 0),
+      fibre: roundOrNull(nutrients.fibre),
     },
     units: { g: 1, kg: 1000 },
     defaultUnit: 'g',
@@ -327,7 +393,7 @@ function findForRecipe(terms) {
       protein: round(nutrients.protein),
       carbs: round(nutrients.carbs),
       fat: round(nutrients.fat),
-      fibre: round(nutrients.fibre ?? 0),
+      fibre: roundOrNull(nutrients.fibre),
     },
     units: { g: 1, kg: 1000 },
     defaultUnit: 'g',
@@ -339,6 +405,7 @@ function findForRecipe(terms) {
 
 function recipeFood(id, name, aliases, cookedWeight, defaultUnit, units, ingredients) {
   const totals = { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
+  let fibreIsKnown = true;
   const recipe = [];
   const missing = [];
 
@@ -348,13 +415,35 @@ function recipeFood(id, name, aliases, cookedWeight, defaultUnit, units, ingredi
       missing.push(ingredient.label);
       continue;
     }
+    const description = food.name.toLowerCase();
+    const descriptorChecks = {
+      oil:
+        /^oil[, ]/.test(description) &&
+        !/butter|margarine|spread|hydrogenated/.test(description),
+      'vegetable oil':
+        /^oil[, ]/.test(description) &&
+        !/butter|margarine|spread|hydrogenated/.test(description),
+      'whole milk':
+        /^milk[, ]/.test(description) && !/potato|margarine/.test(description),
+      chicken: /^chicken[, ]/.test(description) && /raw/.test(description),
+      beef: /^beef[, ]/.test(description) && /raw/.test(description),
+      mutton: /^lamb[, ]/.test(description) && /raw/.test(description),
+      'Atlantic herring': /^fish, herring, atlantic, raw/.test(description),
+      'wheat flour': /flour, wheat/.test(description),
+    };
+    if (descriptorChecks[ingredient.label] === false) {
+      throw new Error(
+        `FDC ${food.source} (${food.name}) does not match recipe ingredient "${ingredient.label}".`,
+      );
+    }
     recipe.push({ foodId: food.id, grams: ingredient.grams });
     const scale = ingredient.grams / 100;
     totals.kcal += food.per100g.kcal * scale;
     totals.protein += food.per100g.protein * scale;
     totals.carbs += food.per100g.carbs * scale;
     totals.fat += food.per100g.fat * scale;
-    totals.fibre += food.per100g.fibre * scale;
+    if (food.per100g.fibre === null) fibreIsKnown = false;
+    else totals.fibre += food.per100g.fibre * scale;
   }
 
   if (missing.length > 0) return { missing };
@@ -370,7 +459,7 @@ function recipeFood(id, name, aliases, cookedWeight, defaultUnit, units, ingredi
         protein: round(totals.protein * scale),
         carbs: round(totals.carbs * scale),
         fat: round(totals.fat * scale),
-        fibre: round(totals.fibre * scale),
+        fibre: fibreIsKnown ? round(totals.fibre * scale) : null,
       },
       units,
       defaultUnit,
@@ -400,7 +489,11 @@ const recipes = [
           'potato',
         ],
       },
-      { label: 'vegetable oil', grams: 8, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'vegetable oil',
+        grams: 8,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -412,7 +505,11 @@ const recipes = [
     { cup: 150, glass: 250, ml: 1, l: 1000 },
     [
       { label: 'tap water', grams: 80, terms: ['Beverages, water, tap'] },
-      { label: 'whole milk', grams: 60, terms: ['Milk, whole', 'milk, fluid'] },
+      {
+        label: 'whole milk',
+        grams: 60,
+        terms: ['Milk, whole, 3.25% milkfat, with added vitamin D', 'Milk, whole'],
+      },
       { label: 'sugar', grams: 10, terms: ['Sugar, Granulated', 'Sugars, granulated'] },
       {
         label: 'tea',
@@ -441,7 +538,11 @@ const recipes = [
       { label: 'chicken', grams: 80, terms: ['Chicken, breast', 'Chicken, broilers'] },
       { label: 'onion', grams: 20, terms: ['Onion, raw', 'Onions, raw'] },
       { label: 'tomato', grams: 20, terms: ['Tomatoes, red, ripe, raw', 'Tomato, raw'] },
-      { label: 'vegetable oil', grams: 10, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'vegetable oil',
+        grams: 10,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -467,7 +568,11 @@ const recipes = [
         grams: 40,
         terms: ['Potatoes, red, without skin, raw', 'potato'],
       },
-      { label: 'oil', grams: 8, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 8,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -481,7 +586,11 @@ const recipes = [
       { label: 'chicken', grams: 120, terms: ['Chicken, breast', 'Chicken, broilers'] },
       { label: 'onion', grams: 20, terms: ['Onion, raw', 'Onions, raw'] },
       { label: 'tomato', grams: 15, terms: ['Tomatoes, red, ripe, raw', 'Tomato, raw'] },
-      { label: 'oil', grams: 10, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 10,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -495,7 +604,11 @@ const recipes = [
       { label: 'beef', grams: 120, terms: ['Beef, chuck', 'Beef, ground'] },
       { label: 'onion', grams: 20, terms: ['Onion, raw', 'Onions, raw'] },
       { label: 'tomato', grams: 15, terms: ['Tomatoes, red, ripe, raw', 'Tomato, raw'] },
-      { label: 'oil', grams: 10, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 10,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -506,15 +619,19 @@ const recipes = [
     'bowl',
     { bowl: 200, piece: 80, g: 1, kg: 1000 },
     [
-      { label: 'mutton', grams: 120, terms: ['Lamb, ground', 'Mutton'] },
+      { label: 'mutton', grams: 120, terms: ['Lamb, ground, raw'] },
       { label: 'onion', grams: 20, terms: ['Onion, raw', 'Onions, raw'] },
       { label: 'tomato', grams: 15, terms: ['Tomatoes, red, ripe, raw', 'Tomato, raw'] },
-      { label: 'oil', grams: 10, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 10,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
     'recipe-hilsa-herring',
-    'Hilsa / ilish (herring substitute)',
+    'Hilsa / ilish (Atlantic herring substitute)',
     ['hilsa', 'ilish', 'ইলিশ'],
     80,
     'piece',
@@ -522,8 +639,8 @@ const recipes = [
     [
       {
         label: 'Atlantic herring',
-        grams: 80,
-        terms: ['Fish, herring, Atlantic', 'herring'],
+        grams: 100,
+        terms: ['Fish, herring, Atlantic, raw'],
       },
     ],
   ),
@@ -541,7 +658,11 @@ const recipes = [
         terms: ['Potatoes, red, without skin, raw', 'potato'],
       },
       { label: 'onion', grams: 15, terms: ['Onion, raw', 'Onions, raw'] },
-      { label: 'oil', grams: 5, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 5,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -553,7 +674,11 @@ const recipes = [
     { piece: 100, g: 1, kg: 1000 },
     [
       { label: 'eggplant', grams: 90, terms: ['Eggplant, raw', 'Eggplant'] },
-      { label: 'oil', grams: 10, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 10,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -631,7 +756,11 @@ const recipes = [
     'piece',
     { piece: 30, g: 1, kg: 1000 },
     [
-      { label: 'whole milk', grams: 25, terms: ['Milk, whole', 'milk, fluid'] },
+      {
+        label: 'whole milk',
+        grams: 25,
+        terms: ['Milk, whole, 3.25% milkfat, with added vitamin D', 'Milk, whole'],
+      },
       { label: 'sugar', grams: 5, terms: ['Sugar, Granulated', 'Sugars, granulated'] },
     ],
   ),
@@ -645,7 +774,11 @@ const recipes = [
     [
       { label: 'wheat flour', grams: 30, terms: ['Flour, wheat, all-purpose'] },
       { label: 'sugar', grams: 15, terms: ['Sugar, Granulated', 'Sugars, granulated'] },
-      { label: 'oil', grams: 5, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 5,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
   recipeFood(
@@ -657,7 +790,11 @@ const recipes = [
     { piece: 40, g: 1, kg: 1000 },
     [
       { label: 'wheat flour', grams: 30, terms: ['Flour, wheat, all-purpose'] },
-      { label: 'oil', grams: 10, terms: ['Vegetable Oil', 'Oil, soybean'] },
+      {
+        label: 'oil',
+        grams: 10,
+        terms: ['Oil, soybean, salad or cooking', 'Oil, soybean'],
+      },
     ],
   ),
 ];
@@ -674,52 +811,51 @@ if (missingRecipeIngredients.length > 0) {
   );
 }
 
-const explicitAliases = [
-  ['bhat', 'ভাত', 'cooked rice'],
-  ['roti', 'রুটি'],
-  ['dal', 'ডাল'],
-  ['small fish', 'ছোট মাছ'],
-  ['shak', 'শাক'],
-];
-for (const aliases of explicitAliases) {
-  let target = null;
-  if (aliases.includes('bhat'))
-    target = foods.find((food) => /rice.*(cooked|prepared)/i.test(food.name));
-  if (aliases.includes('roti'))
-    target = foods.find((food) => /chapati|roti/i.test(food.name));
-  if (aliases.includes('dal'))
-    target = foods.find((food) => /lentils.*cooked/i.test(food.name));
-  if (aliases.includes('small fish'))
-    target = foods.find((food) => /tilapia|herring/i.test(food.name));
-  if (aliases.includes('shak')) target = foods.find((food) => /spinach/i.test(food.name));
-  if (target)
-    aliases.forEach((term) => {
-      if (!target.aliases.includes(term)) target.aliases.push(term);
-    });
+function addAliases(food, aliases) {
+  if (!food) return;
+  for (const alias of aliases) {
+    if (!food.aliases.includes(alias)) food.aliases.push(alias);
+  }
 }
 
-for (const alias of [
-  ['bhat', 'ভাত', 'cooked rice'],
-  ['polao', 'পোলাও'],
-  ['tehari', 'তেহারি'],
-  ['luchi', 'লুচি'],
-  ['dal', 'ডাল'],
-  ['small fish', 'ছোট মাছ'],
-  ['shak', 'শাক'],
-  ['rong cha', 'রং চা'],
-  ['mishti doi', 'মিষ্টি দই'],
-  ['rasgulla', 'রসগোল্লা'],
-  ['jilapi', 'জিলাপি'],
-  ['chola', 'চোলা'],
-  ['fuchka', 'ফুচকা'],
-  ['chotpoti', 'চটপটি'],
-  ['jhalmuri', 'ঝালমুড়ি'],
-]) {
-  const food = foods.find((candidate) =>
-    alias.some((term) => candidate.name.toLowerCase().includes(term.toLowerCase())),
-  );
-  if (food) alias.forEach((term) => food.aliases.push(term));
+function findGeneratedFood(terms) {
+  const record = recordFor(terms);
+  if (!record) return null;
+  return findForRecipe([record.description]);
 }
+
+const rice = findGeneratedFood([
+  'Rice, white, long-grain, regular, cooked',
+  'Rice, cooked',
+]);
+addAliases(rice, ['rice', 'bhat', 'vat', 'ভাত', 'চাল']);
+if (rice) {
+  rice.defaultUnit = 'plate';
+  rice.units = { ...rice.units, plate: 250, cup: 160 };
+}
+addAliases(findGeneratedFood(['Flour, wheat, all-purpose']), ['flour']);
+const roti = findGeneratedFood(['Bread, chapati or roti, plain, commercially prepared']);
+addAliases(roti, ['roti', 'chapati', 'রুটি']);
+if (roti) {
+  roti.defaultUnit = 'piece';
+  roti.units = { ...roti.units, piece: 40 };
+}
+addAliases(findGeneratedFood(['Lentils, mature seeds, cooked']), ['dal', 'daal', 'ডাল']);
+addAliases(findGeneratedFood(['Egg, whole, raw, fresh']), ['egg', 'dim', 'ডিম']);
+const egg = findGeneratedFood(['Egg, whole, raw, fresh']);
+if (egg) {
+  egg.defaultUnit = 'piece';
+  egg.units = { ...egg.units, piece: 50 };
+}
+const chicken = findGeneratedFood(['Chicken, breast, boneless, skinless, raw']);
+addAliases(chicken, ['chicken', 'murgi', 'murghi', 'মুরগি']);
+if (chicken) {
+  chicken.defaultUnit = 'piece';
+  chicken.units = { ...chicken.units, piece: 80 };
+}
+addAliases(findGeneratedFood(['Mangos, raw']), ['mango', 'আম']);
+addAliases(findGeneratedFood(['Fish, herring, Atlantic, raw']), ['atlantic herring']);
+addAliases(findGeneratedFood(['spinach, raw']), ['shak', 'শাক']);
 
 if (foods.length < 250) {
   throw new Error(
@@ -727,8 +863,52 @@ if (foods.length < 250) {
   );
 }
 
+const sourceById = new Map(allFoods.map((food) => [String(food.fdc_id), food]));
+const foodIds = new Set(foods.map((food) => food.id));
+for (const food of foods) {
+  if (food.source === 'recipe') {
+    if (!food.cookedWeight || !food.recipe?.length) {
+      throw new Error(`Recipe ${food.id} is missing its cooked weight or ingredients.`);
+    }
+    for (const ingredient of food.recipe) {
+      if (!foodIds.has(ingredient.foodId)) {
+        throw new Error(
+          `Recipe ${food.id} refers to missing ingredient ${ingredient.foodId}.`,
+        );
+      }
+    }
+  } else {
+    const sourceFood = sourceById.get(String(food.source));
+    if (!sourceFood || sourceFood.description !== food.name) {
+      throw new Error(
+        `FDC ID ${food.source} does not match food description "${food.name}".`,
+      );
+    }
+  }
+  const { kcal, protein, carbs, fat, fibre } = food.per100g;
+  const macroCalories = protein * 4 + carbs * 4 + fat * 9;
+  if (
+    ![kcal, protein, carbs, fat].every(
+      (value) => Number.isFinite(value) && value >= 0 && value <= 900,
+    ) ||
+    protein + carbs + fat > 100 ||
+    (fibre !== null && (fibre < 0 || fibre > carbs)) ||
+    Math.abs(kcal - macroCalories) > Math.max(50, macroCalories * 0.35)
+  ) {
+    throw new Error(`Food ${food.id} has impossible nutrient values.`);
+  }
+}
+const recipeIds = foods.filter((food) => food.source === 'recipe').map((food) => food.id);
+if (new Set(recipeIds).size !== recipeIds.length) {
+  throw new Error('Duplicate recipe IDs were generated.');
+}
+
 fs.mkdirSync(path.dirname(output), { recursive: true });
-fs.writeFileSync(output, `${JSON.stringify(foods.slice(0, 350), null, 2)}\n`);
+const prettierOptions = (await prettier.resolveConfig(output)) ?? {};
+const formattedFoods = await prettier.format(JSON.stringify(foods.slice(0, 350)), {
+  ...prettierOptions,
+  parser: 'json',
+  filepath: output,
+});
+fs.writeFileSync(output, formattedFoods);
 console.log(`Generated ${Math.min(foods.length, 350)} foods in ${output}`);
-fs.rmSync(foundationDir, { recursive: true, force: true });
-fs.rmSync(legacyDir, { recursive: true, force: true });

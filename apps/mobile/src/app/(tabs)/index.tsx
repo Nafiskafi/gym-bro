@@ -20,6 +20,7 @@ import {
   type FoodEntry,
   type MealCategory,
 } from '@/database/foodEntries';
+import { listPendingFoodLookups, type PendingFoodLookup } from '@/database/textLookup';
 import { formatLocalDate, localDateKey } from '@/nutrition/catalog';
 import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 
@@ -37,6 +38,7 @@ export default function TodayScreen(): React.JSX.Element {
   const db = useSQLiteContext();
   const [dateKey, setDateKey] = useState(localDateKey(new Date()));
   const [entries, setEntries] = useState<FoodEntry[]>([]);
+  const [pendingLookups, setPendingLookups] = useState<PendingFoodLookup[]>([]);
   const [error, setError] = useState<string | null>(null);
   const greeting = (() => {
     const hour = new Date().getHours();
@@ -60,8 +62,12 @@ export default function TodayScreen(): React.JSX.Element {
     const nextDate = localDateKey(new Date());
     setDateKey(nextDate);
     try {
-      const todaysEntries = await listFoodEntries(db, nextDate);
+      const [todaysEntries, pending] = await Promise.all([
+        listFoodEntries(db, nextDate),
+        listPendingFoodLookups(db, nextDate),
+      ]);
       setEntries(todaysEntries);
+      setPendingLookups(pending);
       setError(null);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not load today’s log.');
@@ -231,6 +237,44 @@ export default function TodayScreen(): React.JSX.Element {
       <View style={styles.timelineHeading}>
         <SectionTitle title="Today's food" detail={`${entries.length} items`} />
       </View>
+      {pendingLookups.length > 0 ? (
+        <View style={[styles.pendingCard, { backgroundColor: colors.surface }]}>
+          <Text style={[styles.pendingTitle, { color: colors.text }]}>
+            Waiting for your confirmation
+          </Text>
+          <Text style={[styles.pendingDescription, { color: colors.muted }]}>
+            Pending estimates are not included in today’s nutrition totals.
+          </Text>
+          {pendingLookups.map((lookup) => (
+            <Pressable
+              key={lookup.id}
+              accessibilityRole="button"
+              onPress={() =>
+                router.push({
+                  pathname: '/food-entry',
+                  params: { pendingId: lookup.id },
+                })
+              }
+              style={[styles.pendingRow, { borderTopColor: colors.border }]}
+            >
+              <View style={styles.pendingCopy}>
+                <Text
+                  numberOfLines={2}
+                  style={[styles.entryName, { color: colors.text }]}
+                >
+                  {lookup.description}
+                </Text>
+                <Text style={[styles.entryMeta, { color: colors.muted }]}>
+                  {lookup.status === 'ready'
+                    ? 'Ready to review'
+                    : 'Understanding pending'}
+                </Text>
+              </View>
+              <ChevronRight color={colors.accent} size={18} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
       {error ? (
         <View
           accessibilityRole="alert"
@@ -448,6 +492,22 @@ const styles = StyleSheet.create({
   },
   retryText: { fontSize: 13, fontWeight: '700', marginTop: 12, padding: 8 },
   timeline: { borderRadius: 18, paddingHorizontal: 15 },
+  pendingCard: {
+    borderRadius: 18,
+    paddingHorizontal: 15,
+    paddingTop: 14,
+    marginBottom: 12,
+  },
+  pendingTitle: { fontSize: 13, fontWeight: '700' },
+  pendingDescription: { fontSize: 11, lineHeight: 16, marginTop: 4, marginBottom: 8 },
+  pendingRow: {
+    minHeight: 56,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  pendingCopy: { flex: 1 },
   mealSection: { paddingTop: 15 },
   mealHeader: {
     flexDirection: 'row',

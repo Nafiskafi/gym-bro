@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { initializeDatabase } from '@/database/migrate';
+import { PendingLookupProcessor } from '@/components/PendingLookupProcessor';
 import {
   ThemePreferenceProvider,
   useAppTheme,
@@ -64,6 +65,7 @@ export default function RootLayout(): React.JSX.Element {
           <ThemePreferenceProvider>
             <RootNavigator />
           </ThemePreferenceProvider>
+          <PendingLookupProcessor />
           <DatabaseReadySignal onReady={handleDatabaseReady} />
         </>
       </SQLiteProvider>

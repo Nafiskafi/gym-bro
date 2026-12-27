@@ -41,11 +41,13 @@ export type NewFoodEntry = {
   quantityGrams: number;
   mealCategory: MealCategory;
   date?: Date;
+  idempotencyKey?: string;
 };
 
 export type CustomFood = {
   id: string;
   name: string;
+  source: 'user' | 'AI estimate';
   per100g: {
     kcal: number;
     protein: number;
@@ -114,18 +116,10 @@ export async function addFoodEntry(
   const localDate = localDateKey(date);
   const id = createId();
   const nutrition = calculateNutrition(input.food, input.quantityGrams);
+  const nutritionSource = sourceForFood(input.food);
 
   await db.withTransactionAsync(async () => {
-    await db.runAsync(
-      `INSERT OR IGNORE INTO nutrition_sources
-        (id, name, provider_key, reference_url, created_at)
-       VALUES (?, ?, ?, ?, ?)`,
-      NUTRITION_SOURCE_ID,
-      'USDA FoodData Central offline catalogue',
-      'usda_fdc',
-      null,
-      new Date().toISOString(),
-    );
+    await ensureNutritionSource(db, nutritionSource, new Date().toISOString());
     await db.runAsync(
       `INSERT INTO food_entries (
         id, idempotency_key, food_name, entry_method, consumed_at, local_date,
@@ -149,7 +143,7 @@ export async function addFoodEntry(
       nutrition.carbohydratesGrams,
       nutrition.fatGrams,
       nutrition.fibreGrams,
-      NUTRITION_SOURCE_ID,
+      nutritionSource.id,
       input.food.id,
       JSON.stringify({
         kcal: input.food.caloriesKcal,
@@ -175,6 +169,7 @@ export async function updateFoodEntry(
     throw new RangeError('Enter a food quantity greater than zero grams.');
   }
   const nutrition = calculateNutrition(input.food, input.quantityGrams);
+  const nutritionSource = sourceForFood(input.food);
   const result = await db.runAsync(
     `UPDATE food_entries
         SET food_name = ?, quantity_grams = ?, meal_category = ?,
@@ -190,7 +185,7 @@ export async function updateFoodEntry(
     nutrition.carbohydratesGrams,
     nutrition.fatGrams,
     nutrition.fibreGrams,
-    NUTRITION_SOURCE_ID,
+    nutritionSource.id,
     input.food.id,
     JSON.stringify({
       kcal: input.food.caloriesKcal,
@@ -209,24 +204,31 @@ export async function updateFoodEntry(
 
 export async function addCustomFood(
   db: SQLiteDatabase,
-  input: { name: string; per100g: CustomFood['per100g'] },
+  input: {
+    name: string;
+    per100g: CustomFood['per100g'];
+    source?: CustomFood['source'];
+  },
 ): Promise<CustomFood> {
   const normalizedName = input.name.normalize('NFKC').toLocaleLowerCase().trim();
   if (!normalizedName) throw new Error('Enter a food name.');
   const id = `custom-${createId()}`;
+  const source = input.source ?? 'user';
   const now = new Date().toISOString();
   await db.runAsync(
     `INSERT INTO custom_foods (
       id, name, normalized_name, aliases_json, per100g_json, units_json,
       default_unit, source, created_at, updated_at
-    ) VALUES (?, ?, ?, '[]', ?, '{"g":1}', 'g', 'user', ?, ?)
+    ) VALUES (?, ?, ?, '[]', ?, '{"g":1}', 'g', ?, ?, ?)
     ON CONFLICT(normalized_name) DO UPDATE SET
       per100g_json = excluded.per100g_json,
+      source = excluded.source,
       updated_at = excluded.updated_at`,
     id,
     input.name.trim(),
     normalizedName,
     JSON.stringify(input.per100g),
+    source,
     now,
     now,
   );
@@ -234,7 +236,12 @@ export async function addCustomFood(
     'SELECT id FROM custom_foods WHERE normalized_name = ?',
     normalizedName,
   );
-  return { id: row?.id ?? id, name: input.name.trim(), per100g: input.per100g };
+  return {
+    id: row?.id ?? id,
+    name: input.name.trim(),
+    per100g: input.per100g,
+    source,
+  };
 }
 
 export async function listCustomFoods(db: SQLiteDatabase): Promise<CustomFood[]> {
@@ -242,11 +249,13 @@ export async function listCustomFoods(db: SQLiteDatabase): Promise<CustomFood[]>
     id: string;
     name: string;
     per100g_json: string;
-  }>(`SELECT id, name, per100g_json FROM custom_foods ORDER BY name`);
+    source: string;
+  }>(`SELECT id, name, per100g_json, source FROM custom_foods ORDER BY name`);
   return rows.map((row) => ({
     id: row.id,
     name: row.name,
     per100g: JSON.parse(row.per100g_json) as CustomFood['per100g'],
+    source: row.source === 'AI estimate' ? 'AI estimate' : 'user',
   }));
 }
 
@@ -264,19 +273,12 @@ export async function addFoodEntries(
       }
       const id = `entry-${createId()}`;
       ids.push(id);
+      const idempotencyKey = input.idempotencyKey ?? id;
       const consumedAt = (input.date ?? date).toISOString();
       const localDate = localDateKey(input.date ?? date);
       const nutrition = calculateNutrition(input.food, input.quantityGrams);
-      await db.runAsync(
-        `INSERT OR IGNORE INTO nutrition_sources
-          (id, name, provider_key, reference_url, created_at)
-         VALUES (?, ?, ?, ?, ?)`,
-        NUTRITION_SOURCE_ID,
-        'USDA FoodData Central offline catalogue',
-        'usda_fdc',
-        null,
-        consumedAt,
-      );
+      const nutritionSource = sourceForFood(input.food);
+      await ensureNutritionSource(db, nutritionSource, consumedAt);
       await db.runAsync(
         `INSERT INTO food_entries (
           id, idempotency_key, food_name, entry_method, consumed_at, local_date,
@@ -287,7 +289,7 @@ export async function addFoodEntries(
         ) VALUES (?, ?, ?, 'manual', ?, ?, ?, ?, ?, ?, 'g', ?, ?, ?, ?, ?,
           'approximate', ?, NULL, NULL, ?, ?, ?, ?)`,
         id,
-        id,
+        idempotencyKey,
         input.food.name,
         consumedAt,
         localDate,
@@ -300,7 +302,7 @@ export async function addFoodEntries(
         nutrition.carbohydratesGrams,
         nutrition.fatGrams,
         nutrition.fibreGrams,
-        NUTRITION_SOURCE_ID,
+        nutritionSource.id,
         input.food.id,
         JSON.stringify({
           kcal: input.food.caloriesKcal,
@@ -344,4 +346,38 @@ export function nutritionForEntry(
 
 function createId(): string {
   return `entry-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+function sourceForFood(food: NutritionRecord): {
+  id: string;
+  name: string;
+  providerKey: string;
+} {
+  return food.source === 'AI estimate'
+    ? {
+        id: 'ai-text-estimate',
+        name: 'AI estimate',
+        providerKey: 'gemini_api',
+      }
+    : {
+        id: NUTRITION_SOURCE_ID,
+        name: 'USDA FoodData Central offline catalogue',
+        providerKey: 'usda_fdc',
+      };
+}
+
+async function ensureNutritionSource(
+  db: SQLiteDatabase,
+  source: ReturnType<typeof sourceForFood>,
+  createdAt: string,
+): Promise<void> {
+  await db.runAsync(
+    `INSERT OR IGNORE INTO nutrition_sources
+      (id, name, provider_key, reference_url, created_at)
+     VALUES (?, ?, ?, NULL, ?)`,
+    source.id,
+    source.name,
+    source.providerKey,
+    createdAt,
+  );
 }

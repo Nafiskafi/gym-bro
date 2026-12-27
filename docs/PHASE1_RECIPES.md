@@ -1,144 +1,38 @@
-# Phase 1 Estimated Cooked-Food Recipes
+# Cooked-Food Recipe Estimates
 
-These recipe estimates calculate nutrients from local USDA Foundation Foods and SR Legacy records. Values are estimates; weights and serving sizes are editable.
+These are proposed recipes for owner review. Ingredient quantities and finished weights are
+estimates; ingredient nutrients come only from the local USDA Foundation Foods and SR Legacy ZIP
+files. The generator verifies each FDC ID against its source description and rejects impossible
+nutrient values.
 
-## Shingara
+Recipe ingredient grams are pre-cooking inputs where the source food is marked raw. Nutrients are
+calculated from those raw inputs, then divided by the estimated finished cooked weight; raw grams
+are not mislabeled as cooked grams. For meat dishes this means the recipe assumes roughly 75% meat
+weight yield after cooking, while gravy, retained oil, and water make up the remainder of the
+finished dish. Actual cooking loss and oil absorption vary. The Hilsa estimate uses 100 g raw
+Atlantic herring for an 80 g cooked piece (an estimated 80% fish yield), and is explicitly a
+substitute, not Hilsa nutrition data.
 
-- Cooked weight: 60 g per piece
-- Flour, wheat, all-purpose (FDC 789890): 25 g
-- Potatoes, red, without skin, raw (FDC 2346402): 30 g
-- Vegetable oil (FDC 167691): 8 g
+| Dish                                        | Finished weight / unit | Ingredient input amounts (FDC ID)                                                                                                                 |
+| ------------------------------------------- | ---------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shingara                                    |           60 g / piece | 25 g all-purpose wheat flour (789890); 30 g raw red potato (2346402); 8 g soybean oil (171411)                                                    |
+| Dudh cha                                    |            150 g / cup | 80 g tap water (173647); 60 g whole milk (746782); 10 g granulated sugar (746784); 2 g brewed green tea (171910)                                  |
+| Biryani                                     |          250 g / plate | 100 g cooked white rice (168935); 80 g raw chicken breast (2646170); 20 g raw onion (170000); 20 g raw tomato (170457); 10 g soybean oil (171411) |
+| Khichuri                                    |           250 g / bowl | 100 g cooked white rice (168935); 50 g cooked lentils (172421); 40 g raw red potato (2346402); 8 g soybean oil (171411)                           |
+| Chicken curry                               |           200 g / bowl | 120 g raw chicken breast (2646170); 20 g raw onion (170000); 15 g raw tomato (170457); 10 g soybean oil (171411)                                  |
+| Beef curry                                  |           200 g / bowl | 120 g raw beef chuck (2646174); 20 g raw onion (170000); 15 g raw tomato (170457); 10 g soybean oil (171411)                                      |
+| Mutton curry                                |           200 g / bowl | 120 g raw ground lamb (174370); 20 g raw onion (170000); 15 g raw tomato (170457); 10 g soybean oil (171411)                                      |
+| Hilsa / ilish (Atlantic herring substitute) |           80 g / piece | 100 g raw Atlantic herring (175116)                                                                                                               |
+| Aloo bhorta                                 |           100 g / bowl | 70 g raw red potato (2346402); 15 g raw onion (170000); 5 g soybean oil (171411)                                                                  |
+| Begun bhaji                                 |          100 g / piece | 90 g raw eggplant (2685577); 10 g soybean oil (171411)                                                                                            |
+| Polao                                       |          250 g / plate | 150 g cooked white rice (168935); 10 g soybean oil (171411); 50 g raw chicken breast (2646170)                                                    |
+| Tehari                                      |          250 g / plate | 150 g cooked white rice (168935); 60 g raw beef chuck (2646174); 30 g raw red potato (2346402); 8 g soybean oil (171411)                          |
+| Rong cha                                    |            150 g / cup | 148 g tap water (173647); 2 g brewed green tea (171910)                                                                                           |
+| Mishti doi                                  |           150 g / bowl | 140 g plain whole-milk yogurt (2259793); 10 g granulated sugar (746784)                                                                           |
+| Rasgulla                                    |           30 g / piece | 25 g whole milk (746782); 5 g granulated sugar (746784)                                                                                           |
+| Jilapi                                      |           50 g / piece | 30 g all-purpose wheat flour (789890); 15 g granulated sugar (746784); 5 g soybean oil (171411)                                                   |
+| Puri                                        |           40 g / piece | 30 g all-purpose wheat flour (789890); 10 g soybean oil (171411)                                                                                  |
 
-## Dudh cha
-
-- Cooked weight: 150 g per cup
-- Tap water (FDC 173647): 80 g
-- Whole milk (FDC 168554): 60 g
-- Granulated sugar (FDC 746784): 10 g
-- Green tea, brewed (FDC 171910): 2 g
-
-## Biryani
-
-- Cooked weight: 250 g per plate
-- White rice, cooked (FDC 168935): 100 g
-- Chicken breast, boneless, skinless, raw (FDC 2646170): 80 g
-- Onion (FDC 170000): 20 g
-- Tomato (FDC 170457): 20 g
-- Vegetable oil (FDC 167691): 10 g
-
-## Khichuri
-
-- Cooked weight: 250 g per bowl
-- White rice, cooked (FDC 168935): 100 g
-- Lentils, cooked (FDC 172421): 50 g
-- Potato (FDC 2346402): 40 g
-- Vegetable oil (FDC 167691): 8 g
-
-## Chicken curry
-
-- Cooked weight: 200 g per bowl
-- Chicken breast (FDC 2646170): 120 g
-- Onion (FDC 170000): 20 g
-- Tomato (FDC 170457): 15 g
-- Vegetable oil (FDC 167691): 10 g
-
-## Beef curry
-
-- Cooked weight: 200 g per bowl
-- Beef chuck (FDC 2646174): 120 g
-- Onion (FDC 170000): 20 g
-- Tomato (FDC 170457): 15 g
-- Vegetable oil (FDC 167691): 10 g
-
-## Mutton curry
-
-- Cooked weight: 200 g per bowl
-- Lamb/mutton record (FDC 172544): 120 g
-- Onion (FDC 170000): 20 g
-- Tomato (FDC 170457): 15 g
-- Vegetable oil (FDC 167691): 10 g
-
-## Hilsa / ilish
-
-- Substituted Atlantic herring (FDC 173668) because the uploaded official datasets contain no direct Hilsa record.
-- Cooked weight: 80 g per piece
-
-## Aloo bhorta
-
-- Cooked weight: 100 g per bowl
-- Potato (FDC 2346402): 70 g
-- Onion (FDC 170000): 15 g
-- Vegetable oil (FDC 167691): 5 g
-
-## Begun bhaji
-
-- Cooked weight: 100 g per piece
-- Eggplant (FDC 2685577): 90 g
-- Vegetable oil (FDC 167691): 10 g
-
-## Polao
-
-- Cooked weight: 250 g per plate
-- White rice, cooked (FDC 168935): 150 g
-- Vegetable oil (FDC 167691): 10 g
-- Chicken breast (FDC 2646170): 50 g
-
-## Tehari
-
-- Cooked weight: 250 g per plate
-- White rice, cooked (FDC 168935): 150 g
-- Beef chuck (FDC 2646174): 60 g
-- Potato (FDC 2346402): 30 g
-- Vegetable oil (FDC 167691): 8 g
-
-## Rong cha
-
-- Cooked weight: 150 g per cup
-- Tap water (FDC 173647): 148 g
-- Green tea, brewed (FDC 171910): 2 g
-
-## Mishti doi
-
-- Cooked weight: 150 g per bowl
-- Yogurt (FDC 2259793): 140 g
-- Granulated sugar (FDC 746784): 10 g
-
-## Rasgulla
-
-- Cooked weight: 30 g per piece
-- Whole milk (FDC 168554): 25 g
-- Granulated sugar (FDC 746784): 5 g
-
-## Jilapi
-
-- Cooked weight: 50 g per piece
-- Wheat flour (FDC 789890): 30 g
-- Granulated sugar (FDC 746784): 15 g
-- Vegetable oil (FDC 167691): 5 g
-
-## Puri
-
-- Cooked weight: 40 g per piece
-- Wheat flour (FDC 789890): 30 g
-- Vegetable oil (FDC 167691): 10 g
-
-## Polao
-
-- Cooked weight: 250 g per plate
-- White rice, cooked (FDC 168935): 150 g
-- Vegetable oil (FDC 167691): 10 g
-- Chicken breast (FDC 2646170): 50 g
-
-## Tehari
-
-- Cooked weight: 250 g per plate
-- White rice, cooked (FDC 168935): 150 g
-- Beef chuck (FDC 2646174): 60 g
-- Potato (FDC 2346402): 30 g
-- Vegetable oil (FDC 167691): 8 g
-
-## Rong cha
-
-- Cooked weight: 150 g per cup
-- Tap water (FDC 173647): 148 g
-- Green tea, brewed (FDC 171910): 2 g
+No recipe is duplicated. The catalogue currently has no recipe for shingara variants, samosa,
+piyaju, beguni, fuchka, chotpoti, or jhalmuri; these should remain manual or AI-understood entries
+until an owner-reviewed recipe is added.

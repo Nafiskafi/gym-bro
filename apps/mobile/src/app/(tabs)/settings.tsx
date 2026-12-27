@@ -1,11 +1,28 @@
-import { Alert, Pressable, Share, StyleSheet, Text, View } from 'react-native';
-import { useState } from 'react';
+import {
+  Alert,
+  Linking,
+  Pressable,
+  Share,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { useCallback, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Moon, Monitor, Sun } from 'lucide-react-native';
 
 import { Screen } from '@/components/Screen';
 import { clearFoodHistory, exportFoodHistoryCsv } from '@/database/export';
+import { getOnlineLookupSettings, setOnlineLookupSettings } from '@/database/textLookup';
 import { useAppTheme, type ThemePreference } from '@/providers/ThemePreferenceProvider';
+import {
+  readGoogleAiKey,
+  removeGoogleAiKey,
+  saveGoogleAiKey,
+} from '@/services/lookupKey';
+import { testTextLookupKey } from '@/services/textLookup';
 
 const options: {
   value: ThemePreference;
@@ -21,6 +38,34 @@ export default function SettingsScreen(): React.JSX.Element {
   const { colors, preference, setPreference, loadError } = useAppTheme();
   const db = useSQLiteContext();
   const [dataBusy, setDataBusy] = useState(false);
+  const [lookupKey, setLookupKey] = useState('');
+  const [hasLookupKey, setHasLookupKey] = useState(false);
+  const [lookupEnabled, setLookupEnabled] = useState(false);
+  const [lookupConsented, setLookupConsented] = useState(false);
+  const [lookupBusy, setLookupBusy] = useState(false);
+  const [lookupStatus, setLookupStatus] = useState('');
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      void Promise.all([getOnlineLookupSettings(db), readGoogleAiKey()])
+        .then(([settings, key]) => {
+          if (!active) return;
+          setLookupEnabled(settings.enabled);
+          setLookupConsented(settings.consented);
+          setHasLookupKey(Boolean(key));
+        })
+        .catch((error: unknown) =>
+          Alert.alert(
+            'Could not load online lookup settings',
+            error instanceof Error ? error.message : 'Please try again.',
+          ),
+        );
+      return () => {
+        active = false;
+      };
+    }, [db]),
+  );
 
   const choosePreference = async (value: ThemePreference) => {
     try {
@@ -83,6 +128,109 @@ export default function SettingsScreen(): React.JSX.Element {
     );
   };
 
+  const saveLookupKey = async () => {
+    if (lookupBusy) return;
+    setLookupBusy(true);
+    try {
+      await saveGoogleAiKey(lookupKey);
+      setLookupKey('');
+      setHasLookupKey(true);
+      setLookupStatus('Key stored securely on this device.');
+    } catch (error) {
+      Alert.alert(
+        'Could not save key',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    } finally {
+      setLookupBusy(false);
+    }
+  };
+
+  const testLookupKey = async () => {
+    if (lookupBusy) return;
+    setLookupBusy(true);
+    try {
+      const key = lookupKey.trim() || (await readGoogleAiKey());
+      if (!key) throw new Error('Enter or save a Google AI Studio key first.');
+      await testTextLookupKey(key);
+      setLookupStatus('Google AI key works for this model.');
+    } catch (error) {
+      Alert.alert(
+        'Could not test key',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    } finally {
+      setLookupBusy(false);
+    }
+  };
+
+  const enableLookup = () => {
+    if (!hasLookupKey && !lookupKey.trim()) {
+      Alert.alert(
+        'Add your key first',
+        'Save a Google AI Studio key to enable online lookup.',
+      );
+      return;
+    }
+    const enable = () => {
+      void setOnlineLookupSettings(db, true, true)
+        .then(() => {
+          setLookupConsented(true);
+          setLookupEnabled(true);
+        })
+        .catch((error: unknown) =>
+          Alert.alert(
+            'Could not enable lookup',
+            error instanceof Error ? error.message : 'Please try again.',
+          ),
+        );
+    };
+    if (lookupConsented) {
+      enable();
+      return;
+    }
+    Alert.alert(
+      'Enable online food lookup?',
+      'Food names you type that the app doesn’t know are sent to Google. On the free tier Google may use them to improve its products and people may review them. Photos are never sent.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'I understand, enable', onPress: enable },
+      ],
+    );
+  };
+
+  const disableLookup = async () => {
+    try {
+      await setOnlineLookupSettings(db, false, lookupConsented);
+      setLookupEnabled(false);
+    } catch (error) {
+      Alert.alert(
+        'Could not disable lookup',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    }
+  };
+
+  const deleteLookupKey = async () => {
+    if (lookupBusy) return;
+    setLookupBusy(true);
+    try {
+      await removeGoogleAiKey();
+      await setOnlineLookupSettings(db, false, lookupConsented);
+      setLookupEnabled(false);
+      setHasLookupKey(false);
+      setLookupKey('');
+      setLookupStatus('Saved key removed.');
+    } catch (error) {
+      Alert.alert(
+        'Could not remove key',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    } finally {
+      setLookupBusy(false);
+    }
+  };
+
   return (
     <Screen>
       <View style={styles.header}>
@@ -139,6 +287,100 @@ export default function SettingsScreen(): React.JSX.Element {
       ) : null}
 
       <Text style={[styles.sectionLabel, styles.privacyHeading, { color: colors.muted }]}>
+        ONLINE FOOD LOOKUP
+      </Text>
+      <Text style={[styles.dataDescription, { color: colors.muted }]}>
+        Optional. Offline exact matches stay on this device. Unknown typed descriptions
+        can be sent to Google only when you enable this feature.
+      </Text>
+      <TextInput
+        accessibilityLabel="Google AI Studio key"
+        autoCapitalize="none"
+        autoCorrect={false}
+        onChangeText={setLookupKey}
+        placeholder={
+          hasLookupKey ? 'Key saved securely' : 'Paste your Google AI Studio key'
+        }
+        placeholderTextColor={colors.muted}
+        secureTextEntry
+        style={[
+          styles.keyInput,
+          {
+            color: colors.text,
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+          },
+        ]}
+        value={lookupKey}
+      />
+      <View style={styles.lookupActions}>
+        <Pressable
+          accessibilityRole="button"
+          disabled={lookupBusy || !lookupKey.trim()}
+          onPress={() => void saveLookupKey()}
+          style={[styles.lookupAction, { backgroundColor: colors.accent }]}
+        >
+          <Text style={styles.lookupActionText}>Save key</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          disabled={lookupBusy || (!lookupKey.trim() && !hasLookupKey)}
+          onPress={() => void testLookupKey()}
+          style={[
+            styles.lookupAction,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <Text style={[styles.lookupActionText, { color: colors.accent }]}>Test</Text>
+        </Pressable>
+      </View>
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => void Linking.openURL('https://aistudio.google.com/apikey')}
+        style={styles.keyLink}
+      >
+        <Text style={[styles.keyLinkText, { color: colors.accent }]}>
+          Get a free key from Google AI Studio
+        </Text>
+      </Pressable>
+      {hasLookupKey ? (
+        <Pressable
+          accessibilityRole="button"
+          disabled={lookupBusy}
+          onPress={() => void deleteLookupKey()}
+          style={[
+            styles.dataButton,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <Text style={[styles.dataButtonText, { color: colors.text }]}>
+            Remove saved key
+          </Text>
+        </Pressable>
+      ) : null}
+      <Pressable
+        accessibilityRole="button"
+        disabled={lookupBusy || (!lookupEnabled && !hasLookupKey && !lookupKey.trim())}
+        onPress={lookupEnabled ? () => void disableLookup() : enableLookup}
+        style={[
+          styles.dataButton,
+          { backgroundColor: colors.surface, borderColor: colors.border },
+        ]}
+      >
+        <Text style={[styles.dataButtonText, { color: colors.accent }]}>
+          {lookupEnabled ? 'Disable online food lookup' : 'Enable online food lookup'}
+        </Text>
+      </Pressable>
+      {lookupStatus ? (
+        <Text
+          accessibilityRole="status"
+          style={[styles.lookupStatus, { color: colors.muted }]}
+        >
+          {lookupStatus}
+        </Text>
+      ) : null}
+
+      <Text style={[styles.sectionLabel, styles.privacyHeading, { color: colors.muted }]}>
         PRIVACY
       </Text>
       <View style={[styles.privacyCard, { backgroundColor: colors.surface }]}>
@@ -150,7 +392,8 @@ export default function SettingsScreen(): React.JSX.Element {
             Your food stays on your device
           </Text>
           <Text style={[styles.privacyDescription, { color: colors.muted }]}>
-            This milestone has no cloud sync, analytics, or photo uploads.
+            Food photos are never sent. Online text lookup is optional, requires your key
+            and consent, and can be disabled at any time.
           </Text>
         </View>
       </View>
@@ -215,6 +458,27 @@ const styles = StyleSheet.create({
   errorText: { fontSize: 12, lineHeight: 17, marginTop: 9 },
   privacyHeading: { marginTop: 32 },
   dataDescription: { fontSize: 12, lineHeight: 18, marginBottom: 10 },
+  keyInput: {
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: 13,
+    paddingHorizontal: 13,
+    fontSize: 13,
+  },
+  lookupActions: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  lookupAction: {
+    minHeight: 44,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  lookupActionText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
+  keyLink: { minHeight: 42, justifyContent: 'center' },
+  keyLinkText: { fontSize: 12, fontWeight: '700' },
+  lookupStatus: { fontSize: 11, marginTop: -4, marginBottom: 10 },
   dataButton: {
     minHeight: 48,
     borderWidth: 1,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { calculateNutrition, findFoodById } from './catalog';
 import { parseCasualFoodText } from './parse';
 
 describe('casual food parser', () => {
@@ -41,5 +42,39 @@ describe('casual food parser', () => {
     const [item] = parseCasualFoodText('gibberish');
     expect(item.foodId).toBeNull();
     expect(item.confidence).toBe('low');
+  });
+
+  it('only auto-accepts exact local names or aliases', () => {
+    for (const text of ['asdfgh', 'mango', '1 plate rice']) {
+      const [item] = parseCasualFoodText(text);
+      if (text === 'asdfgh') expect(item.foodId).toBeNull();
+      else expect(item.foodId).not.toBeNull();
+    }
+    const [unknown] = parseCasualFoodText('asdfgh');
+    expect(unknown.grams).not.toBeLessThanOrEqual(3);
+  });
+
+  it.each([
+    ['1 plate rice', [300, 360]],
+    ['2 roti and 1 egg', [250, 380]],
+    ['2 shingara', [250, 600]],
+    ['dudh cha', [40, 120]],
+    ['200g chicken', [150, 400]],
+  ])('matches "%s" locally and returns a plausible kcal range', (text, range) => {
+    const items = parseCasualFoodText(text);
+    expect(items.length).toBeGreaterThan(0);
+    expect(items.every((item) => item.foodId !== null)).toBe(true);
+    const calories = items.reduce((sum, item) => {
+      if (!item.foodId) return sum;
+      const food = findFoodById(item.foodId);
+      return sum + (food ? calculateNutrition(food, item.grams).caloriesKcal : 0);
+    }, 0);
+    expect(calories).toBeGreaterThanOrEqual(range[0]);
+    expect(calories).toBeLessThanOrEqual(range[1]);
+  });
+
+  it('does not auto-accept fuzzy suggestions', () => {
+    const [item] = parseCasualFoodText('mangoo');
+    expect(item.foodId).toBeNull();
   });
 });

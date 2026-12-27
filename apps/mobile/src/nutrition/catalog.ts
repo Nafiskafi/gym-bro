@@ -8,7 +8,7 @@ export type NutritionRecord = {
   proteinGrams: number;
   carbohydratesGrams: number;
   fatGrams: number;
-  fibreGrams: number;
+  fibreGrams: number | null;
   isEstimate: true;
   aliases: string[];
   units: Record<string, number>;
@@ -21,7 +21,13 @@ type FoodJson = {
   id: string;
   name: string;
   aliases: string[];
-  per100g: { kcal: number; protein: number; carbs: number; fat: number; fibre: number };
+  per100g: {
+    kcal: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+    fibre: number | null;
+  };
   units: Record<string, number>;
   defaultUnit: string;
   source: string;
@@ -90,7 +96,7 @@ export function calculateNutrition(
     proteinGrams: round(food.proteinGrams * portion),
     carbohydratesGrams: round(food.carbohydratesGrams * portion),
     fatGrams: round(food.fatGrams * portion),
-    fibreGrams: round(food.fibreGrams * portion),
+    fibreGrams: food.fibreGrams === null ? null : round(food.fibreGrams * portion),
   };
 }
 

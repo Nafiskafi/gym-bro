@@ -17,7 +17,7 @@ describe('starter food catalogue', () => {
     expect(halfPortion.proteinGrams).toBeGreaterThanOrEqual(0);
     expect(halfPortion.carbohydratesGrams).toBeGreaterThanOrEqual(0);
     expect(halfPortion.fatGrams).toBeGreaterThanOrEqual(0);
-    expect(halfPortion.fibreGrams).toBeGreaterThanOrEqual(0);
+    expect(halfPortion.fibreGrams === null || halfPortion.fibreGrams >= 0).toBe(true);
   });
 
   it('rejects invalid quantities rather than producing misleading nutrition totals', () => {

@@ -3,6 +3,7 @@ import { allFoods, type NutritionRecord } from './catalog';
 export type ParsedFoodItem = {
   rawText: string;
   foodId: string | null;
+  suggestionFoodId: string | null;
   quantity: number;
   unit: string;
   grams: number;
@@ -90,16 +91,19 @@ function distance(a: string, b: string): number {
 }
 function matchFood(text: string): {
   food: NutritionRecord | null;
+  suggestion: NutritionRecord | null;
   confidence: ParsedFoodItem['confidence'];
 } {
   const target = normalize(text);
-  if (!target) return { food: null, confidence: 'low' };
+  if (!target) return { food: null, suggestion: null, confidence: 'low' };
   for (const food of allFoods) {
-    if (normalize(food.name) === target) return { food, confidence: 'high' };
+    if (normalize(food.name) === target) {
+      return { food, suggestion: null, confidence: 'high' };
+    }
   }
   for (const food of allFoods) {
     if (food.aliases.some((alias) => normalize(alias) === target)) {
-      return { food, confidence: 'high' };
+      return { food, suggestion: null, confidence: 'high' };
     }
   }
   let best: NutritionRecord | null = null;
@@ -114,12 +118,12 @@ function matchFood(text: string): {
     }
   }
   if (best) {
-    const longest = Math.max(target.length, normalize(best.name).length);
-    if (longest >= 5 && bestDistance / longest <= 0.12) {
-      return { food: best, confidence: 'medium' };
+    const shortest = Math.min(target.length, normalize(best.name).length);
+    if (shortest >= 5 && bestDistance / shortest <= 0.12) {
+      return { food: null, suggestion: best, confidence: 'medium' };
     }
   }
-  return { food: null, confidence: 'low' };
+  return { food: null, suggestion: null, confidence: 'low' };
 }
 function parseNumberAndUnit(segment: string) {
   let text = banglaDigits(segment.trim());
@@ -207,7 +211,9 @@ export function parseCasualFoodText(text: string): ParsedFoodItem[] {
     const matched = matchFood(parsed.foodText);
     const food = matched.food;
     let grams: number;
-    if (parsed.unit === 'g') grams = parsed.quantity;
+    if (parsed.unit === 'unknown' && !food) {
+      grams = 100 * parsed.quantity * parsed.size;
+    } else if (parsed.unit === 'g') grams = parsed.quantity;
     else if (parsed.unit === 'kg') grams = parsed.quantity * 1000;
     else if (parsed.unit === 'ml') grams = parsed.quantity;
     else {
@@ -221,10 +227,11 @@ export function parseCasualFoodText(text: string): ParsedFoodItem[] {
     return {
       rawText: segment,
       foodId: food?.id ?? null,
+      suggestionFoodId: matched.suggestion?.id ?? null,
       quantity: parsed.quantity,
       unit: parsed.unit,
       grams: Math.round(grams * 10) / 10,
-      confidence: food ? matched.confidence : 'low',
+      confidence: matched.confidence,
     };
   });
 }

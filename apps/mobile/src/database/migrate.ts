@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-export const DATABASE_VERSION = 2;
+export const DATABASE_VERSION = 3;
 
 export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
@@ -176,6 +176,32 @@ export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
           created_at TEXT NOT NULL,
           updated_at TEXT NOT NULL
         );
+      `);
+    }
+
+    if (version.user_version < 3) {
+      await db.execAsync(`
+        CREATE TABLE food_description_cache (
+          normalized_description TEXT PRIMARY KEY NOT NULL,
+          description TEXT NOT NULL,
+          result_json TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        );
+
+        CREATE TABLE pending_food_lookups (
+          id TEXT PRIMARY KEY NOT NULL,
+          description TEXT NOT NULL CHECK (length(description) <= 300),
+          meal_category TEXT NOT NULL CHECK (
+            meal_category IN ('breakfast', 'lunch', 'dinner', 'snacks', 'other')
+          ),
+          local_date TEXT NOT NULL,
+          status TEXT NOT NULL CHECK (status IN ('pending', 'ready')),
+          result_json TEXT,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE INDEX pending_food_lookups_date_idx
+          ON pending_food_lookups(local_date, status);
       `);
     }
 

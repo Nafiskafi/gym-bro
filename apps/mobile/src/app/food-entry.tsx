@@ -1,7 +1,7 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Check, ChevronLeft } from 'lucide-react-native';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   Pressable,
@@ -24,6 +24,15 @@ import {
   type NewFoodEntry,
 } from '@/database/foodEntries';
 import {
+  cacheUnderstoodDescription,
+  confirmPendingFoodLookup,
+  getCachedFoodDescription,
+  getOnlineLookupSettings,
+  getPendingFoodLookup,
+  deletePendingFoodLookup,
+  savePendingFoodLookup,
+} from '@/database/textLookup';
+import {
   allFoods,
   calculateNutrition,
   findFoodById,
@@ -31,6 +40,14 @@ import {
 } from '@/nutrition/catalog';
 import { parseCasualFoodText, type ParsedFoodItem } from '@/nutrition/parse';
 import { useAppTheme } from '@/providers/ThemePreferenceProvider';
+import { readGoogleAiKey } from '@/services/lookupKey';
+import {
+  TextLookupError,
+  geminiTextUnderstandingProvider,
+  parseUnderstoodItems,
+  validatePer100g,
+  type UnderstoodItem,
+} from '@/services/textLookup';
 
 const meals: { value: MealCategory; label: string }[] = [
   { value: 'breakfast', label: 'Breakfast' },
@@ -51,7 +68,10 @@ type EditableItem = ParsedFoodItem & {
 };
 
 export default function FoodEntryScreen(): React.JSX.Element {
-  const { entryId } = useLocalSearchParams<{ entryId?: string }>();
+  const { entryId, pendingId: routePendingId } = useLocalSearchParams<{
+    entryId?: string;
+    pendingId?: string;
+  }>();
   const db = useSQLiteContext();
   const router = useRouter();
   const { colors } = useAppTheme();
@@ -63,12 +83,42 @@ export default function FoodEntryScreen(): React.JSX.Element {
   >({});
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [lookupKey, setLookupKey] = useState<string | null>(null);
+  const [lookupEnabled, setLookupEnabled] = useState(false);
+  const [lookupReady, setLookupReady] = useState(false);
+  const [understoodItems, setUnderstoodItems] = useState<UnderstoodItem[] | null>(null);
+  const [understoodOverrides, setUnderstoodOverrides] = useState<
+    Record<number, Partial<UnderstoodItem>>
+  >({});
+  const [understanding, setUnderstanding] = useState(false);
+  const [lookupMessage, setLookupMessage] = useState<string | null>(null);
+  const [pendingId, setPendingId] = useState<string | null>(routePendingId ?? null);
+  const [pendingStatus, setPendingStatus] = useState<'pending' | 'ready' | null>(null);
   const saveGuard = useRef(false);
+  const pendingIdRef = useRef<string | null>(routePendingId ?? null);
+  const understandingPromiseRef = useRef<Promise<UnderstoodItem[]> | null>(null);
+  const understandingControllerRef = useRef<AbortController | null>(null);
   const isEditing = Boolean(entryId);
 
   useFocusEffect(
     useCallback(() => {
       let active = true;
+      void Promise.all([getOnlineLookupSettings(db), readGoogleAiKey()])
+        .then(([settings, key]) => {
+          if (!active) return;
+          setLookupEnabled(settings.enabled && settings.consented);
+          setLookupKey(key);
+          setLookupReady(true);
+        })
+        .catch((error: unknown) => {
+          if (active) {
+            setLoadError(
+              error instanceof Error
+                ? error.message
+                : 'Could not load online lookup settings.',
+            );
+          }
+        });
       void listCustomFoods(db)
         .then((foods) => {
           if (active) setCustomFoods(foods);
@@ -103,11 +153,117 @@ export default function FoodEntryScreen(): React.JSX.Element {
             });
           });
       }
+      if (routePendingId) {
+        pendingIdRef.current = routePendingId;
+        void getPendingFoodLookup(db, routePendingId)
+          .then((lookup) => {
+            if (!active || !lookup) return;
+            setText(lookup.description);
+            setMeal(lookup.meal_category);
+            setPendingStatus(lookup.status);
+            if (lookup.result_json) {
+              const results = JSON.parse(lookup.result_json) as unknown;
+              setUnderstoodItems(parseUnderstoodItems(results, allFoods));
+            }
+          })
+          .catch((error: unknown) => {
+            if (active)
+              setLoadError(
+                error instanceof Error ? error.message : 'Could not load pending food.',
+              );
+          });
+      }
       return () => {
         active = false;
+        if (!pendingIdRef.current) understandingControllerRef.current?.abort();
       };
-    }, [db, entryId]),
+    }, [db, entryId, routePendingId]),
   );
+
+  const startUnderstanding = useCallback(
+    (description: string): Promise<UnderstoodItem[]> => {
+      if (understandingPromiseRef.current) return understandingPromiseRef.current;
+      const controller = new AbortController();
+      understandingControllerRef.current = controller;
+      const request = (async () => {
+        const cached = await getCachedFoodDescription(db, description);
+        return (
+          cached ??
+          (await geminiTextUnderstandingProvider.understand(
+            description,
+            allFoods,
+            lookupKey ?? '',
+            {
+              signal: controller.signal,
+            },
+          ))
+        );
+      })().then(async (results) => {
+        setUnderstoodItems(results);
+        setUnderstoodOverrides({});
+        const pending = pendingIdRef.current;
+        await cacheUnderstoodDescription(db, description, results, pending ?? undefined);
+        if (pending) setPendingStatus('ready');
+        return results;
+      });
+      const tracked = request.catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          setLookupMessage(
+            error instanceof TextLookupError
+              ? error.message
+              : error instanceof Error
+                ? error.message
+                : 'Food understanding is unavailable.',
+          );
+        }
+        if (understandingPromiseRef.current === tracked) {
+          understandingPromiseRef.current = null;
+        }
+        throw error;
+      });
+      understandingPromiseRef.current = tracked;
+      return tracked;
+    },
+    [db, lookupKey],
+  );
+
+  useEffect(() => {
+    if (!pendingIdRef.current) {
+      understandingControllerRef.current?.abort();
+      understandingControllerRef.current = null;
+      understandingPromiseRef.current = null;
+    }
+    if (!lookupReady || isEditing || !text.trim()) return;
+    if (pendingStatus === 'ready') return;
+    const parsed = parseCasualFoodText(text);
+    const allExact = parsed.length > 0 && parsed.every((item) => item.foodId !== null);
+    if (allExact || text.trim().length > 300) return;
+    if (!lookupEnabled || !lookupKey) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setUnderstanding(true);
+      setLookupMessage(null);
+      void startUnderstanding(text)
+        .catch(() => undefined)
+        .finally(() => {
+          if (!understandingControllerRef.current?.signal.aborted)
+            setUnderstanding(false);
+        });
+    }, 500);
+    return () => {
+      clearTimeout(timer);
+      if (!pendingIdRef.current) understandingControllerRef.current?.abort();
+    };
+  }, [
+    isEditing,
+    lookupEnabled,
+    lookupKey,
+    lookupReady,
+    pendingStatus,
+    startUnderstanding,
+    text,
+  ]);
 
   const items = useMemo<EditableItem[]>(() => {
     if (!text.trim()) return [];
@@ -131,8 +287,8 @@ export default function FoodEntryScreen(): React.JSX.Element {
             aliases: [custom.name],
             units: { g: 1 },
             defaultUnit: 'g',
-            source: 'user',
-            per100gSourceId: 'user',
+            source: custom.source,
+            per100gSourceId: custom.source,
           };
         }
       }
@@ -147,11 +303,109 @@ export default function FoodEntryScreen(): React.JSX.Element {
     }));
   };
 
+  const resolvedAiItems =
+    understoodItems?.map((item, index) => ({
+      ...item,
+      ...(understoodOverrides[index] ?? {}),
+    })) ?? null;
+  const noUnderstandingResults = understoodItems !== null && understoodItems.length === 0;
+  const pendingHasNoResult = Boolean(
+    pendingId && pendingStatus === 'ready' && !resolvedAiItems?.length,
+  );
+
+  const updateUnderstoodItem = (index: number, patch: Partial<UnderstoodItem>) => {
+    setUnderstoodOverrides((current) => ({
+      ...current,
+      [index]: { ...(current[index] ?? {}), ...patch },
+    }));
+  };
+
   const submit = async () => {
     if (items.length === 0 || saving || saveGuard.current) return;
     saveGuard.current = true;
     setSaving(true);
     try {
+      if (resolvedAiItems && resolvedAiItems.length > 0) {
+        const inputs: NewFoodEntry[] = [];
+        for (const item of resolvedAiItems) {
+          const localFood = item.foodId ? findFoodById(item.foodId) : undefined;
+          if (localFood) {
+            inputs.push({
+              food: localFood,
+              quantityGrams: item.estimatedGrams,
+              mealCategory: meal,
+            });
+            continue;
+          }
+          if (!item.per100g) {
+            throw new Error(`Add nutrition values for "${item.name}" before saving.`);
+          }
+          const per100g = validatePer100g(item.per100g);
+          const custom = await addCustomFood(db, {
+            name: item.name,
+            per100g,
+            source: 'AI estimate',
+          });
+          const estimatedFood: NutritionRecord = {
+            id: custom.id,
+            name: custom.name,
+            basis: 'generic-food',
+            caloriesKcal: custom.per100g.kcal,
+            proteinGrams: custom.per100g.protein,
+            carbohydratesGrams: custom.per100g.carbs,
+            fatGrams: custom.per100g.fat,
+            fibreGrams: custom.per100g.fibre,
+            isEstimate: true,
+            aliases: [custom.name],
+            units: { g: 1 },
+            defaultUnit: 'g',
+            source: 'AI estimate',
+            per100gSourceId: 'AI estimate',
+          };
+          inputs.push({
+            food: estimatedFood,
+            quantityGrams: item.estimatedGrams,
+            mealCategory: meal,
+          });
+        }
+        if (pendingId) await confirmPendingFoodLookup(db, pendingId, inputs, meal);
+        else await addFoodEntries(db, inputs);
+        router.back();
+        return;
+      }
+
+      const needsUnderstanding = items.some((item) => item.food === null);
+      const manualNutritionEntered = items.every(
+        (item) => item.food !== null || Number.isFinite(item.customKcal),
+      );
+      if (
+        needsUnderstanding &&
+        lookupEnabled &&
+        lookupKey &&
+        !manualNutritionEntered &&
+        !entryId
+      ) {
+        const queuedId = pendingId ?? (await savePendingFoodLookup(db, text, meal));
+        pendingIdRef.current = queuedId;
+        setPendingId(queuedId);
+        setPendingStatus('pending');
+        setUnderstanding(true);
+        void startUnderstanding(text)
+          .then(() => setPendingStatus('ready'))
+          .catch((error: unknown) => {
+            setLookupMessage(
+              error instanceof TextLookupError
+                ? error.message
+                : error instanceof Error
+                  ? error.message
+                  : 'Food understanding is unavailable.',
+            );
+          })
+          .finally(() => setUnderstanding(false));
+        router.back();
+        return;
+      }
+
       if (entryId && items.length === 1) {
         const item = items[0];
         if (!item.food)
@@ -193,8 +447,8 @@ export default function FoodEntryScreen(): React.JSX.Element {
               aliases: [custom.name],
               units: { g: 1 },
               defaultUnit: 'g',
-              source: 'user',
-              per100gSourceId: 'user',
+              source: custom.source,
+              per100gSourceId: custom.source,
             };
             inputs.push({
               food: resolvedFood,
@@ -219,6 +473,22 @@ export default function FoodEntryScreen(): React.JSX.Element {
     }
   };
 
+  const discardPending = async () => {
+    if (!pendingId) return;
+    understandingControllerRef.current?.abort();
+    understandingControllerRef.current = null;
+    understandingPromiseRef.current = null;
+    try {
+      await deletePendingFoodLookup(db, pendingId);
+      router.back();
+    } catch (error) {
+      Alert.alert(
+        'Could not discard pending food',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    }
+  };
+
   return (
     <Screen>
       <ScrollView
@@ -238,7 +508,7 @@ export default function FoodEntryScreen(): React.JSX.Element {
           {isEditing ? 'Edit food' : 'Add food'}
         </Text>
         <Text style={[styles.subtitle, { color: colors.muted }]}>
-          Type what you ate. Everything stays on this device.
+          Type what you ate. Exact catalogue matches work offline.
         </Text>
         {loadError ? (
           <Text
@@ -255,7 +525,18 @@ export default function FoodEntryScreen(): React.JSX.Element {
           multiline
           placeholder="e.g. 2 shingara and dudh cha"
           placeholderTextColor={colors.muted}
-          onChangeText={setText}
+          editable={!pendingId}
+          onChangeText={(value) => {
+            setText(value);
+            setUnderstanding(false);
+            setLookupMessage(
+              value.trim().length > 300
+                ? 'Online understanding supports descriptions up to 300 characters.'
+                : null,
+            );
+            setUnderstoodItems(null);
+            setUnderstoodOverrides({});
+          }}
           style={[
             styles.largeInput,
             {
@@ -267,28 +548,83 @@ export default function FoodEntryScreen(): React.JSX.Element {
           value={text}
         />
 
-        {items.map((item, index) => {
-          const nutrition = item.food ? calculateNutrition(item.food, item.grams) : null;
-          return (
-            <View
-              key={`${item.rawText}-${index}`}
-              style={[
-                styles.itemCard,
-                { backgroundColor: colors.surface, borderColor: colors.border },
-              ]}
-            >
-              {item.food ? (
-                <>
+        {understanding ? (
+          <Text
+            accessibilityRole="status"
+            style={[styles.lookupStatus, { color: colors.accent }]}
+          >
+            Understanding…
+          </Text>
+        ) : null}
+        {lookupMessage ? (
+          <Text
+            accessibilityRole="alert"
+            style={[styles.lookupStatus, { color: colors.muted }]}
+          >
+            {lookupMessage}
+          </Text>
+        ) : null}
+        {pendingId && pendingStatus === 'pending' ? (
+          <Text style={[styles.lookupStatus, { color: colors.muted }]}>
+            This description is saved as pending. Nothing is counted until you review and
+            confirm the result.
+          </Text>
+        ) : null}
+        {noUnderstandingResults ? (
+          <Text style={[styles.lookupStatus, { color: colors.muted }]}>
+            No food guesses were returned. Enter the food and nutrition manually
+            {pendingId ? ' after discarding this pending lookup' : ''}.
+          </Text>
+        ) : null}
+        {pendingId ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => void discardPending()}
+            style={styles.discardPending}
+          >
+            <Text style={[styles.discardPendingText, { color: colors.accent }]}>
+              Discard pending description
+            </Text>
+          </Pressable>
+        ) : null}
+
+        {resolvedAiItems
+          ? resolvedAiItems.map((item, index) => {
+              const localFood = item.foodId ? findFoodById(item.foodId) : undefined;
+              const grams = item.estimatedGrams;
+              const estimated =
+                localFood && grams > 0
+                  ? calculateNutrition(localFood, grams)
+                  : item.per100g && grams > 0
+                    ? {
+                        caloriesKcal: Math.round(item.per100g.kcal * grams) / 100,
+                        proteinGrams:
+                          Math.round(item.per100g.protein * grams * 10) / 1000,
+                        carbohydratesGrams:
+                          Math.round(item.per100g.carbs * grams * 10) / 1000,
+                        fatGrams: Math.round(item.per100g.fat * grams * 10) / 1000,
+                        fibreGrams: Math.round(item.per100g.fibre * grams * 10) / 1000,
+                      }
+                    : null;
+              return (
+                <View
+                  key={`${item.name}-${index}`}
+                  style={[
+                    styles.itemCard,
+                    { backgroundColor: colors.surface, borderColor: colors.border },
+                  ]}
+                >
                   <Text style={[styles.itemName, { color: colors.text }]}>
-                    {item.food.name}
+                    {localFood?.name ?? item.name}
                   </Text>
-                  {item.confidence === 'low' ? (
-                    <Text style={[styles.suggestion, { color: colors.accent }]}>
-                      Did you mean a similar food?
-                    </Text>
-                  ) : null}
+                  <Text style={[styles.suggestion, { color: colors.accent }]}>
+                    {localFood
+                      ? 'Local database match'
+                      : 'AI estimate · review before saving'}
+                    {' · '}Confidence: {item.confidence}
+                  </Text>
                   <TextInput
-                    accessibilityLabel="Change food"
+                    accessibilityLabel="Change understood food"
                     onChangeText={(value) => {
                       const normalized = normalize(value);
                       const replacement = allFoods.find((food) =>
@@ -296,7 +632,11 @@ export default function FoodEntryScreen(): React.JSX.Element {
                           (alias) => normalize(alias) === normalized,
                         ),
                       );
-                      if (replacement) updateItem(index, { food: replacement });
+                      updateUnderstoodItem(index, {
+                        name: value,
+                        foodId: replacement?.id ?? null,
+                        per100g: replacement ? null : item.per100g,
+                      });
                     }}
                     placeholder="Change food"
                     placeholderTextColor={colors.muted}
@@ -304,76 +644,236 @@ export default function FoodEntryScreen(): React.JSX.Element {
                       styles.field,
                       { color: colors.text, borderColor: colors.border },
                     ]}
+                    value={item.name}
                   />
-                </>
-              ) : (
-                <>
-                  <Text style={[styles.itemName, { color: colors.text }]}>
-                    Not recognised yet
-                  </Text>
-                  <TextInput
-                    accessibilityLabel="Custom food name"
-                    placeholder="Food name"
-                    placeholderTextColor={colors.muted}
-                    onChangeText={(value) => {
-                      updateItem(index, { customName: value });
-                    }}
-                    style={[
-                      styles.field,
-                      { color: colors.text, borderColor: colors.border },
-                    ]}
-                    value={item.customName ?? item.rawText}
-                  />
-                  {[
-                    ['kcal', 'customKcal'],
-                    ['protein g', 'customProtein'],
-                    ['carbs g', 'customCarbs'],
-                    ['fat g', 'customFat'],
-                    ['fibre g', 'customFibre'],
-                  ].map(([label, key]) => (
+                  {item.alternatives.length > 0 ? (
+                    <View style={styles.alternativeList}>
+                      {item.alternatives.map((alternative) => (
+                        <Pressable
+                          key={`${alternative.name}-${alternative.foodId ?? 'ai'}`}
+                          accessibilityRole="button"
+                          onPress={() =>
+                            updateUnderstoodItem(index, {
+                              name: alternative.name,
+                              foodId: alternative.foodId,
+                              per100g: alternative.foodId ? null : null,
+                            })
+                          }
+                          style={[
+                            styles.alternative,
+                            {
+                              borderColor: colors.border,
+                              backgroundColor: colors.surface,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[styles.alternativeText, { color: colors.accent }]}
+                          >
+                            Use {alternative.name}
+                          </Text>
+                        </Pressable>
+                      ))}
+                    </View>
+                  ) : null}
+                  <View style={styles.quantityRow}>
+                    <Text style={[styles.quantityLabel, { color: colors.muted }]}>
+                      Grams
+                    </Text>
                     <TextInput
-                      key={key}
+                      accessibilityLabel={`${item.name} grams`}
                       keyboardType="decimal-pad"
-                      placeholder={`${label} per 100 g`}
-                      placeholderTextColor={colors.muted}
                       onChangeText={(value) =>
-                        updateItem(index, {
-                          [key]: Number(value),
-                        } as Partial<EditableItem>)
+                        updateUnderstoodItem(index, {
+                          estimatedGrams: Number(value) || 0,
+                        })
                       }
                       style={[
-                        styles.field,
+                        styles.gramsInput,
                         { color: colors.text, borderColor: colors.border },
                       ]}
+                      value={String(item.estimatedGrams)}
                     />
-                  ))}
-                </>
-              )}
-              <View style={styles.quantityRow}>
-                <Text style={[styles.quantityLabel, { color: colors.muted }]}>Grams</Text>
-                <TextInput
-                  accessibilityLabel={`${item.food?.name ?? item.rawText} grams`}
-                  keyboardType="decimal-pad"
-                  onChangeText={(value) =>
-                    updateItem(index, { grams: Number(value) || 0 })
-                  }
+                  </View>
+                  {!localFood && !item.per100g ? (
+                    <View style={styles.manualNutritionFields}>
+                      {(
+                        [
+                          ['kcal', 'kcal'],
+                          ['protein g', 'protein'],
+                          ['carbs g', 'carbs'],
+                          ['fat g', 'fat'],
+                          ['fibre g', 'fibre'],
+                        ] as const
+                      ).map(([label, key]) => (
+                        <TextInput
+                          key={key}
+                          accessibilityLabel={`${label} per 100 g`}
+                          keyboardType="decimal-pad"
+                          onChangeText={(value) =>
+                            updateUnderstoodItem(index, {
+                              per100g: {
+                                ...(item.per100g ?? {
+                                  kcal: 0,
+                                  protein: 0,
+                                  carbs: 0,
+                                  fat: 0,
+                                  fibre: 0,
+                                }),
+                                [key]: Number(value) || 0,
+                              },
+                            })
+                          }
+                          placeholder={`${label} per 100 g`}
+                          placeholderTextColor={colors.muted}
+                          style={[
+                            styles.field,
+                            { color: colors.text, borderColor: colors.border },
+                          ]}
+                        />
+                      ))}
+                    </View>
+                  ) : null}
+                  {estimated ? (
+                    <Text style={[styles.nutrition, { color: colors.muted }]}>
+                      {estimated.caloriesKcal} kcal · {estimated.proteinGrams} g protein ·{' '}
+                      {estimated.carbohydratesGrams} g carbs · {estimated.fatGrams} g fat
+                      {' · '}
+                      {estimated.fibreGrams === null
+                        ? 'fibre unavailable'
+                        : `${estimated.fibreGrams} g fibre`}
+                      {' · '}
+                      {localFood ? 'local estimate' : 'AI estimate'}
+                    </Text>
+                  ) : null}
+                </View>
+              );
+            })
+          : items.map((item, index) => {
+              const nutrition = item.food
+                ? calculateNutrition(item.food, item.grams)
+                : null;
+              return (
+                <View
+                  key={`${item.rawText}-${index}`}
                   style={[
-                    styles.gramsInput,
-                    { color: colors.text, borderColor: colors.border },
+                    styles.itemCard,
+                    { backgroundColor: colors.surface, borderColor: colors.border },
                   ]}
-                  value={String(item.grams)}
-                />
-              </View>
-              {nutrition ? (
-                <Text style={[styles.nutrition, { color: colors.muted }]}>
-                  {nutrition.caloriesKcal} kcal · {nutrition.proteinGrams} g protein ·{' '}
-                  {nutrition.carbohydratesGrams} g carbs · {nutrition.fatGrams} g fat ·
-                  estimate
-                </Text>
-              ) : null}
-            </View>
-          );
-        })}
+                >
+                  {item.food ? (
+                    <>
+                      <Text style={[styles.itemName, { color: colors.text }]}>
+                        {item.food.name}
+                      </Text>
+                      {item.confidence === 'low' ? (
+                        <Text style={[styles.suggestion, { color: colors.accent }]}>
+                          Did you mean a similar food?
+                        </Text>
+                      ) : null}
+                      <TextInput
+                        accessibilityLabel="Change food"
+                        onChangeText={(value) => {
+                          const normalized = normalize(value);
+                          const replacement = allFoods.find((food) =>
+                            [food.name, ...food.aliases].some(
+                              (alias) => normalize(alias) === normalized,
+                            ),
+                          );
+                          if (replacement) updateItem(index, { food: replacement });
+                        }}
+                        placeholder="Change food"
+                        placeholderTextColor={colors.muted}
+                        style={[
+                          styles.field,
+                          { color: colors.text, borderColor: colors.border },
+                        ]}
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <Text style={[styles.itemName, { color: colors.text }]}>
+                        Not recognised yet
+                      </Text>
+                      {item.suggestionFoodId ? (
+                        <Pressable
+                          accessibilityRole="button"
+                          onPress={() => {
+                            const suggestion = findFoodById(item.suggestionFoodId ?? '');
+                            if (suggestion) updateItem(index, { food: suggestion });
+                          }}
+                          style={styles.suggestionButton}
+                        >
+                          <Text style={[styles.suggestion, { color: colors.accent }]}>
+                            Did you mean {findFoodById(item.suggestionFoodId)?.name}?
+                          </Text>
+                        </Pressable>
+                      ) : null}
+                      <TextInput
+                        accessibilityLabel="Custom food name"
+                        placeholder="Food name"
+                        placeholderTextColor={colors.muted}
+                        onChangeText={(value) => {
+                          updateItem(index, { customName: value });
+                        }}
+                        style={[
+                          styles.field,
+                          { color: colors.text, borderColor: colors.border },
+                        ]}
+                        value={item.customName ?? item.rawText}
+                      />
+                      {[
+                        ['kcal', 'customKcal'],
+                        ['protein g', 'customProtein'],
+                        ['carbs g', 'customCarbs'],
+                        ['fat g', 'customFat'],
+                        ['fibre g', 'customFibre'],
+                      ].map(([label, key]) => (
+                        <TextInput
+                          key={key}
+                          keyboardType="decimal-pad"
+                          placeholder={`${label} per 100 g`}
+                          placeholderTextColor={colors.muted}
+                          onChangeText={(value) =>
+                            updateItem(index, {
+                              [key]: Number(value),
+                            } as Partial<EditableItem>)
+                          }
+                          style={[
+                            styles.field,
+                            { color: colors.text, borderColor: colors.border },
+                          ]}
+                        />
+                      ))}
+                    </>
+                  )}
+                  <View style={styles.quantityRow}>
+                    <Text style={[styles.quantityLabel, { color: colors.muted }]}>
+                      Grams
+                    </Text>
+                    <TextInput
+                      accessibilityLabel={`${item.food?.name ?? item.rawText} grams`}
+                      keyboardType="decimal-pad"
+                      onChangeText={(value) =>
+                        updateItem(index, { grams: Number(value) || 0 })
+                      }
+                      style={[
+                        styles.gramsInput,
+                        { color: colors.text, borderColor: colors.border },
+                      ]}
+                      value={String(item.grams)}
+                    />
+                  </View>
+                  {nutrition ? (
+                    <Text style={[styles.nutrition, { color: colors.muted }]}>
+                      {nutrition.caloriesKcal} kcal · {nutrition.proteinGrams} g protein ·{' '}
+                      {nutrition.carbohydratesGrams} g carbs · {nutrition.fatGrams} g fat
+                      · estimate
+                    </Text>
+                  ) : null}
+                </View>
+              );
+            })}
 
         <Text style={[styles.fieldLabel, { color: colors.text }]}>Meal</Text>
         <View style={styles.mealOptions}>
@@ -411,20 +911,42 @@ export default function FoodEntryScreen(): React.JSX.Element {
         </Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ disabled: items.length === 0 || saving }}
-          disabled={items.length === 0 || saving}
+          accessibilityState={{
+            disabled:
+              items.length === 0 ||
+              saving ||
+              Boolean(pendingId && pendingStatus !== 'ready') ||
+              pendingHasNoResult,
+          }}
+          disabled={
+            items.length === 0 ||
+            saving ||
+            Boolean(pendingId && pendingStatus !== 'ready') ||
+            pendingHasNoResult
+          }
           onPress={() => void submit()}
           style={[
             styles.saveButton,
             {
               backgroundColor:
-                items.length === 0 || saving ? colors.muted : colors.accent,
+                items.length === 0 ||
+                saving ||
+                Boolean(pendingId && pendingStatus !== 'ready') ||
+                pendingHasNoResult
+                  ? colors.muted
+                  : colors.accent,
             },
           ]}
         >
           <Check color={colors.white} size={18} />
           <Text style={styles.saveButtonText}>
-            {saving ? 'Saving…' : isEditing ? 'Save changes' : 'Save all'}
+            {saving
+              ? 'Saving…'
+              : pendingId
+                ? 'Confirm and add'
+                : isEditing
+                  ? 'Save changes'
+                  : 'Save all'}
           </Text>
         </Pressable>
       </ScrollView>
@@ -443,6 +965,14 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, lineHeight: 35, fontWeight: '700', marginTop: 9 },
   subtitle: { fontSize: 13, lineHeight: 19, marginTop: 3, marginBottom: 20 },
   error: { fontSize: 13, marginBottom: 10 },
+  lookupStatus: {
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 8,
+    marginBottom: 3,
+  },
+  discardPending: { alignSelf: 'flex-start', marginTop: 10, paddingVertical: 8 },
+  discardPendingText: { fontSize: 13, fontWeight: '700' },
   largeInput: {
     minHeight: 110,
     borderWidth: 1,
@@ -454,6 +984,17 @@ const styles = StyleSheet.create({
   itemCard: { borderWidth: 1, borderRadius: 16, padding: 14, marginTop: 10 },
   itemName: { fontSize: 14, fontWeight: '700' },
   suggestion: { fontSize: 11, marginTop: 4 },
+  suggestionButton: { alignSelf: 'flex-start', paddingVertical: 5 },
+  alternativeList: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 },
+  alternative: {
+    minHeight: 32,
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+  },
+  alternativeText: { fontSize: 10, fontWeight: '700' },
+  manualNutritionFields: { marginTop: 4 },
   field: {
     minHeight: 44,
     borderWidth: 1,

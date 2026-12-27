@@ -38,6 +38,10 @@ describe('initializeDatabase', () => {
       'saved_meals',
       'daily_reports',
       'preferences',
+      'custom_foods',
+      'food_lookup_cache',
+      'food_description_cache',
+      'pending_food_lookups',
     ]) {
       expect(schema).toContain(`CREATE TABLE ${table}`);
     }
@@ -69,14 +73,16 @@ describe('initializeDatabase', () => {
 
     await initializeDatabase(db);
 
-    expect(getUserVersion()).toBe(2);
+    expect(getUserVersion()).toBe(3);
     const schema = statements.join('\n');
     expect(schema).toContain('ALTER TABLE food_entries ADD COLUMN food_id TEXT');
     expect(schema).toContain('CREATE TABLE custom_foods');
     expect(schema).toContain('CREATE TABLE food_lookup_cache');
+    expect(schema).toContain('CREATE TABLE pending_food_lookups');
+    expect(schema).toContain('CREATE TABLE food_description_cache');
   });
 
-  it('preserves existing rows in a real v1-to-v2 SQLite migration', async () => {
+  it('preserves existing rows in a real v1-to-v3 SQLite migration', async () => {
     const database = createSqliteTestDatabase();
     await database.db.execAsync(`
       PRAGMA user_version = 1;
@@ -124,6 +130,10 @@ describe('initializeDatabase', () => {
       "SELECT name FROM sqlite_master WHERE type='table' AND name='custom_foods'",
     );
     expect(custom?.name).toBe('custom_foods');
+    const pending = await database.db.getFirstAsync<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name='pending_food_lookups'",
+    );
+    expect(pending?.name).toBe('pending_food_lookups');
     database.close();
   });
 });

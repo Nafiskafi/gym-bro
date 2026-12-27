@@ -55,6 +55,8 @@ export async function clearFoodHistory(db: SQLiteDatabase): Promise<void> {
     await db.runAsync('DELETE FROM saved_foods');
     await db.runAsync('DELETE FROM daily_reports');
     await db.runAsync('DELETE FROM food_lookup_cache');
+    await db.runAsync('DELETE FROM food_description_cache');
+    await db.runAsync('DELETE FROM pending_food_lookups');
     await db.runAsync('DELETE FROM custom_foods');
   });
 }
