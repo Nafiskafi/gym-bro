@@ -27,10 +27,14 @@ function notify(): void {
   for (const listener of [...listeners]) listener();
 }
 
-/** Starts the queue. Only one run is active at a time; it never throws or shows an alert. */
-export async function runLookupQueue(db: SQLiteDatabase): Promise<void> {
+/**
+ * Starts the queue. Only one run is active at a time; it never throws or shows an alert.
+ * Pass `newWork` when an item was just added, so a run in progress looks again. Other
+ * triggers must not, or a failed photo would be sent twice in a row.
+ */
+export async function runLookupQueue(db: SQLiteDatabase, newWork = false): Promise<void> {
   if (running) {
-    runAgain = true;
+    runAgain ||= newWork;
     return;
   }
   running = true;
@@ -69,7 +73,7 @@ export function stopLookupRetries(): void {
 export async function retryLookup(db: SQLiteDatabase, id: string): Promise<void> {
   await setPendingLookupError(db, id, null);
   notify();
-  void runLookupQueue(db);
+  void runLookupQueue(db, true);
 }
 
 /** Stores the photo first, so it is safe even with no internet, then starts the queue. */
@@ -85,5 +89,5 @@ export async function queuePhoto(
     throw error;
   }
   notify();
-  void runLookupQueue(db);
+  void runLookupQueue(db, true);
 }

@@ -43,7 +43,11 @@ import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 import { readGoogleAiKey } from '@/services/lookupKey';
 import { deletePhoto, photoUri } from '@/services/foodPhotos';
 import { onLookupsChanged, retryLookup, runLookupQueue } from '@/services/lookupQueue';
-import { pendingLookupStatus } from '@/services/pendingLookups';
+import {
+  needsUserRetry,
+  pendingLookupStatus,
+  rejectionDetail,
+} from '@/services/pendingLookups';
 import {
   parseUnderstoodItems,
   understandDescription,
@@ -343,7 +347,7 @@ export default function FoodEntryScreen(): React.JSX.Element {
 
       if (needsUnderstanding && lookupKey && !isEditing && !noUnderstandingResults) {
         await savePendingFoodLookup(db, text, meal);
-        void runLookupQueue(db);
+        void runLookupQueue(db, true);
         router.back();
         return;
       }
@@ -472,11 +476,13 @@ export default function FoodEntryScreen(): React.JSX.Element {
           >
             {pending.last_error === 'invalid'
               ? 'Google’s answer could not be used.'
-              : pendingLookupStatus(pending)}
+              : needsUserRetry(pending)
+                ? `Google rejected this. ${rejectionDetail(pending)}`
+                : pendingLookupStatus(pending)}
             {' Nothing is counted until you review and save it.'}
           </Text>
         ) : null}
-        {pendingId && pending?.last_error === 'invalid' ? (
+        {pendingId && pending && needsUserRetry(pending) ? (
           <Pressable
             accessibilityRole="button"
             onPress={() => void retryLookup(db, pendingId)}

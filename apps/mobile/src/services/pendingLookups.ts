@@ -36,8 +36,8 @@ export async function processPendingLookups(
   deps: LookupDependencies,
 ): Promise<boolean> {
   const waiting = (await listPendingFoodLookups(db)).filter(
-    // 'invalid' waits for the user to press "Try again".
-    (lookup) => lookup.status === 'pending' && lookup.last_error !== 'invalid',
+    // These wait for the user to press "Try again".
+    (lookup) => lookup.status === 'pending' && !needsUserRetry(lookup),
   );
   if (waiting.length === 0) return false;
 
@@ -75,8 +75,9 @@ export async function processPendingLookups(
       deps.onChange?.();
     } catch (error) {
       const kind = error instanceof TextLookupError ? error.kind : 'invalid';
-      await mark(lookup, kind);
-      if (kind !== 'invalid') stopReason = kind;
+      const rejected = error instanceof TextLookupError && kind === 'rejected';
+      await mark(lookup, rejected ? `rejected:${error.detail}` : kind);
+      if (kind !== 'invalid' && kind !== 'rejected') stopReason = kind;
     }
   }
   return stopReason !== null && stopReason !== 'bad-key';
@@ -117,10 +118,26 @@ async function retryInvalid(
   }
 }
 
+export function needsUserRetry(lookup: Pick<PendingFoodLookup, 'last_error'>): boolean {
+  return (
+    lookup.last_error === 'invalid' || Boolean(lookup.last_error?.startsWith('rejected:'))
+  );
+}
+
+/** Google's own explanation, when it refused the request. */
+export function rejectionDetail(lookup: Pick<PendingFoodLookup, 'last_error'>): string {
+  return lookup.last_error?.startsWith('rejected:')
+    ? lookup.last_error.slice('rejected:'.length)
+    : '';
+}
+
 export function pendingLookupStatus(
   lookup: Pick<PendingFoodLookup, 'status' | 'last_error'>,
 ): string {
   if (lookup.status === 'ready') return 'Ready to review';
+  if (lookup.last_error?.startsWith('rejected:')) {
+    return 'Google rejected this · tap to see why';
+  }
   switch (lookup.last_error) {
     case null:
       return 'Analysing…';
