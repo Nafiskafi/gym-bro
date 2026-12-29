@@ -50,7 +50,10 @@ const responseSchema = z
             foodId: z.string().nullable(),
             estimatedGrams: z.number().positive().max(5_000),
             confidence: z.enum(['low', 'medium', 'high']),
-            alternatives: z.array(candidateSchema).max(3),
+            // The request no longer limits list lengths, so extra ones are dropped here.
+            alternatives: z
+              .array(candidateSchema)
+              .transform((alternatives) => alternatives.slice(0, 3)),
             per100g: per100gSchema.nullable(),
           })
           .strict(),
@@ -109,7 +112,15 @@ export function parseUnderstoodItems(
 export class TextLookupError extends Error {
   constructor(
     readonly kind:
-      'offline' | 'timeout' | 'bad-key' | 'rate-limit' | 'unavailable' | 'invalid',
+      | 'offline'
+      | 'timeout'
+      | 'bad-key'
+      | 'rate-limit'
+      | 'unavailable'
+      | 'rejected'
+      | 'invalid',
+    /** Google's own short explanation, shown so a problem can be understood. */
+    readonly detail = '',
   ) {
     super(
       kind === 'timeout'
@@ -120,7 +131,9 @@ export class TextLookupError extends Error {
             ? 'Food understanding is temporarily rate limited.'
             : kind === 'invalid'
               ? 'The response could not be validated.'
-              : 'Food understanding is unavailable.',
+              : kind === 'rejected'
+                ? `Google rejected the request. ${detail}`.trim()
+                : 'Food understanding is unavailable.',
     );
     this.name = 'TextLookupError';
   }
@@ -138,7 +151,7 @@ const sharedInstructions = (foods: FoodName[]) => [
   'Choose a foodId only when a listed local food is a good match; otherwise use null.',
   'Do not invent certainty. For foodId null, provide plausible per-100 g nutrients as estimates.',
   'For a matched foodId, per100g must be null.',
-  'Return estimatedGrams, confidence, and up to three alternatives for each item.',
+  'Return estimatedGrams, confidence, and at most three alternatives for each item.',
   'Return JSON only.',
   `Local foods (id and name): ${JSON.stringify(foods.map(({ id, name }) => ({ id, name })))}`,
 ];
@@ -190,8 +203,17 @@ async function assertOk(response: Response): Promise<void> {
   if (response.status === 429) throw new TextLookupError('rate-limit');
   if (response.status === 400) {
     // Google answers 400, not 401, when the key itself is wrong.
-    const body = JSON.stringify(await response.json().catch(() => null));
-    if (body.includes('API_KEY_INVALID')) throw new TextLookupError('bad-key');
+    const body: unknown = await response.json().catch(() => null);
+    if (JSON.stringify(body).includes('API_KEY_INVALID')) {
+      throw new TextLookupError('bad-key');
+    }
+    const message = z.object({ error: z.object({ message: z.string() }) }).safeParse(body)
+      .data?.error.message;
+    throw new TextLookupError('rejected', message?.slice(0, 200));
+  }
+  // Other 4xx answers will not change by asking again; 5xx answers usually will.
+  if (response.status < 500) {
+    throw new TextLookupError('rejected', `Error ${response.status}.`);
   }
   throw new TextLookupError('unavailable');
 }
@@ -228,7 +250,6 @@ async function requestItems(
             properties: {
               items: {
                 type: 'ARRAY',
-                maxItems: 20,
                 items: {
                   type: 'OBJECT',
                   properties: {
@@ -241,7 +262,6 @@ async function requestItems(
                     },
                     alternatives: {
                       type: 'ARRAY',
-                      maxItems: 3,
                       items: {
                         type: 'OBJECT',
                         properties: {

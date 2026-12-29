@@ -20,6 +20,7 @@ import { allFoods } from '@/nutrition/catalog';
 import {
   pendingLookupStatus,
   processPendingLookups,
+  rejectionDetail,
   type LookupDependencies,
 } from './pendingLookups';
 import { TextLookupError, type UnderstoodItem } from './textLookup';
@@ -169,6 +170,18 @@ describe('waiting food queue', () => {
     deps.understandImage.mockResolvedValue([rice]);
     await processPendingLookups(db, deps);
     expect((await getPendingFoodLookup(db, id))?.status).toBe('ready');
+  });
+
+  it('does not resend what Google rejected, and keeps its explanation', async () => {
+    const id = await savePendingPhoto(db, 'meal.jpg');
+    deps.understandImage.mockRejectedValue(
+      new TextLookupError('rejected', 'Schema is too complex.'),
+    );
+    expect(await processPendingLookups(db, deps)).toBe(false);
+    await processPendingLookups(db, deps);
+    expect(deps.understandImage).toHaveBeenCalledOnce();
+    const lookup = await getPendingFoodLookup(db, id);
+    expect(lookup && rejectionDetail(lookup)).toBe('Schema is too complex.');
   });
 
   it('finishes typed food and photos in one run even if one photo file is missing', async () => {

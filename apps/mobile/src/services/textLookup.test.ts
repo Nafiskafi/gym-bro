@@ -119,6 +119,18 @@ describe('text food understanding', () => {
     ).rejects.toMatchObject({ kind: 'bad-key' });
   });
 
+  it('reports why Google rejected a request and keeps server errors retryable', async () => {
+    const answer = (status: number, body?: unknown) =>
+      understandPhoto('AAAA', allFoods, 'owner-key', {
+        fetcher: vi.fn(async () => response(status, body)) as typeof fetch,
+      });
+    await expect(
+      answer(400, { error: { message: 'Too complex.' } }),
+    ).rejects.toMatchObject({ kind: 'rejected', detail: 'Too complex.' });
+    await expect(answer(404)).rejects.toMatchObject({ kind: 'rejected' });
+    await expect(answer(503)).rejects.toMatchObject({ kind: 'unavailable' });
+  });
+
   it('sends a photo as an inline JPEG and accepts a photo without food', async () => {
     const fetcher = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
       const request = JSON.parse(String(init?.body)) as {
