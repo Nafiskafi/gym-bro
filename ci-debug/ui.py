@@ -39,8 +39,9 @@ def scenario(name,fn):
     body='\n'.join(out+k[:60])
     print(f'::warning title={name}::'+body[:14000].replace('%','%25').replace('\n','%0A'),flush=True)
 def start(m): mode(m); sh('am force-stop '+P); launch()
+W,H=[int(v) for v in re.findall(r'(\d+)x(\d+)',sh('wm size'))[-1]]
 def scroll():
-    sh('input swipe 500 1700 500 500 300'); time.sleep(1.5)
+    sh(f'input swipe {W//2} {int(H*.75)} {W//2} {int(H*.2)} 400'); time.sleep(1.5)
 def openrow():
     scroll(); say('  today: '+texts()[-200:]); r=tap('^Food photo$',3,True); time.sleep(2); say('  review: '+texts()); return r
 def state(m,sec):
@@ -55,5 +56,12 @@ def back():
     sh('input keyevent 3'); time.sleep(70); launch(); watch(70)
 def dark(): sh('cmd uimode night yes'); state('503',20)()
 def typed(): start('503'); scroll(); tap('Enter food manually',3,True); tap('Casual food'); sh('input text 2%sshingara%sand%sfoo'); time.sleep(3); say('  '+texts()); watch(10)
-S=dict(review_503=state('503',140),review_hang=state('hang',135),review_ready=state('ok',75),save=save,back=back,dark=dark,typed=typed)
+def rejected():
+    start('400'); openrow(); mode('ok'); tap('Try again'); time.sleep(4); say('  after retry: '+texts()); watch(20)
+def real(src):
+    def f():
+        start('503'); sh(f'input swipe {W//2} {int(H*.2)} {W//2} {int(H*.75)} 300'); time.sleep(1); pick(src); mode('ok'); sh('input keyevent 3'); time.sleep(2); launch(); time.sleep(5); openrow(); watch(70)
+    return f
+S=dict(save=save,review_503=state('503',135),review_hang=state('hang',130),rejected=rejected,gallery=real('Gallery'),camera=real('Camera'),back=back,review_ready=state('ok',70))
+say('screen %dx%d'%(W,H))
 for k,f in S.items(): scenario(k,f)

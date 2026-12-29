@@ -5,7 +5,10 @@ permissions:
 jobs:
   debug:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix: { api: [30, 34, 35] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -27,7 +30,8 @@ jobs:
           echo ok > /tmp/mode; nohup node ci-debug/server.js /tmp/i.jpg > /tmp/server.log 2>&1 &
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
+          profile: pixel_6
           arch: x86_64
           target: google_apis
           ram-size: 3072M
