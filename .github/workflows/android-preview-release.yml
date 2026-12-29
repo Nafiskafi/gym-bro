@@ -1,80 +1,34 @@
 name: Android preview release
-
-on:
-  push:
-    tags:
-      - 'v*-m*'
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
-  contents: write
-
+  contents: read
 jobs:
-  build-preview:
-    name: Build Android preview APK
+  debug:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
-      - name: Check out source
-        uses: actions/checkout@v5
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22.13.1
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Generate Android project
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22.13.1, cache: npm }
+      - run: npm ci
+      - run: python3 ci-debug/patch.py
+      - run: npx expo prebuild --platform android --no-install && sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml && grep -c Cleartext android/app/src/main/AndroidManifest.xml
         working-directory: apps/mobile
-        run: npx expo prebuild --platform android --no-install
-        env:
-          CI: '1'
-
-      - name: Set up Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: gradle
-
-      - name: Build release APK
+        env: { CI: '1' }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: ./gradlew --no-daemon --max-workers=3 -PreactNativeArchitectures=x86_64 assembleRelease
         working-directory: apps/mobile/android
-        run: ./gradlew --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a assembleRelease
-
-      - name: Verify APK contains the JavaScript bundle
-        run: |
-          unzip -l apps/mobile/android/app/build/outputs/apk/release/app-release.apk \
-            | grep assets/index.android.bundle
-
-      - name: Stage preview APK
-        run: |
-          mkdir -p release-artifacts
-          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk \
-            release-artifacts/gym-bro-android-preview.apk
-
-      - name: Upload workflow artifact
-        uses: actions/upload-artifact@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          python3 -m pip -q install pillow --break-system-packages
+          python3 -c "from PIL import Image,ImageFilter;import os;Image.frombytes('RGB',(4000,3000),os.urandom(36000000)).filter(ImageFilter.GaussianBlur(3)).save('/tmp/i.jpg',quality=92)"
+          echo ok > /tmp/mode; nohup node ci-debug/server.js /tmp/i.jpg > /tmp/server.log 2>&1 &
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
-          name: gym-bro-android-preview
-          path: release-artifacts/gym-bro-android-preview.apk
-          if-no-files-found: error
-
-      - name: Publish tagged GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" \
-              release-artifacts/gym-bro-android-preview.apk \
-              --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" \
-              release-artifacts/gym-bro-android-preview.apk \
-              --title "GYM BRO $GITHUB_REF_NAME" \
-              --prerelease \
-              --notes "GYM BRO v0.4.0 test pre-release for ARM64 Android. New: photograph your food and review an estimated list before saving it. Photos work offline: they wait on the phone and finish by themselves when the app is open with internet. Photo analysis is experimental, needs your own Google AI Studio key, and sends the photo to Google only after you allow it. Nutrition values and portions are estimates. Everything else still works offline. This APK is debug-signed and for testing only; it is not a production or Play Store release."
-          fi
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 3072M
+          script: bash ci-debug/run.sh apps/mobile/android/app/build/outputs/apk/release/app-release.apk
