@@ -1,16 +1,10 @@
 import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import {
-  Camera,
-  ChevronRight,
-  CirclePlus,
-  Flame,
-  Sparkles,
-  Trash2,
-} from 'lucide-react-native';
+import { ChevronRight, CirclePlus, Flame, Sparkles, Trash2 } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { PhotoButton } from '@/components/PhotoButton';
 import { Screen } from '@/components/Screen';
 import { SectionTitle } from '@/components/SectionTitle';
 import {
@@ -23,6 +17,8 @@ import {
 import { listPendingFoodLookups, type PendingFoodLookup } from '@/database/textLookup';
 import { formatLocalDate, localDateKey } from '@/nutrition/catalog';
 import { useAppTheme } from '@/providers/ThemePreferenceProvider';
+import { onLookupsChanged } from '@/services/lookupQueue';
+import { pendingLookupStatus } from '@/services/pendingLookups';
 
 const mealSections: { value: MealCategory; label: string }[] = [
   { value: 'breakfast', label: 'Breakfast' },
@@ -64,7 +60,7 @@ export default function TodayScreen(): React.JSX.Element {
     try {
       const [todaysEntries, pending] = await Promise.all([
         listFoodEntries(db, nextDate),
-        listPendingFoodLookups(db, nextDate),
+        listPendingFoodLookups(db),
       ]);
       setEntries(todaysEntries);
       setPendingLookups(pending);
@@ -77,6 +73,15 @@ export default function TodayScreen(): React.JSX.Element {
   useFocusEffect(
     useCallback(() => {
       void refresh();
+      const unsubscribe = onLookupsChanged(() => void refresh());
+      // Coming back to the app on a new day must not keep showing yesterday.
+      const appState = AppState.addEventListener('change', (state) => {
+        if (state === 'active') void refresh();
+      });
+      return () => {
+        unsubscribe();
+        appState.remove();
+      };
     }, [refresh]),
   );
 
@@ -197,24 +202,7 @@ export default function TodayScreen(): React.JSX.Element {
       </View>
 
       <SectionTitle title="Add to your day" />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Photo food recognition is not available yet"
-        onPress={() =>
-          Alert.alert(
-            'Photo analysis is not included',
-            'This test release supports offline food entry and optional AI text lookup. You can log food manually while offline.',
-          )
-        }
-        style={({ pressed }) => [
-          styles.photoButton,
-          { backgroundColor: pressed ? colors.accentPressed : colors.accent },
-        ]}
-      >
-        <Camera color={colors.white} size={21} strokeWidth={2.2} />
-        <Text style={styles.photoButtonText}>Take Food Photo</Text>
-        <Text style={styles.soonLabel}>COMING LATER</Text>
-      </Pressable>
+      <PhotoButton />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Enter food manually"
@@ -235,15 +223,18 @@ export default function TodayScreen(): React.JSX.Element {
       </Pressable>
 
       <View style={styles.timelineHeading}>
-        <SectionTitle title="Today's food" detail={`${entries.length} items`} />
+        <SectionTitle
+          title="Today's food"
+          detail={`${entries.length} ${entries.length === 1 ? 'item' : 'items'}`}
+        />
       </View>
       {pendingLookups.length > 0 ? (
         <View style={[styles.pendingCard, { backgroundColor: colors.surface }]}>
           <Text style={[styles.pendingTitle, { color: colors.text }]}>
-            Waiting for your confirmation
+            Not counted yet
           </Text>
           <Text style={[styles.pendingDescription, { color: colors.muted }]}>
-            Pending estimates are not included in today’s nutrition totals.
+            Review and save these to add them to your totals.
           </Text>
           {pendingLookups.map((lookup) => (
             <Pressable
@@ -265,9 +256,10 @@ export default function TodayScreen(): React.JSX.Element {
                   {lookup.description}
                 </Text>
                 <Text style={[styles.entryMeta, { color: colors.muted }]}>
-                  {lookup.status === 'ready'
-                    ? 'Ready to review'
-                    : 'Understanding pending'}
+                  {lookup.local_date === dateKey
+                    ? ''
+                    : `${formatLocalDate(lookup.local_date)} · `}
+                  {pendingLookupStatus(lookup)}
                 </Text>
               </View>
               <ChevronRight color={colors.accent} size={18} />
@@ -421,7 +413,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  macroTrack: { height: 8, borderRadius: 6, overflow: 'hidden', marginTop: 23 },
+  macroTrack: {
+    flexDirection: 'row',
+    height: 8,
+    borderRadius: 6,
+    overflow: 'hidden',
+    marginTop: 23,
+  },
   macroProgress: { height: '100%', borderRadius: 6 },
   trackCaption: { fontSize: 11, marginTop: 9 },
   macroRow: { flexDirection: 'row', gap: 10, marginTop: 12 },
@@ -437,22 +435,6 @@ const styles = StyleSheet.create({
   macroLabel: { fontSize: 11, fontWeight: '500' },
   macroValue: { fontSize: 20, lineHeight: 24, fontWeight: '700', marginTop: 6 },
   macroUnit: { fontSize: 12, fontWeight: '500' },
-  photoButton: {
-    minHeight: 56,
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 11,
-  },
-  photoButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700', flex: 1 },
-  soonLabel: {
-    color: '#FFFFFF',
-    fontSize: 9,
-    fontWeight: '800',
-    letterSpacing: 0.8,
-    opacity: 0.85,
-  },
   manualButton: {
     minHeight: 54,
     borderWidth: 1,

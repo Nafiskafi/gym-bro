@@ -6,14 +6,20 @@ import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 
 type ScreenProps = PropsWithChildren<{
   scroll?: boolean;
+  /** Set on screens without a tab bar, so content stays above the system buttons. */
+  modal?: boolean;
 }>;
 
-export function Screen({ children, scroll = true }: ScreenProps): React.JSX.Element {
+export function Screen({
+  children,
+  scroll = true,
+  modal = false,
+}: ScreenProps): React.JSX.Element {
   const { colors } = useAppTheme();
 
   return (
     <SafeAreaView
-      edges={['top', 'left', 'right']}
+      edges={modal ? ['top', 'left', 'right', 'bottom'] : ['top', 'left', 'right']}
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
       {scroll ? (

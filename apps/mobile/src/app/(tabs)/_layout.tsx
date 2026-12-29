@@ -1,10 +1,12 @@
 import { Tabs } from 'expo-router';
 import { CalendarDays, House, Settings2 } from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 
 export default function TabLayout(): React.JSX.Element {
   const { colors } = useAppTheme();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -13,9 +15,9 @@ export default function TabLayout(): React.JSX.Element {
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
-          height: 62,
+          height: 70 + insets.bottom,
           paddingTop: 7,
-          paddingBottom: 7,
+          paddingBottom: 7 + insets.bottom,
           borderTopColor: colors.border,
           backgroundColor: colors.surface,
         },

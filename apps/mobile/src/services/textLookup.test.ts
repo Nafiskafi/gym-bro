@@ -4,8 +4,10 @@ import { allFoods } from '@/nutrition/catalog';
 
 import {
   parseUnderstoodItems,
+  testTextLookupKey,
   TextLookupError,
   understandDescription,
+  understandPhoto,
   type UnderstoodItem,
 } from './textLookup';
 
@@ -103,6 +105,37 @@ describe('text food understanding', () => {
         timeoutMs: 1,
       }),
     ).rejects.toMatchObject({ kind: 'timeout' });
+  });
+
+  it('recognises the 400 that Google returns for a wrong key', async () => {
+    const fetcher = vi.fn(async () =>
+      response(400, { error: { details: [{ reason: 'API_KEY_INVALID' }] } }),
+    ) as typeof fetch;
+    await expect(testTextLookupKey('wrong', fetcher)).rejects.toMatchObject({
+      kind: 'bad-key',
+    });
+    await expect(
+      understandPhoto('AAAA', allFoods, 'wrong', { fetcher }),
+    ).rejects.toMatchObject({ kind: 'bad-key' });
+  });
+
+  it('sends a photo as an inline JPEG and accepts a photo without food', async () => {
+    const fetcher = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const request = JSON.parse(String(init?.body)) as {
+        contents: { parts: unknown[] }[];
+      };
+      expect(request.contents[0].parts[0]).toEqual({
+        inlineData: { mimeType: 'image/jpeg', data: 'AAAA' },
+      });
+      return response(200, {
+        candidates: [{ content: { parts: [{ text: '{"items":[]}' }] } }],
+      });
+    });
+    await expect(
+      understandPhoto('AAAA', allFoods, 'owner-key', {
+        fetcher: fetcher as typeof fetch,
+      }),
+    ).resolves.toEqual([]);
   });
 
   it('maps offline failures and rate limits without exposing provider details', async () => {

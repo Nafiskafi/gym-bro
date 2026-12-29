@@ -33,9 +33,13 @@
 - [x] Structured, validated results, cached descriptions, and pending confirmation
 - [x] Mocked provider tests and a manual device checklist
 
-## Milestone 5 — On-device photo analysis
+## Milestone 5 — Photo analysis
 
-- On-device photo selection and analysis only; do not upload photos
+- [x] Consent-gated Gemini photo analysis with the owner's key, reviewed before saving
+- [x] Offline queue that finishes by itself when the app is open with internet
+- [ ] Accuracy check with real meals on a physical phone
+
+On-device analysis was dropped: its 4.1 GB model does not fit the target phone (4 GB RAM).
 
 ## Milestone 6 — Daily reporting
 

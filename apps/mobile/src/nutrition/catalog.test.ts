@@ -29,6 +29,7 @@ describe('starter food catalogue', () => {
 
   it('searches local food names without network access', () => {
     expect(searchFoods('rice').length).toBeGreaterThan(0);
+    expect(searchFoods('ric')[0].aliases.join(' ').toLowerCase()).toMatch(/^ric| ric/);
     expect(searchFoods('not in catalogue')).toEqual([]);
     expect(searchFoods('')).toHaveLength(starterFoods.length);
   });
