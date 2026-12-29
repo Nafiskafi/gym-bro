@@ -2,19 +2,19 @@
   "expo": {
     "name": "GYM BRO",
     "slug": "gym-bro",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "gymbro",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.gymbro.app",
-      "buildNumber": "6",
+      "buildNumber": "7",
       "supportsTablet": true
     },
     "android": {
       "package": "com.gymbro.app",
-      "versionCode": 6,
+      "versionCode": 7,
       "adaptiveIcon": {
         "backgroundColor": "#F4F7F2",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -39,7 +39,15 @@
           "backgroundColor": "#F4F7F2"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow GYM BRO to photograph your food.",
+          "photosPermission": "Allow GYM BRO to use a food photo you choose.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

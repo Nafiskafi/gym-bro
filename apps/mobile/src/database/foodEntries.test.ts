@@ -1,8 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
+  addCustomFood,
   addFoodEntry,
+  customFoodRecord,
   deleteFoodEntry,
+  entryFoodRecord,
+  getFoodEntry,
+  listCustomFoods,
   listFoodEntries,
   sumNutrition,
   updateFoodEntry,
@@ -80,6 +85,51 @@ describe('local food entries', () => {
     expect(
       sumNutrition(await listFoodEntries(db, updated[0].local_date)).caloriesKcal,
     ).toBe(0);
+  });
+
+  it('edits a food whose name contains commas without losing its nutrition', async () => {
+    const db = await createDatabase();
+    const food = starterFoods.find(({ name }) => name.split(',').length > 3);
+    if (!food) throw new Error('Test food is missing.');
+    const id = await addFoodEntry(db, {
+      food,
+      quantityGrams: 100,
+      mealCategory: 'lunch',
+    });
+    const entry = await getFoodEntry(db, id);
+    const saved = entry && entryFoodRecord(entry);
+    if (!saved) throw new Error('Saved food is missing.');
+    expect(saved).toMatchObject({ id: food.id, name: food.name });
+
+    await updateFoodEntry(db, id, {
+      food: saved,
+      quantityGrams: 200,
+      mealCategory: 'lunch',
+    });
+    expect(await getFoodEntry(db, id)).toMatchObject({
+      food_name: food.name,
+      calories_kcal: Math.round(food.caloriesKcal * 20) / 10,
+      source_id: 'usda-fdc-offline-v1',
+    });
+  });
+
+  it('labels the user’s own foods as theirs and protects them from AI estimates', async () => {
+    const db = await createDatabase();
+    const per100g = { kcal: 90, protein: 10, carbs: 8, fat: 2, fibre: 1 };
+    const custom = await addCustomFood(db, { name: 'My shake', per100g });
+    const id = await addFoodEntry(db, {
+      food: customFoodRecord(custom),
+      quantityGrams: 100,
+      mealCategory: 'snacks',
+    });
+    expect((await getFoodEntry(db, id))?.source_id).toBe('user-entered');
+
+    await addCustomFood(db, {
+      name: 'my shake',
+      per100g: { ...per100g, kcal: 300 },
+      source: 'AI estimate',
+    });
+    expect(await listCustomFoods(db)).toMatchObject([{ source: 'user', per100g }]);
   });
 
   it('rejects invalid quantities before writing a database row', async () => {

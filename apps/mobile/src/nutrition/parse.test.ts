@@ -73,6 +73,19 @@ describe('casual food parser', () => {
     expect(calories).toBeLessThanOrEqual(range[1]);
   });
 
+  it.each(['1/0 rice', '0/0 rice'])('never returns unusable grams for "%s"', (text) => {
+    for (const item of parseCasualFoodText(text)) {
+      expect(Number.isFinite(item.grams)).toBe(true);
+    }
+  });
+
+  it('separates the food name from its amount', () => {
+    expect(parseCasualFoodText('2 my shake')[0]).toMatchObject({
+      foodText: 'my shake',
+      quantity: 2,
+    });
+  });
+
   it('does not auto-accept fuzzy suggestions', () => {
     const [item] = parseCasualFoodText('mangoo');
     expect(item.foodId).toBeNull();

@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-export const DATABASE_VERSION = 3;
+export const DATABASE_VERSION = 4;
 
 export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
@@ -202,6 +202,14 @@ export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
         );
         CREATE INDEX pending_food_lookups_date_idx
           ON pending_food_lookups(local_date, status);
+      `);
+    }
+
+    if (version.user_version < 4) {
+      // photo_file is set for queued photos; last_error explains why an item is waiting.
+      await db.execAsync(`
+        ALTER TABLE pending_food_lookups ADD COLUMN photo_file TEXT;
+        ALTER TABLE pending_food_lookups ADD COLUMN last_error TEXT;
       `);
     }
 

@@ -62,14 +62,27 @@ export function findFoodById(foodId: string): NutritionRecord | undefined {
   return allFoods.find((food) => food.id === foodId);
 }
 
+export function findFoodByName(name: string): NutritionRecord | undefined {
+  const target = normalize(name);
+  if (!target) return undefined;
+  return (
+    allFoods.find((food) => normalize(food.name) === target) ??
+    allFoods.find((food) => food.aliases.some((alias) => normalize(alias) === target))
+  );
+}
+
 export function searchFoods(query: string): NutritionRecord[] {
   const normalized = normalize(query);
   if (!normalized) return allFoods;
-  return allFoods.filter((food) =>
-    [food.name, ...food.aliases]
-      .map(normalize)
-      .some((candidate) => candidate.includes(normalized)),
-  );
+  // Names that start with the query come first: "ric" should offer rice before flour.
+  const starts: NutritionRecord[] = [];
+  const contains: NutritionRecord[] = [];
+  for (const food of allFoods) {
+    const names = [food.name, ...food.aliases].map(normalize);
+    if (names.some((name) => name.startsWith(normalized))) starts.push(food);
+    else if (names.some((name) => name.includes(normalized))) contains.push(food);
+  }
+  return [...starts, ...contains];
 }
 
 export function calculateNutrition(
@@ -116,7 +129,7 @@ export function formatLocalDate(dateKey: string): string {
   }).format(new Date(year, month - 1, day, 12));
 }
 
-function normalize(value: string): string {
+export function normalize(value: string): string {
   return value
     .normalize('NFKC')
     .toLocaleLowerCase()

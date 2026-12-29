@@ -40,5 +40,13 @@
    is still usable.
 8. Confirm no photo is selected or sent by any text lookup flow.
 
+## Food photos (v0.4.0)
+
+1. Without a saved key, tap Take Food Photo and confirm it leads to Settings.
+2. With a key, accept the photo consent, photograph a meal, and review the result. Change a food, edit grams with a decimal, remove an item, and save.
+3. Turn on airplane mode and photograph a meal. Confirm it shows "Waiting for internet" with no error, close the app, reopen it, and turn airplane mode off. It must become "Ready to review" by itself.
+4. Deny camera permission and confirm the gallery still works.
+5. Edit the saved entry from Today and from History, and confirm there is no duplicate.
+
 Automated tests mock the provider responses. A live Gemini request and device-level network behavior
 have not been exercised by those tests.

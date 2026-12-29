@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { CalendarDays, ChevronRight } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
@@ -17,6 +17,7 @@ import { useAppTheme } from '@/providers/ThemePreferenceProvider';
 export default function HistoryScreen(): React.JSX.Element {
   const { colors } = useAppTheme();
   const db = useSQLiteContext();
+  const router = useRouter();
   const [dates, setDates] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState(localDateKey(new Date()));
   const [entries, setEntries] = useState<FoodEntry[]>([]);
@@ -199,8 +200,16 @@ export default function HistoryScreen(): React.JSX.Element {
                   </Text>
                 </View>
                 {mealEntries.map((entry) => (
-                  <View
+                  <Pressable
                     key={entry.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Edit ${entry.food_name}`}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/food-entry',
+                        params: { entryId: entry.id },
+                      })
+                    }
                     style={[styles.foodRow, { borderTopColor: colors.border }]}
                   >
                     <View style={styles.foodCopy}>
@@ -215,14 +224,14 @@ export default function HistoryScreen(): React.JSX.Element {
                       {Math.round(entry.calories_kcal ?? 0)} kcal
                     </Text>
                     <ChevronRight color={colors.muted} size={15} />
-                  </View>
+                  </Pressable>
                 ))}
               </View>
             );
           })}
           <Text style={[styles.disclaimer, { color: colors.muted }]}>
-            Nutrition figures use the built-in starter estimates. Actual values depend on
-            ingredients and preparation.
+            Nutrition figures are estimates. Actual values depend on ingredients and
+            preparation.
           </Text>
         </>
       )}
@@ -316,6 +325,7 @@ const styles = StyleSheet.create({
   mealCalories: { fontSize: 11 },
   foodRow: {
     minHeight: 50,
+    paddingVertical: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
     flexDirection: 'row',
     alignItems: 'center',

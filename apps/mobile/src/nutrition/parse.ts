@@ -1,7 +1,8 @@
-import { allFoods, type NutritionRecord } from './catalog';
+import { allFoods, findFoodByName, normalize, type NutritionRecord } from './catalog';
 
 export type ParsedFoodItem = {
   rawText: string;
+  foodText: string;
   foodId: string | null;
   suggestionFoodId: string | null;
   quantity: number;
@@ -65,15 +66,6 @@ const numberWords: Record<string, number> = {
   arai: 2.5,
 };
 
-function normalize(value: string): string {
-  return value
-    .normalize('NFKC')
-    .toLocaleLowerCase()
-    .replace(/[()_,]/g, ' ')
-    .replace(/s\b/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 function banglaDigits(value: string): string {
   return value.replace(/[০-৯]/g, (digit) => String('০১২৩৪৫৬৭৮৯'.indexOf(digit)));
 }
@@ -98,16 +90,8 @@ function matchFood(text: string): {
 } {
   const target = normalize(text);
   if (!target) return { food: null, suggestion: null, confidence: 'low' };
-  for (const food of allFoods) {
-    if (normalize(food.name) === target) {
-      return { food, suggestion: null, confidence: 'high' };
-    }
-  }
-  for (const food of allFoods) {
-    if (food.aliases.some((alias) => normalize(alias) === target)) {
-      return { food, suggestion: null, confidence: 'high' };
-    }
-  }
+  const exact = findFoodByName(text);
+  if (exact) return { food: exact, suggestion: null, confidence: 'high' };
   let best: NutritionRecord | null = null;
   let bestDistance = Number.POSITIVE_INFINITY;
   for (const food of allFoods) {
@@ -134,7 +118,7 @@ function parseNumberAndUnit(segment: string) {
   let size = 1;
 
   const fraction = text.match(/^(\d+)\s*\/\s*(\d+)\b/i);
-  if (fraction) {
+  if (fraction && Number(fraction[2]) > 0) {
     quantity = Number(fraction[1]) / Number(fraction[2]);
     text = text.slice(fraction[0].length).trim();
   } else {
@@ -228,6 +212,7 @@ export function parseCasualFoodText(text: string): ParsedFoodItem[] {
     }
     return {
       rawText: segment,
+      foodText: parsed.foodText,
       foodId: food?.id ?? null,
       suggestionFoodId: matched.suggestion?.id ?? null,
       quantity: parsed.quantity,

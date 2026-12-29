@@ -42,6 +42,7 @@ export type NewFoodEntry = {
   mealCategory: MealCategory;
   date?: Date;
   idempotencyKey?: string;
+  entryMethod?: 'photo' | 'manual';
 };
 
 export type CustomFood = {
@@ -56,6 +57,9 @@ export type CustomFood = {
     fibre: number;
   };
 };
+
+const AI_SOURCE_ID = 'ai-text-estimate';
+const USER_SOURCE_ID = 'user-entered';
 
 const emptyTotals = (): NutritionTotals => ({
   caloriesKcal: 0,
@@ -78,6 +82,21 @@ export async function listFoodEntries(
       WHERE local_date = ?
       ORDER BY consumed_at DESC`,
     dateKey,
+  );
+}
+
+export async function getFoodEntry(
+  db: SQLiteDatabase,
+  id: string,
+): Promise<FoodEntry | null> {
+  return db.getFirstAsync<FoodEntry>(
+    `SELECT id, food_name, consumed_at, local_date, meal_category,
+            quantity_grams, calories_kcal, protein_grams, carbohydrates_grams,
+            fat_grams, fibre_grams, nutrition_method, source_id, note,
+            food_id, per100g_json
+       FROM food_entries
+      WHERE id = ?`,
+    id,
   );
 }
 
@@ -108,55 +127,7 @@ export async function addFoodEntry(
   db: SQLiteDatabase,
   input: NewFoodEntry,
 ): Promise<string> {
-  if (!Number.isFinite(input.quantityGrams) || input.quantityGrams <= 0) {
-    throw new RangeError('Enter a food quantity greater than zero grams.');
-  }
-  const date = input.date ?? new Date();
-  const consumedAt = date.toISOString();
-  const localDate = localDateKey(date);
-  const id = createId();
-  const nutrition = calculateNutrition(input.food, input.quantityGrams);
-  const nutritionSource = sourceForFood(input.food);
-
-  await db.withTransactionAsync(async () => {
-    await ensureNutritionSource(db, nutritionSource, new Date().toISOString());
-    await db.runAsync(
-      `INSERT INTO food_entries (
-        id, idempotency_key, food_name, entry_method, consumed_at, local_date,
-        timezone_name, timezone_offset_minutes, meal_category, quantity_grams,
-        quantity_unit, calories_kcal, protein_grams, carbohydrates_grams,
-        fat_grams, fibre_grams, nutrition_method, source_id,
-        portion_confidence, note, food_id, per100g_json, created_at, updated_at
-      ) VALUES (?, ?, ?, 'manual', ?, ?, ?, ?, ?, ?, 'g', ?, ?, ?, ?, ?,
-        'approximate', ?, NULL, NULL, ?, ?, ?, ?)`,
-      id,
-      id,
-      input.food.name,
-      consumedAt,
-      localDate,
-      Intl.DateTimeFormat().resolvedOptions().timeZone,
-      date.getTimezoneOffset(),
-      input.mealCategory,
-      input.quantityGrams,
-      nutrition.caloriesKcal,
-      nutrition.proteinGrams,
-      nutrition.carbohydratesGrams,
-      nutrition.fatGrams,
-      nutrition.fibreGrams,
-      nutritionSource.id,
-      input.food.id,
-      JSON.stringify({
-        kcal: input.food.caloriesKcal,
-        protein: input.food.proteinGrams,
-        carbs: input.food.carbohydratesGrams,
-        fat: input.food.fatGrams,
-        fibre: input.food.fibreGrams,
-      }),
-      consumedAt,
-      consumedAt,
-    );
-  });
-
+  const [id] = await addFoodEntries(db, [input]);
   return id;
 }
 
@@ -170,6 +141,7 @@ export async function updateFoodEntry(
   }
   const nutrition = calculateNutrition(input.food, input.quantityGrams);
   const nutritionSource = sourceForFood(input.food);
+  await ensureNutritionSource(db, nutritionSource, new Date().toISOString());
   const result = await db.runAsync(
     `UPDATE food_entries
         SET food_name = ?, quantity_grams = ?, meal_category = ?,
@@ -223,7 +195,8 @@ export async function addCustomFood(
     ON CONFLICT(normalized_name) DO UPDATE SET
       per100g_json = excluded.per100g_json,
       source = excluded.source,
-      updated_at = excluded.updated_at`,
+      updated_at = excluded.updated_at
+    WHERE custom_foods.source <> 'user' OR excluded.source = 'user'`,
     id,
     input.name.trim(),
     normalizedName,
@@ -263,59 +236,70 @@ export async function addFoodEntries(
   db: SQLiteDatabase,
   inputs: NewFoodEntry[],
 ): Promise<string[]> {
+  let ids: string[] = [];
+  await db.withTransactionAsync(async () => {
+    ids = await insertFoodEntries(db, inputs);
+  });
+  return ids;
+}
+
+/** Inserts entries without opening a transaction. Callers must already be inside one. */
+export async function insertFoodEntries(
+  db: SQLiteDatabase,
+  inputs: NewFoodEntry[],
+): Promise<string[]> {
   if (inputs.length === 0) throw new Error('Add at least one food.');
   const date = new Date();
   const ids: string[] = [];
-  await db.withTransactionAsync(async () => {
-    for (const input of inputs) {
-      if (!Number.isFinite(input.quantityGrams) || input.quantityGrams <= 0) {
-        throw new RangeError('Enter a food quantity greater than zero grams.');
-      }
-      const id = `entry-${createId()}`;
-      ids.push(id);
-      const idempotencyKey = input.idempotencyKey ?? id;
-      const consumedAt = (input.date ?? date).toISOString();
-      const localDate = localDateKey(input.date ?? date);
-      const nutrition = calculateNutrition(input.food, input.quantityGrams);
-      const nutritionSource = sourceForFood(input.food);
-      await ensureNutritionSource(db, nutritionSource, consumedAt);
-      await db.runAsync(
-        `INSERT INTO food_entries (
+  for (const input of inputs) {
+    if (!Number.isFinite(input.quantityGrams) || input.quantityGrams <= 0) {
+      throw new RangeError('Enter a food quantity greater than zero grams.');
+    }
+    const id = createId();
+    ids.push(id);
+    const idempotencyKey = input.idempotencyKey ?? id;
+    const consumedAt = (input.date ?? date).toISOString();
+    const localDate = localDateKey(input.date ?? date);
+    const nutrition = calculateNutrition(input.food, input.quantityGrams);
+    const nutritionSource = sourceForFood(input.food);
+    await ensureNutritionSource(db, nutritionSource, consumedAt);
+    await db.runAsync(
+      `INSERT INTO food_entries (
           id, idempotency_key, food_name, entry_method, consumed_at, local_date,
           timezone_name, timezone_offset_minutes, meal_category, quantity_grams,
           quantity_unit, calories_kcal, protein_grams, carbohydrates_grams,
           fat_grams, fibre_grams, nutrition_method, source_id,
           portion_confidence, note, food_id, per100g_json, created_at, updated_at
-        ) VALUES (?, ?, ?, 'manual', ?, ?, ?, ?, ?, ?, 'g', ?, ?, ?, ?, ?,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'g', ?, ?, ?, ?, ?,
           'approximate', ?, NULL, NULL, ?, ?, ?, ?)`,
-        id,
-        idempotencyKey,
-        input.food.name,
-        consumedAt,
-        localDate,
-        Intl.DateTimeFormat().resolvedOptions().timeZone,
-        (input.date ?? date).getTimezoneOffset(),
-        input.mealCategory,
-        input.quantityGrams,
-        nutrition.caloriesKcal,
-        nutrition.proteinGrams,
-        nutrition.carbohydratesGrams,
-        nutrition.fatGrams,
-        nutrition.fibreGrams,
-        nutritionSource.id,
-        input.food.id,
-        JSON.stringify({
-          kcal: input.food.caloriesKcal,
-          protein: input.food.proteinGrams,
-          carbs: input.food.carbohydratesGrams,
-          fat: input.food.fatGrams,
-          fibre: input.food.fibreGrams,
-        }),
-        consumedAt,
-        consumedAt,
-      );
-    }
-  });
+      id,
+      idempotencyKey,
+      input.food.name,
+      input.entryMethod ?? 'manual',
+      consumedAt,
+      localDate,
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      (input.date ?? date).getTimezoneOffset(),
+      input.mealCategory,
+      input.quantityGrams,
+      nutrition.caloriesKcal,
+      nutrition.proteinGrams,
+      nutrition.carbohydratesGrams,
+      nutrition.fatGrams,
+      nutrition.fibreGrams,
+      nutritionSource.id,
+      input.food.id,
+      JSON.stringify({
+        kcal: input.food.caloriesKcal,
+        protein: input.food.proteinGrams,
+        carbs: input.food.carbohydratesGrams,
+        fat: input.food.fatGrams,
+        fibre: input.food.fibreGrams,
+      }),
+      consumedAt,
+      consumedAt,
+    );
+  }
   return ids;
 }
 
@@ -326,22 +310,64 @@ export async function deleteFoodEntry(db: SQLiteDatabase, id: string): Promise<v
   }
 }
 
-export function nutritionForEntry(
-  entry: FoodEntry,
-  nutrient: keyof NutritionTotals,
-): number {
-  switch (nutrient) {
-    case 'caloriesKcal':
-      return entry.calories_kcal ?? 0;
-    case 'proteinGrams':
-      return entry.protein_grams ?? 0;
-    case 'carbohydratesGrams':
-      return entry.carbohydrates_grams ?? 0;
-    case 'fatGrams':
-      return entry.fat_grams ?? 0;
-    case 'fibreGrams':
-      return entry.fibre_grams ?? 0;
+export function customFoodRecord(custom: CustomFood): NutritionRecord {
+  return snapshotRecord(custom.id, custom.name, custom.source, {
+    ...custom.per100g,
+  });
+}
+
+/** Rebuilds the food an entry was saved with, so editing never depends on re-reading its name. */
+export function entryFoodRecord(entry: FoodEntry): NutritionRecord | null {
+  const source =
+    entry.source_id === AI_SOURCE_ID
+      ? 'AI estimate'
+      : entry.source_id === USER_SOURCE_ID
+        ? 'user'
+        : 'usda';
+  const id = entry.food_id ?? `entry-food-${entry.id}`;
+  if (entry.per100g_json) {
+    return snapshotRecord(
+      id,
+      entry.food_name,
+      source,
+      JSON.parse(entry.per100g_json) as Per100g,
+    );
   }
+  if (!entry.quantity_grams || entry.calories_kcal === null) return null;
+  const scale = 100 / entry.quantity_grams;
+  return snapshotRecord(id, entry.food_name, source, {
+    kcal: entry.calories_kcal * scale,
+    protein: (entry.protein_grams ?? 0) * scale,
+    carbs: (entry.carbohydrates_grams ?? 0) * scale,
+    fat: (entry.fat_grams ?? 0) * scale,
+    fibre: entry.fibre_grams === null ? null : entry.fibre_grams * scale,
+  });
+}
+
+type Per100g = Omit<CustomFood['per100g'], 'fibre'> & { fibre: number | null };
+
+function snapshotRecord(
+  id: string,
+  name: string,
+  source: string,
+  per100g: Per100g,
+): NutritionRecord {
+  return {
+    id,
+    name,
+    basis: 'generic-food',
+    caloriesKcal: per100g.kcal,
+    proteinGrams: per100g.protein,
+    carbohydratesGrams: per100g.carbs,
+    fatGrams: per100g.fat,
+    fibreGrams: per100g.fibre,
+    isEstimate: true,
+    aliases: [name],
+    units: { g: 1 },
+    defaultUnit: 'g',
+    source,
+    per100gSourceId: source,
+  };
 }
 
 function createId(): string {
@@ -353,17 +379,17 @@ function sourceForFood(food: NutritionRecord): {
   name: string;
   providerKey: string;
 } {
-  return food.source === 'AI estimate'
-    ? {
-        id: 'ai-text-estimate',
-        name: 'AI estimate',
-        providerKey: 'gemini_api',
-      }
-    : {
-        id: NUTRITION_SOURCE_ID,
-        name: 'USDA FoodData Central offline catalogue',
-        providerKey: 'usda_fdc',
-      };
+  if (food.source === 'AI estimate') {
+    return { id: AI_SOURCE_ID, name: 'AI estimate', providerKey: 'gemini_api' };
+  }
+  if (food.source === 'user') {
+    return { id: USER_SOURCE_ID, name: 'Entered by you', providerKey: 'user' };
+  }
+  return {
+    id: NUTRITION_SOURCE_ID,
+    name: 'USDA FoodData Central offline catalogue',
+    providerKey: 'usda_fdc',
+  };
 }
 
 async function ensureNutritionSource(

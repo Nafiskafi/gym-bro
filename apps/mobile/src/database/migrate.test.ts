@@ -73,7 +73,7 @@ describe('initializeDatabase', () => {
 
     await initializeDatabase(db);
 
-    expect(getUserVersion()).toBe(3);
+    expect(getUserVersion()).toBe(4);
     const schema = statements.join('\n');
     expect(schema).toContain('ALTER TABLE food_entries ADD COLUMN food_id TEXT');
     expect(schema).toContain('CREATE TABLE custom_foods');
@@ -82,7 +82,7 @@ describe('initializeDatabase', () => {
     expect(schema).toContain('CREATE TABLE food_description_cache');
   });
 
-  it('preserves existing rows in a real v1-to-v3 SQLite migration', async () => {
+  it('preserves existing rows in a real v1-to-current SQLite migration', async () => {
     const database = createSqliteTestDatabase();
     await database.db.execAsync(`
       PRAGMA user_version = 1;

@@ -15,13 +15,20 @@ import { Moon, Monitor, Sun } from 'lucide-react-native';
 
 import { Screen } from '@/components/Screen';
 import { clearFoodHistory, exportFoodHistoryCsv } from '@/database/export';
-import { getOnlineLookupSettings, setOnlineLookupSettings } from '@/database/textLookup';
+import {
+  getOnlineLookupSettings,
+  getPhotoConsent,
+  setOnlineLookupSettings,
+  setPhotoConsent,
+} from '@/database/textLookup';
 import { useAppTheme, type ThemePreference } from '@/providers/ThemePreferenceProvider';
+import { deletePhotosExcept } from '@/services/foodPhotos';
 import {
   readGoogleAiKey,
   removeGoogleAiKey,
   saveGoogleAiKey,
 } from '@/services/lookupKey';
+import { runLookupQueue } from '@/services/lookupQueue';
 import { testTextLookupKey } from '@/services/textLookup';
 
 const options: {
@@ -42,18 +49,24 @@ export default function SettingsScreen(): React.JSX.Element {
   const [hasLookupKey, setHasLookupKey] = useState(false);
   const [lookupEnabled, setLookupEnabled] = useState(false);
   const [lookupConsented, setLookupConsented] = useState(false);
+  const [photoConsented, setPhotoConsented] = useState(false);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupStatus, setLookupStatus] = useState('');
 
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      void Promise.all([getOnlineLookupSettings(db), readGoogleAiKey()])
-        .then(([settings, key]) => {
+      void Promise.all([
+        getOnlineLookupSettings(db),
+        readGoogleAiKey(),
+        getPhotoConsent(db),
+      ])
+        .then(([settings, key, photos]) => {
           if (!active) return;
           setLookupEnabled(settings.enabled);
           setLookupConsented(settings.consented);
           setHasLookupKey(Boolean(key));
+          setPhotoConsented(photos);
         })
         .catch((error: unknown) =>
           Alert.alert(
@@ -100,7 +113,7 @@ export default function SettingsScreen(): React.JSX.Element {
   const confirmClearHistory = () => {
     Alert.alert(
       'Delete food history?',
-      'This permanently deletes logged foods, saved meals, and daily reports from this device. Your appearance setting will be kept.',
+      'This permanently deletes logged foods, your own foods, and waiting photos from this device. Your settings will be kept.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -109,12 +122,13 @@ export default function SettingsScreen(): React.JSX.Element {
           onPress: () => {
             setDataBusy(true);
             void clearFoodHistory(db)
-              .then(() =>
+              .then(() => {
+                deletePhotosExcept(new Set());
                 Alert.alert(
                   'History deleted',
                   'Your food history was removed from this device.',
-                ),
-              )
+                );
+              })
               .catch((error: unknown) =>
                 Alert.alert(
                   'Could not delete history',
@@ -136,6 +150,7 @@ export default function SettingsScreen(): React.JSX.Element {
       setLookupKey('');
       setHasLookupKey(true);
       setLookupStatus('Key stored securely on this device.');
+      void runLookupQueue(db);
     } catch (error) {
       Alert.alert(
         'Could not save key',
@@ -165,7 +180,7 @@ export default function SettingsScreen(): React.JSX.Element {
   };
 
   const enableLookup = () => {
-    if (!hasLookupKey && !lookupKey.trim()) {
+    if (!hasLookupKey) {
       Alert.alert(
         'Add your key first',
         'Save a Google AI Studio key to enable online lookup.',
@@ -177,6 +192,7 @@ export default function SettingsScreen(): React.JSX.Element {
         .then(() => {
           setLookupConsented(true);
           setLookupEnabled(true);
+          void runLookupQueue(db);
         })
         .catch((error: unknown) =>
           Alert.alert(
@@ -191,7 +207,7 @@ export default function SettingsScreen(): React.JSX.Element {
     }
     Alert.alert(
       'Enable online food lookup?',
-      'Food names you type that the app doesn’t know are sent to Google. On the free tier Google may use them to improve its products and people may review them. Photos are never sent.',
+      'Food names you type that the app doesn’t know are sent to Google. On the free tier Google may use them to improve its products and people may review them. This does not include photos.',
       [
         { text: 'Cancel', style: 'cancel' },
         { text: 'I understand, enable', onPress: enable },
@@ -206,6 +222,18 @@ export default function SettingsScreen(): React.JSX.Element {
     } catch (error) {
       Alert.alert(
         'Could not disable lookup',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    }
+  };
+
+  const disablePhotos = async () => {
+    try {
+      await setPhotoConsent(db, false);
+      setPhotoConsented(false);
+    } catch (error) {
+      Alert.alert(
+        'Could not turn off photo analysis',
         error instanceof Error ? error.message : 'Please try again.',
       );
     }
@@ -287,11 +315,11 @@ export default function SettingsScreen(): React.JSX.Element {
       ) : null}
 
       <Text style={[styles.sectionLabel, styles.privacyHeading, { color: colors.muted }]}>
-        ONLINE FOOD LOOKUP
+        GOOGLE AI (OPTIONAL)
       </Text>
       <Text style={[styles.dataDescription, { color: colors.muted }]}>
-        Optional. Offline exact matches stay on this device. Unknown typed descriptions
-        can be sent to Google only when you enable this feature.
+        Food photos and typed foods the app does not know need your own Google AI Studio
+        key. Each is sent only after you allow it. Everything else works offline.
       </Text>
       <TextInput
         accessibilityLabel="Google AI Studio key"
@@ -360,7 +388,7 @@ export default function SettingsScreen(): React.JSX.Element {
       ) : null}
       <Pressable
         accessibilityRole="button"
-        disabled={lookupBusy || (!lookupEnabled && !hasLookupKey && !lookupKey.trim())}
+        disabled={lookupBusy}
         onPress={lookupEnabled ? () => void disableLookup() : enableLookup}
         style={[
           styles.dataButton,
@@ -368,9 +396,23 @@ export default function SettingsScreen(): React.JSX.Element {
         ]}
       >
         <Text style={[styles.dataButtonText, { color: colors.accent }]}>
-          {lookupEnabled ? 'Disable online food lookup' : 'Enable online food lookup'}
+          {lookupEnabled ? 'Turn off typed food lookup' : 'Turn on typed food lookup'}
         </Text>
       </Pressable>
+      {photoConsented ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => void disablePhotos()}
+          style={[
+            styles.dataButton,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <Text style={[styles.dataButtonText, { color: colors.accent }]}>
+            Turn off photo analysis
+          </Text>
+        </Pressable>
+      ) : null}
       {lookupStatus ? (
         <Text
           accessibilityRole="status"
@@ -392,9 +434,9 @@ export default function SettingsScreen(): React.JSX.Element {
             Your food log stays on your device
           </Text>
           <Text style={[styles.privacyDescription, { color: colors.muted }]}>
-            Food photos are never sent. Optional AI text lookup sends the food description
-            you type to Google when enabled with your key and consent. You can disable it
-            at any time.
+            Only food photos you add and unknown foods you type are sent to Google, and
+            only after you allow each one. A photo is deleted from the app once you save
+            or discard its result.
           </Text>
         </View>
       </View>
