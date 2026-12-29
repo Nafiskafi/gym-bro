@@ -22,7 +22,6 @@ import {
   setPhotoConsent,
 } from '@/database/textLookup';
 import { useAppTheme, type ThemePreference } from '@/providers/ThemePreferenceProvider';
-import { readCrashReport } from '@/services/crashReport';
 import { deletePhotosExcept } from '@/services/foodPhotos';
 import {
   readGoogleAiKey,
@@ -51,18 +50,12 @@ export default function SettingsScreen(): React.JSX.Element {
   const [lookupEnabled, setLookupEnabled] = useState(false);
   const [lookupConsented, setLookupConsented] = useState(false);
   const [photoConsented, setPhotoConsented] = useState(false);
-  const [crashReport, setCrashReport] = useState<string | null>(null);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupStatus, setLookupStatus] = useState('');
 
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      void readCrashReport()
-        .then((report) => {
-          if (active) setCrashReport(report);
-        })
-        .catch(() => undefined);
       void Promise.all([
         getOnlineLookupSettings(db),
         readGoogleAiKey(),
@@ -481,22 +474,6 @@ export default function SettingsScreen(): React.JSX.Element {
           Delete food history
         </Text>
       </Pressable>
-      {crashReport ? (
-        <Pressable
-          accessibilityRole="button"
-          onPress={() =>
-            void Share.share({ message: crashReport }).catch(() => undefined)
-          }
-          style={[
-            styles.dataButton,
-            { backgroundColor: colors.surface, borderColor: colors.border },
-          ]}
-        >
-          <Text style={[styles.dataButtonText, { color: colors.accent }]}>
-            Share crash report
-          </Text>
-        </Pressable>
-      ) : null}
       <Text style={[styles.versionText, { color: colors.muted }]}>
         GYM BRO · Offline nutrition tracker
       </Text>
