@@ -75,10 +75,16 @@ def bigphoto():
         time.sleep(.7); r=re.findall(r'VmRSS:\s+(\d+)',sh('run-as x true; cat /proc/$(pidof '+P+')/status')); 
         if r: peak=max(peak,int(r[0]))
     say(f'  peak RSS {peak//1024} MB; settled '+mem()); time.sleep(60); say('  after 60s '+mem())
+def tail(): return ' / '.join(dict.fromkeys((t or d) for t,d,_,_ in dump() if t or d))[-300:]
 def crash():
-    start('503'); say('  before pid '+pid()); sh('am crash '+P); time.sleep(3); start('503'); tap('^Settings',3,True)
-    for _ in range(4): scroll()
-    say('  ui '+texts()); tap('Share crash report'); time.sleep(2); say('  share '+texts())
-S=dict(bigphoto=bigphoto,save=save,rejected=rejected,gallery=real('Gallery'),camera=real('Camera'),crash=crash)
+    start('503'); sh('am crash '+P); time.sleep(3); start('503'); tap('^Settings',3,True); time.sleep(3)
+    for _ in range(6): scroll()
+    say('  ui '+tail()); tap('Share crash report'); time.sleep(2); say('  share '+tail())
+def openfailed(m):
+    def f():
+        sh('pm clear '+P); mode(m); launch(); time.sleep(6); openrow(); say('  ok' if watch(65) else '  CRASH'); mode('ok')
+        if m=='400': tap('Try again'); time.sleep(4); say('  after retry '+texts())
+    return f
+S={'open_503':openfailed('503'),'open_hang':openfailed('hang'),'open_400':openfailed('400'),'open_slow':openfailed('slowbody'),'crash_button':crash,'camera':real('Camera')}
 say('screen %dx%d'%(W,H))
 for k,f in S.items(): scenario(k,f)
