@@ -49,7 +49,7 @@ def state(m,sec):
         start(m); openrow(); say('  ok' if watch(sec) else '  CRASH'); say('  later: '+texts())
     return f
 def save():
-    start('ok'); time.sleep(3); openrow(); tap('grams$'); sh('input keyevent 67'); sh('input text 5.5'); time.sleep(2); say('  typed: '+texts()); sh('input keyevent 4'); time.sleep(1); scroll(); tap('Confirm and add'); time.sleep(2); say('  saved: '+texts()); watch(75)
+    start('ok'); time.sleep(3); openrow(); tap('grams$'); sh('input keyevent 67'); sh('input text 5.5'); time.sleep(2); say('  typed: '+texts()); sh('input keyevent 111'); time.sleep(1); scroll(); tap('Confirm and add'); time.sleep(2); say('  saved: '+texts()); watch(75)
 def back():
     start('503'); 
     for _ in range(4): openrow(); sh('input keyevent 4'); time.sleep(2)
@@ -58,10 +58,27 @@ def dark(): sh('cmd uimode night yes'); state('503',20)()
 def typed(): start('503'); scroll(); tap('Enter food manually',3,True); tap('Casual food'); sh('input text 2%sshingara%sand%sfoo'); time.sleep(3); say('  '+texts()); watch(10)
 def rejected():
     start('400'); openrow(); mode('ok'); tap('Try again'); time.sleep(4); say('  after retry: '+texts()); watch(20)
+def pick(src):
+    tap('Take food photo'); tap('I understand',1); tap('^'+src+'$'); time.sleep(4)
+    if src=='Gallery': tap('Photo taken|thumbnail|jpg',3)
+    else:
+        tap('while using|only this time',2); tap('shutter',4); time.sleep(4); tap('done|confirm|^OK$|ok_button',4)
+    time.sleep(6)
 def real(src):
     def f():
         start('503'); sh(f'input swipe {W//2} {int(H*.2)} {W//2} {int(H*.75)} 300'); time.sleep(1); pick(src); mode('ok'); sh('input keyevent 3'); time.sleep(2); launch(); time.sleep(5); openrow(); watch(70)
     return f
-S=dict(save=save,review_503=state('503',135),review_hang=state('hang',130),rejected=rejected,gallery=real('Gallery'),camera=real('Camera'),back=back,review_ready=state('ok',70))
+def mem(): return re.sub(r'\s+',' ',' '.join(re.findall(r'(?:TOTAL PSS|TOTAL RSS|Graphics|Native Heap):\s+\d+',sh('dumpsys meminfo '+P))))
+def bigphoto():
+    sh('pm clear '+P); mode('503'); sh(f'monkey -p {P} -c android.intent.category.LAUNCHER 1'); peak=0
+    for i in range(28):
+        time.sleep(.7); r=re.findall(r'VmRSS:\s+(\d+)',sh('run-as x true; cat /proc/$(pidof '+P+')/status')); 
+        if r: peak=max(peak,int(r[0]))
+    say(f'  peak RSS {peak//1024} MB; settled '+mem()); time.sleep(60); say('  after 60s '+mem())
+def crash():
+    start('503'); say('  before pid '+pid()); sh('am crash '+P); time.sleep(3); start('503'); tap('^Settings',3,True)
+    for _ in range(4): scroll()
+    say('  ui '+texts()); tap('Share crash report'); time.sleep(2); say('  share '+texts())
+S=dict(bigphoto=bigphoto,save=save,rejected=rejected,gallery=real('Gallery'),camera=real('Camera'),crash=crash)
 say('screen %dx%d'%(W,H))
 for k,f in S.items(): scenario(k,f)

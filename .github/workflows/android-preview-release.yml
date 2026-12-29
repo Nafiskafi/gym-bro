@@ -8,13 +8,14 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      matrix: { api: [30, 34, 35] }
+      matrix: { api: [30, 34], old: ['0', '1'] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22.13.1, cache: npm }
       - run: npm ci
       - run: python3 ci-debug/patch.py
+        env: { OLD: '${{ matrix.old }}' }
       - run: npx expo prebuild --platform android --no-install && sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml && grep -c Cleartext android/app/src/main/AndroidManifest.xml
         working-directory: apps/mobile
         env: { CI: '1' }
@@ -26,7 +27,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           python3 -m pip -q install pillow --break-system-packages
-          python3 -c "from PIL import Image,ImageFilter;import os;Image.frombytes('RGB',(4000,3000),os.urandom(36000000)).filter(ImageFilter.GaussianBlur(3)).save('/tmp/i.jpg',quality=92)"
+          python3 -c "from PIL import Image,ImageFilter;import os;Image.frombytes('RGB',(8160,6120),os.urandom(149817600)).filter(ImageFilter.GaussianBlur(3)).save('/tmp/i.jpg',quality=92)"
           echo ok > /tmp/mode; nohup node ci-debug/server.js /tmp/i.jpg > /tmp/server.log 2>&1 &
       - uses: reactivecircus/android-emulator-runner@v2
         with:
