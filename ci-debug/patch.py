@@ -12,6 +12,7 @@ sub(p,'  await runLookupQueue(db);\n',"""  try {
       const f = await File.downloadFileAsync('http://10.0.2.2:8088/img', target);
       await queuePhoto(db, { uri: f.uri, width: 4000 });
       console.error('CIDEBUG queued');
+      
     }
   } catch (e) { console.error('CIDEBUG seed failed', String(e)); }
   await runLookupQueue(db);
