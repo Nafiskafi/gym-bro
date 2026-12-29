@@ -422,7 +422,7 @@ export default function SettingsScreen(): React.JSX.Element {
       ) : null}
       {lookupStatus ? (
         <Text
-          accessibilityRole="status"
+          accessibilityLiveRegion="polite"
           style={[styles.lookupStatus, { color: colors.muted }]}
         >
           {lookupStatus}

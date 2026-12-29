@@ -455,7 +455,7 @@ export default function FoodEntryScreen(): React.JSX.Element {
 
         {understanding ? (
           <Text
-            accessibilityRole="status"
+            accessibilityLiveRegion="polite"
             style={[styles.lookupStatus, { color: colors.accent }]}
           >
             Understanding…
@@ -471,7 +471,7 @@ export default function FoodEntryScreen(): React.JSX.Element {
         ) : null}
         {pending?.status === 'pending' ? (
           <Text
-            accessibilityRole="status"
+            accessibilityLiveRegion="polite"
             style={[styles.lookupStatus, { color: colors.muted }]}
           >
             {pending.last_error === 'invalid'
