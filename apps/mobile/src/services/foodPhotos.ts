@@ -1,18 +1,24 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
-const MAX_WIDTH = 1024;
+const MAX_SIDE = 1280;
 
 const photoDirectory = () => new Directory(Paths.document, 'food-photos');
 const photoFile = (name: string) => new File(photoDirectory(), name);
 
 /** Saves a small JPEG copy (without location data) and removes the picker's temporary file. */
-export async function storePhoto(uri: string, width: number): Promise<string> {
+export async function storePhoto(uri: string): Promise<string> {
   try {
-    const context = ImageManipulator.manipulate(uri);
-    if (width > MAX_WIDTH) context.resize({ width: MAX_WIDTH });
+    // Decode at the small size: a full 50 MP photo needs about 200 MB of memory.
+    const context = ImageManipulator.manipulate(uri, {
+      maxWidth: MAX_SIDE,
+      maxHeight: MAX_SIDE,
+    });
     const image = await context.renderAsync();
     const saved = await image.saveAsync({ compress: 0.7, format: SaveFormat.JPEG });
+    // Free the picture now instead of whenever JavaScript cleans up.
+    image.release();
+    context.release();
     photoDirectory().create({ intermediates: true, idempotent: true });
     const name = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}.jpg`;
     await new File(saved.uri).move(photoFile(name));

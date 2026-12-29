@@ -79,9 +79,9 @@ export async function retryLookup(db: SQLiteDatabase, id: string): Promise<void>
 /** Stores the photo first, so it is safe even with no internet, then starts the queue. */
 export async function queuePhoto(
   db: SQLiteDatabase,
-  photo: { uri: string; width: number },
+  photo: { uri: string },
 ): Promise<void> {
-  const name = await storePhoto(photo.uri, photo.width);
+  const name = await storePhoto(photo.uri);
   try {
     await savePendingPhoto(db, name);
   } catch (error) {
